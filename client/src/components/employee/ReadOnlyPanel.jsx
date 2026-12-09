@@ -14,11 +14,12 @@ import { EmptyState } from "../common/ui-kit.jsx"
  * 员工端只读页面通用容器：调用 PROFILE 接口，401 跳登录，展示关联记录表格。
  */
 export const ReadOnlyPanel = ({
-    title, subtitle, icon, field, columns, rowsFromRecords, emptyHint,
+    title, subtitle, icon, field, columns, rowsFromRecords, emptyHint, extraContent,
 }) => {
     const { t } = useI18n()
     const navigate = useNavigate()
     const [records, setRecords] = useState([])
+    const [fullData, setFullData] = useState({})
     const [idCount, setIdCount] = useState(0)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
@@ -32,6 +33,7 @@ export const ReadOnlyPanel = ({
                 const response = await apiService.get(APIsEndPoints.PROFILE, { withCredentials: true })
                 if (cancelled) return
                 const data = response?.data?.data ?? {}
+                setFullData(data)
                 const result = splitRecords(data?.[field])
                 setRecords(result.objects)
                 setIdCount(result.idCount)
@@ -98,6 +100,8 @@ export const ReadOnlyPanel = ({
                                 {t('employee.recordsCount', idCount)}
                             </div>
                         )}
+                        {extraContent && extraContent(records, fullData)}
+
                         <div className="hqb-table-wrap">
                             <div className="overflow-x-auto">
                                 <table className="hqb-table">

@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowLeft, Clock3, CalendarPlus, ClipboardPlus, CheckCircle2, AlertCircle } from "lucide-react"
+import {
+    ArrowLeft, Clock3, CalendarPlus, ClipboardPlus, CheckCircle2, AlertCircle,
+    Trash2, Pencil, X,
+} from "lucide-react"
 import { apiService } from "@/redux/apis/APIService"
 import { APIsEndPoints, EmployeePortalEndPoints } from "@/redux/apis/APIsEndpoints"
 import { LogoutButton } from "@/components/common/LogoutButton.jsx"
 import { ChangePassword } from "@/components/common/ChangePassword.jsx"
 import { LangSwitch } from "@/components/common/LangSwitch.jsx"
 import { useI18n } from "../../i18n/index.jsx"
-import { PageHeader } from "../../components/common/ui-kit.jsx"
+import { PageHeader, StatusBadge, EmptyState } from "../../components/common/ui-kit.jsx"
 
 const today = () => new Date().toISOString().slice(0, 10)
+const fmtDate = (v) => v ? new Date(v).toISOString().slice(0, 10) : "-"
 
 export const SelfServicePage = () => {
     const { t } = useI18n()
@@ -18,7 +22,14 @@ export const SelfServicePage = () => {
     const [loading, setLoading] = useState(true)
     const [leave, setLeave] = useState({ title: "", startdate: today(), enddate: today(), reason: "" })
     const [request, setRequest] = useState({ requesttitle: "", requestconent: "" })
+    const [editingLeave, setEditingLeave] = useState(null)
+    const [editingRequest, setEditingRequest] = useState(null)
     const [notice, setNotice] = useState({ type: "", text: "" })
+
+    const loadProfile = async () => {
+        const res = await apiService.get(APIsEndPoints.PROFILE, { withCredentials: true })
+        setProfile(res?.data?.data ?? null)
+    }
 
     useEffect(() => {
         let cancelled = false
@@ -33,42 +44,87 @@ export const SelfServicePage = () => {
         setNotice({ type, text })
         setTimeout(() => setNotice({ type: "", text: "" }), 5000)
     }
+    const fail = (err) => show("error", err?.response?.data?.message || t('common.error'))
+
+    // 今日打卡状态
+    const todayLog = profile?.attendance?.attendancelog?.find((l) => fmtDate(l.logdate) === today())
+    const punchedStatus = todayLog?.logstatus ?? null
 
     const punch = async (status) => {
         try {
             if (!profile?.attendance?._id) {
                 await apiService.post("/api/v1/attendance/initialize", {}, { withCredentials: true })
             }
-            const fresh = await apiService.get(APIsEndPoints.PROFILE, { withCredentials: true })
-            const attendanceId = fresh?.data?.data?.attendance?._id
-            if (!attendanceId) throw new Error(t('employee.readonly.loadError'))
             await apiService.patch("/api/v1/attendance/update-attendance", {
-                attendanceID: attendanceId, status, currentdate: today(),
+                attendanceID: profile.attendance._id, status, currentdate: today(),
             }, { withCredentials: true })
+            await loadProfile()
             show("success", t('employee.punchSuccess') ?? "Attendance recorded")
-            setProfile(fresh.data.data)
-        } catch (err) {
-            show("error", err?.response?.data?.message || t('common.error'))
-        }
+        } catch (err) { fail(err) }
     }
 
     const submitLeave = async (e) => {
         e.preventDefault()
         try {
-            await apiService.post(EmployeePortalEndPoints.SELF_LEAVE, leave, { withCredentials: true })
-            show("success", t('employee.leaveSubmitted') ?? "Leave request submitted")
+            if (editingLeave) {
+                await apiService.patch("/api/v1/leave/employee-update-leave", {
+                    leaveID: editingLeave, ...leave,
+                }, { withCredentials: true })
+                show("success", t('common.update') + " ✓")
+                setEditingLeave(null)
+            } else {
+                await apiService.post(EmployeePortalEndPoints.SELF_LEAVE, leave, { withCredentials: true })
+                show("success", t('employee.leaveSubmitted') ?? "Leave request submitted")
+            }
             setLeave({ title: "", startdate: today(), enddate: today(), reason: "" })
-        } catch (err) { show("error", err?.response?.data?.message || t('common.error')) }
+            await loadProfile()
+        } catch (err) { fail(err) }
     }
 
     const submitRequest = async (e) => {
         e.preventDefault()
         try {
-            await apiService.post(EmployeePortalEndPoints.SELF_REQUEST, request, { withCredentials: true })
-            show("success", t('employee.requestSubmitted') ?? "Request submitted")
+            if (editingRequest) {
+                await apiService.patch("/api/v1/generate-request/update-request-content", {
+                    requestID: editingRequest, ...request,
+                }, { withCredentials: true })
+                show("success", t('common.update') + " ✓")
+                setEditingRequest(null)
+            } else {
+                await apiService.post(EmployeePortalEndPoints.SELF_REQUEST, request, { withCredentials: true })
+                show("success", t('employee.requestSubmitted') ?? "Request submitted")
+            }
             setRequest({ requesttitle: "", requestconent: "" })
-        } catch (err) { show("error", err?.response?.data?.message || t('common.error')) }
+            await loadProfile()
+        } catch (err) { fail(err) }
     }
+
+    const withdrawLeave = async (id) => {
+        try {
+            await apiService.delete(EmployeePortalEndPoints.SELF_LEAVE_DELETE(id), { withCredentials: true })
+            await loadProfile()
+            show("success", t('common.cancel') + " ✓")
+        } catch (err) { fail(err) }
+    }
+    const withdrawRequest = async (id) => {
+        try {
+            await apiService.delete(EmployeePortalEndPoints.SELF_REQUEST_DELETE(id), { withCredentials: true })
+            await loadProfile()
+            show("success", t('common.cancel') + " ✓")
+        } catch (err) { fail(err) }
+    }
+
+    const editLeave = (l) => {
+        setEditingLeave(l._id)
+        setLeave({ title: l.title ?? "", startdate: fmtDate(l.startdate), enddate: fmtDate(l.enddate), reason: l.reason ?? "" })
+    }
+    const editRequest = (r) => {
+        setEditingRequest(r._id)
+        setRequest({ requesttitle: r.requesttitle ?? "", requestconent: r.requestconent ?? "" })
+    }
+
+    const leaves = Array.isArray(profile?.leaverequest) ? profile.leaverequest : []
+    const requests = Array.isArray(profile?.generaterequest) ? profile.generaterequest : []
 
     return (
         <div className="hqb-app-canvas">
@@ -89,49 +145,108 @@ export const SelfServicePage = () => {
                 )}
 
                 {loading ? <p className="text-slate-500">{t('common.loading')}</p> : (
-                    <div className="grid gap-5 lg:grid-cols-2">
-                        {/* 签到 */}
+                    <div className="space-y-6">
+                        {/* 今日打卡状态 */}
                         <section className="hqb-card p-6">
-                            <div className="mb-4 flex items-center gap-3">
-                                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Clock3 size={22} /></span>
-                                <div><h2 className="text-lg font-bold text-slate-900">{t('employee.punch') ?? "Attendance"}</h2><p className="text-xs text-slate-500">{today()}</p></div>
+                            <div className="mb-4 flex items-center justify-between gap-3">
+                                <div className="flex items-center gap-3">
+                                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Clock3 size={22} /></span>
+                                    <div>
+                                        <h2 className="text-lg font-bold text-slate-900">{t('employee.todayAttendance') ?? "Today's Attendance"}</h2>
+                                        <p className="text-xs text-slate-500">{today()}</p>
+                                    </div>
+                                </div>
+                                {punchedStatus && <StatusBadge status={punchedStatus} />}
                             </div>
-                            <p className="mb-4 text-sm text-slate-500">{t('employee.punchDesc') ?? "Record your attendance for today"}</p>
+                            <p className="mb-4 text-sm text-slate-500">
+                                {punchedStatus ? `${t('employee.punchedToday') ?? "Recorded today:"} ${punchedStatus}` : (t('employee.notPunched') ?? "Not recorded yet")}
+                            </p>
                             <div className="flex gap-2">
                                 <button onClick={() => punch("Present")} className="hqb-btn-primary flex-1">{t('employee.punchIn') ?? "Present"}</button>
                                 <button onClick={() => punch("Absent")} className="hqb-btn-secondary flex-1">{t('employee.punchOut') ?? "Absent"}</button>
                             </div>
                         </section>
 
-                        {/* 请假申请 */}
-                        <section className="hqb-card p-6">
-                            <div className="mb-4 flex items-center gap-3">
-                                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><CalendarPlus size={22} /></span>
-                                <h2 className="text-lg font-bold text-slate-900">{t('employee.applyLeave') ?? "Apply Leave"}</h2>
-                            </div>
-                            <form onSubmit={submitLeave} className="space-y-3">
-                                <input className="hqb-input" placeholder={t('hr.leaveTypeTitle')} value={leave.title} onChange={(e) => setLeave({ ...leave, title: e.target.value })} required />
-                                <div className="grid grid-cols-2 gap-2">
-                                    <input className="hqb-input" type="date" value={leave.startdate} onChange={(e) => setLeave({ ...leave, startdate: e.target.value })} required />
-                                    <input className="hqb-input" type="date" value={leave.enddate} onChange={(e) => setLeave({ ...leave, enddate: e.target.value })} required />
+                        <div className="grid gap-5 lg:grid-cols-2">
+                            {/* 请假申请 */}
+                            <section className="hqb-card p-6">
+                                <div className="mb-4 flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-3">
+                                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><CalendarPlus size={22} /></span>
+                                        <h2 className="text-lg font-bold text-slate-900">{editingLeave ? t('common.update') : (t('employee.applyLeave') ?? "Apply Leave")}</h2>
+                                    </div>
+                                    {editingLeave && <button onClick={() => { setEditingLeave(null); setLeave({ title: "", startdate: today(), enddate: today(), reason: "" }) }} className="hqb-btn-ghost text-xs"><X size={14} /> {t('common.cancel')}</button>}
                                 </div>
-                                <textarea className="hqb-input min-h-[70px] resize-y" placeholder={t('hr.leave.reason')} value={leave.reason} onChange={(e) => setLeave({ ...leave, reason: e.target.value })} required />
-                                <button type="submit" className="hqb-btn-primary w-full py-2.5">{t('auth.submit')}</button>
-                            </form>
-                        </section>
+                                <form onSubmit={submitLeave} className="space-y-3">
+                                    <input className="hqb-input" placeholder={t('hr.leaveTypeTitle')} value={leave.title} onChange={(e) => setLeave({ ...leave, title: e.target.value })} required />
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <input className="hqb-input" type="date" value={leave.startdate} onChange={(e) => setLeave({ ...leave, startdate: e.target.value })} required />
+                                        <input className="hqb-input" type="date" value={leave.enddate} onChange={(e) => setLeave({ ...leave, enddate: e.target.value })} required />
+                                    </div>
+                                    <textarea className="hqb-input min-h-[70px] resize-y" placeholder={t('hr.leave.reason')} value={leave.reason} onChange={(e) => setLeave({ ...leave, reason: e.target.value })} required />
+                                    <button type="submit" className="hqb-btn-primary w-full py-2.5">{t('auth.submit')}</button>
+                                </form>
 
-                        {/* 审批请求 */}
-                        <section className="hqb-card p-6 lg:col-span-2">
-                            <div className="mb-4 flex items-center gap-3">
-                                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><ClipboardPlus size={22} /></span>
-                                <h2 className="text-lg font-bold text-slate-900">{t('employee.applyRequest') ?? "Submit Request"}</h2>
-                            </div>
-                            <form onSubmit={submitRequest} className="space-y-3">
-                                <input className="hqb-input" placeholder={t('hr.request.title') ?? "Title"} value={request.requesttitle} onChange={(e) => setRequest({ ...request, requesttitle: e.target.value })} required />
-                                <textarea className="hqb-input min-h-[90px] resize-y" placeholder={t('hr.request.content')} value={request.requestconent} onChange={(e) => setRequest({ ...request, requestconent: e.target.value })} required />
-                                <button type="submit" className="hqb-btn-primary w-full py-2.5 sm:w-auto">{t('auth.submit')}</button>
-                            </form>
-                        </section>
+                                {/* 我的请假 */}
+                                <h3 className="mb-3 mt-6 text-sm font-semibold text-slate-700">{t('employee.myLeave')}</h3>
+                                {leaves.length === 0 ? <EmptyState message={t('common.nodata')} /> : (
+                                    <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+                                        {leaves.map((l) => (
+                                            <li key={l._id} className="flex items-center justify-between gap-3 px-3 py-2.5">
+                                                <div className="min-w-0">
+                                                    <p className="truncate text-sm font-medium text-slate-800">{l.title} <span className="text-xs text-slate-400">{fmtDate(l.startdate)} ~ {fmtDate(l.enddate)}</span></p>
+                                                </div>
+                                                <div className="flex shrink-0 items-center gap-1">
+                                                    <StatusBadge status={l.status} />
+                                                    {l.status === "Pending" && (
+                                                        <>
+                                                            <button onClick={() => editLeave(l)} className="hqb-btn-secondary px-2 py-1" title={t('common.update')}><Pencil size={13} /></button>
+                                                            <button onClick={() => withdrawLeave(l._id)} className="hqb-btn-danger px-2 py-1" title={t('common.delete')}><Trash2 size={13} /></button>
+                                                        </>
+                                                    )}
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </section>
+
+                            {/* 审批请求 */}
+                            <section className="hqb-card p-6">
+                                <div className="mb-4 flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-3">
+                                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><ClipboardPlus size={22} /></span>
+                                        <h2 className="text-lg font-bold text-slate-900">{editingRequest ? t('common.update') : (t('employee.applyRequest') ?? "Submit Request")}</h2>
+                                    </div>
+                                    {editingRequest && <button onClick={() => { setEditingRequest(null); setRequest({ requesttitle: "", requestconent: "" }) }} className="hqb-btn-ghost text-xs"><X size={14} /> {t('common.cancel')}</button>}
+                                </div>
+                                <form onSubmit={submitRequest} className="space-y-3">
+                                    <input className="hqb-input" placeholder={t('hr.request.title') ?? "Title"} value={request.requesttitle} onChange={(e) => setRequest({ ...request, requesttitle: e.target.value })} required />
+                                    <textarea className="hqb-input min-h-[70px] resize-y" placeholder={t('hr.request.content')} value={request.requestconent} onChange={(e) => setRequest({ ...request, requestconent: e.target.value })} required />
+                                    <button type="submit" className="hqb-btn-primary w-full py-2.5">{t('auth.submit')}</button>
+                                </form>
+
+                                <h3 className="mb-3 mt-6 text-sm font-semibold text-slate-700">{t('nav.requests')}</h3>
+                                {requests.length === 0 ? <EmptyState message={t('common.nodata')} /> : (
+                                    <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+                                        {requests.map((r) => (
+                                            <li key={r._id} className="flex items-center justify-between gap-3 px-3 py-2.5">
+                                                <div className="min-w-0"><p className="truncate text-sm font-medium text-slate-800">{r.requesttitle}</p></div>
+                                                <div className="flex shrink-0 items-center gap-1">
+                                                    <StatusBadge status={r.status} />
+                                                    {r.status === "Pending" && (
+                                                        <>
+                                                            <button onClick={() => editRequest(r)} className="hqb-btn-secondary px-2 py-1" title={t('common.update')}><Pencil size={13} /></button>
+                                                            <button onClick={() => withdrawRequest(r._id)} className="hqb-btn-danger px-2 py-1" title={t('common.delete')}><Trash2 size={13} /></button>
+                                                        </>
+                                                    )}
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </section>
+                        </div>
                     </div>
                 )}
             </main>

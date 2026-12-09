@@ -8,6 +8,7 @@ export const APIsEndPoints = {
     RESET_PASSWORD: (token) => `/api/auth/employee/reset-password/${token}`,
     LOGOUT: "/api/auth/employee/logout",
     CHANGE_PASSWORD: "/api/auth/employee/change-password",
+    UPDATE: "/api/v1/employee/update-employee",
     PROFILE: "/api/v1/employee/by-employee"
 }
 
@@ -51,7 +52,10 @@ export const EmployeesIDsEndPoints = {
 export const EmployeePortalEndPoints = {
     PROFILE: "/api/v1/employee/by-employee",
     SELF_LEAVE: "/api/v1/employee/self/leave",
-    SELF_REQUEST: "/api/v1/employee/self/request"
+    SELF_REQUEST: "/api/v1/employee/self/request",
+    SELF_LEAVE_DELETE: (id) => `/api/v1/employee/self/leave/${id}`,
+    SELF_REQUEST_DELETE: (id) => `/api/v1/employee/self/request/${id}`,
+    UPDATE: "/api/v1/employee/update-employee"
 }
 
 export const HRSalaryEndPoints = {

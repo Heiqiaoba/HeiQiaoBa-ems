@@ -189,3 +189,28 @@ export const HandleSelfCreateRequest = async (req, res) => {
         return res.status(500).json({ success: false, message: "Internal Server Error" })
     }
 }
+
+// 员工自助撤回：仅能删除自己的申请，ID 取自登录态
+export const HandleSelfDeleteLeave = async (req, res) => {
+    try {
+        const { leaveID } = req.params
+        const leave = await Leave.findOneAndDelete({ _id: leaveID, employee: req.EMid, organizationID: req.ORGID })
+        if (!leave) return res.status(404).json({ success: false, message: "Leave record not found" })
+        await Employee.updateOne({ _id: req.EMid }, { $pull: { leaverequest: leave._id } })
+        return res.status(200).json({ success: true, message: "Leave request withdrawn" })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
+    }
+}
+
+export const HandleSelfDeleteRequest = async (req, res) => {
+    try {
+        const { requestID } = req.params
+        const request = await GenerateRequest.findOneAndDelete({ _id: requestID, employee: req.EMid, organizationID: req.ORGID })
+        if (!request) return res.status(404).json({ success: false, message: "Request not found" })
+        await Employee.updateOne({ _id: req.EMid }, { $pull: { generaterequest: request._id } })
+        return res.status(200).json({ success: true, message: "Request withdrawn" })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
+    }
+}

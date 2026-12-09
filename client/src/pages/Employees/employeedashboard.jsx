@@ -8,6 +8,7 @@ import { ChangePassword } from "@/components/common/ChangePassword.jsx"
 import { LangSwitch } from "@/components/common/LangSwitch.jsx"
 import { useI18n } from "../../i18n/index.jsx"
 import { LinkCard } from "../../components/common/ui-kit.jsx"
+import { CrudDialog } from "../../components/common/CrudDialog.jsx"
 
 export const EmployeeDashboard = () => {
     const { t } = useI18n()
@@ -59,9 +60,30 @@ export const EmployeeDashboard = () => {
             <main className="hqb-page">
                 <div className="mb-8">
                     <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">{t('employee.portal')}</p>
-                    <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                        {t('employee.welcomeName', name)}
-                    </h1>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                            {t('employee.welcomeName', name)}
+                        </h1>
+                        {profile && (
+                            <CrudDialog
+                                mode="edit"
+                                title={t('employee.editProfile') ?? "Edit Profile"}
+                                triggerLabel={t('employee.editProfile') ?? "Edit Profile"}
+                                fields={[
+                                    { name: "firstname", label: t('hr.firstname'), required: true },
+                                    { name: "lastname", label: t('hr.lastname'), required: true },
+                                    { name: "email", label: t('common.email'), type: "email", required: true },
+                                    { name: "contactnumber", label: t('hr.contactNumber'), required: true },
+                                ]}
+                                initial={{ firstname: profile.firstname, lastname: profile.lastname, email: profile.email, contactnumber: profile.contactnumber }}
+                                onSubmit={async (v) => {
+                                    await apiService.patch(APIsEndPoints.UPDATE, { employeeID: profile._id, updatedEmployee: v }, { withCredentials: true })
+                                    const res = await apiService.get(APIsEndPoints.PROFILE, { withCredentials: true })
+                                    setProfile(res?.data?.data ?? null)
+                                }}
+                            />
+                        )}
+                    </div>
                     <p className="mt-2 text-slate-500">{t('employee.portalDesc') ?? t('employee.portal')}</p>
                 </div>
 
