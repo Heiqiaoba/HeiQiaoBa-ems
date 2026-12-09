@@ -3,6 +3,7 @@ import { useFetchList } from "../../../components/common/Dashboard/useFetchList.
 import { Loading } from "../../../components/common/loading.jsx"
 import { HRSalaryEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 const formatDate = (value) => value ? new Date(value).toLocaleDateString() : "-"
 const formatMoney = (row, key) => `${row?.currency ?? ""} ${row?.[key] ?? 0}`.trim()
@@ -28,8 +29,8 @@ export const SalaryPage = () => {
     ]
 
     return (
-        <div className="hqb-salary-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-salary-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.salaries')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.salaries')} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-error-text text-red-600">{error}</p>}

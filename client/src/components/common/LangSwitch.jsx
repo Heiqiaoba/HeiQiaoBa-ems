@@ -8,7 +8,7 @@ export const LangSwitch = ({ className = '' }) => {
       type="button"
       aria-label="switch language"
       onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
-      className={`rounded px-2 py-1 font-bold text-blue-700 hover:bg-blue-50 ${className}`}
+      className={`rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:text-indigo-600 ${className}`}
     >
       {t('lang.switch')}
     </button>

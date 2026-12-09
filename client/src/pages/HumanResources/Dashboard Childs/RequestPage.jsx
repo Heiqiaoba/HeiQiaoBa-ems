@@ -8,6 +8,7 @@ import { Loading } from "../../../components/common/loading.jsx"
 import { apiService } from "../../../redux/apis/APIService.js"
 import { HRRequestEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 const StatusBadge = ({ status, label }) => (
     <span className={`hqb-status-badge px-2 py-1 rounded-full text-xs font-bold ${status === "Approved" ? "bg-green-100 text-green-800" : status === "Denied" ? "bg-red-100 text-red-800" : "bg-yellow-100 text-yellow-800"}`}>
@@ -93,8 +94,8 @@ export const RequestPage = () => {
     ]
 
     return (
-        <div className="hqb-request-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-request-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.requests')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.requests')} />
             {(error || actionError) && <p className="hqb-error-text text-red-600">{error || actionError}</p>}
             {loading ? <Loading height="h-64" /> : <GenericTable columns={columns} rows={data} />}
         </div>

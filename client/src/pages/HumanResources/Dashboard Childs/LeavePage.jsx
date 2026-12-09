@@ -8,6 +8,7 @@ import { Loading } from "../../../components/common/loading.jsx"
 import { apiService } from "../../../redux/apis/APIService.js"
 import { HRLeaveEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 const formatDate = (value) => value ? new Date(value).toLocaleDateString() : "-"
 
@@ -98,8 +99,8 @@ export const LeavePage = () => {
     ]
 
     return (
-        <div className="hqb-leave-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-leave-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.leaves')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.leaves')} />
             {(error || actionError) && <p className="hqb-error-text text-red-600">{error || actionError}</p>}
             {loading ? <Loading height="h-64" /> : <GenericTable columns={columns} rows={data} />}
         </div>

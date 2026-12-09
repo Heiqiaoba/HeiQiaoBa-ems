@@ -3,6 +3,7 @@ import { useFetchList } from "../../../components/common/Dashboard/useFetchList.
 import { Loading } from "../../../components/common/loading.jsx"
 import { HRAttendanceEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 export const AttendancePage = () => {
     const { t } = useI18n()
@@ -30,8 +31,8 @@ export const AttendancePage = () => {
     ]
 
     return (
-        <div className="hqb-attendance-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-attendance-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.attendance')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.attendance')} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-error-text text-red-600">{error}</p>}

@@ -3,6 +3,7 @@ import { useFetchList } from "../../../components/common/Dashboard/useFetchList.
 import { Loading } from "../../../components/common/loading.jsx"
 import { HRInterviewEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 const fullName = (person) => person
     ? `${person.firstname ?? ""} ${person.lastname ?? ""}`.trim() || "-"
@@ -33,8 +34,8 @@ export const InterviewPage = () => {
     ]
 
     return (
-        <div className="hqb-interview-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-interview-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.interviews')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.interviews')} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-error-text text-red-600">{error}</p>}

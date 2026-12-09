@@ -1,148 +1,88 @@
 import {
     Sidebar,
     SidebarContent,
-      SidebarGroup,
-      SidebarGroupContent,
-      SidebarMenu,
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarMenu,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-
 import { NavLink } from "react-router-dom"
+import {
+    LayoutDashboard, Users, Building2, Wallet, Megaphone,
+    CalendarCheck, CalendarDays, BriefcaseBusiness, UserSearch,
+    ClipboardList, ContactRound,
+} from "lucide-react"
 import { LogoutButton } from "../common/LogoutButton.jsx"
 import { ChangePassword } from "../common/ChangePassword.jsx"
 import { LangSwitch } from "../common/LangSwitch.jsx"
 import { useI18n } from "../../i18n/index.jsx"
 
+const navItems = [
+    { to: "/HR/dashboard/dashboard-data", key: "nav.dashboard", icon: LayoutDashboard },
+    { to: "/HR/dashboard/employees", key: "nav.employees", icon: Users },
+    { to: "/HR/dashboard/departments", key: "nav.departments", icon: Building2 },
+    { to: "/HR/dashboard/salaries", key: "nav.salaries", icon: Wallet },
+    { to: "/HR/dashboard/notices", key: "hr.issueNotices", icon: Megaphone },
+    { to: "/HR/dashboard/leaves", key: "nav.leaves", icon: CalendarCheck },
+    { to: "/HR/dashboard/attendances", key: "nav.attendance", icon: CalendarDays },
+    { to: "/HR/dashboard/recruitment", key: "nav.recruitment", icon: BriefcaseBusiness },
+    { to: "/HR/dashboard/interviews", key: "nav.interviews", icon: UserSearch },
+    { to: "/HR/dashboard/requests", key: "nav.requests", icon: ClipboardList },
+    { to: "/HR/dashboard/hr-profiles", key: "nav.hrProfiles", icon: ContactRound },
+]
+
 export function HRdashboardSidebar() {
     const { t } = useI18n()
     return (
-        <Sidebar>
+        <Sidebar className="border-r border-slate-200 bg-white">
+            {/* 品牌区 */}
+            <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 text-lg font-bold text-white shadow-sm">H</span>
+                <div className="leading-tight">
+                    <p className="text-sm font-bold text-slate-900">HeiQiaoBa</p>
+                    <p className="text-[11px] font-medium text-indigo-600">EMS · 管理后台</p>
+                </div>
+            </div>
+
             <SidebarContent>
                 <SidebarGroup>
-                    {/* <SidebarGroupLabel>HR-Dashboard EMS</SidebarGroupLabel> */}
                     <SidebarGroupContent>
-
-                        <SidebarMenu className="gap-3 p-2">
-
-
-                            <NavLink to={"/HR/dashboard/dashboard-data"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/dashboard.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.dashboard')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-
-                            <NavLink to={"/HR/dashboard/employees"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/employee-2.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.employees')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-
-
-                            <NavLink to={"/HR/dashboard/departments"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-
-                                    <img src="/assets/HR-Dashboard/department.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.departments')}</button>
-
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/salaries"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/Salary.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.salaries')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/notices"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/notice.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('hr.issueNotices')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/leaves"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/leave.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.leaves')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/attendances"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/attendance.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.attendance')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/recruitment"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/recruitment.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.recruitment')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/interviews"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/interview-insights.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.interviews')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/requests"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/request.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.requests')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <NavLink to={"/HR/dashboard/hr-profiles"} className={({ isActive }) => { return isActive ? "bg-blue-200 rounded-lg" : "" }}>
-
-                                <SidebarMenuItem className="flex gap-4 hover:bg-blue-200 rounded-lg">
-                                    <img src="/assets/HR-Dashboard/HR-profiles.png" alt="" className="w-7 ms-2 my-1" />
-                                    <button className="text-[16px]">{t('nav.hrProfiles')}</button>
-                                </SidebarMenuItem>
-
-                            </NavLink>
-
-                            <SidebarMenuItem className="my-1">
-                                <ChangePassword role="HR" />
-                                <LogoutButton role="HR" />
-                            </SidebarMenuItem>
-                            <SidebarMenuItem className="my-1 flex justify-center">
-                                <LangSwitch />
-                            </SidebarMenuItem>
-
+                        <SidebarMenu className="gap-1 p-3">
+                            {navItems.map(({ to, key, icon: Icon }) => (
+                                <NavLink
+                                    key={to}
+                                    to={to}
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                                            isActive
+                                                ? "bg-indigo-50 text-indigo-700"
+                                                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                        }`
+                                    }
+                                >
+                                    {({ isActive }) => (
+                                        <SidebarMenuItem className="flex w-full items-center gap-3">
+                                            <Icon size={18} strokeWidth={isActive ? 2.4 : 2} className={isActive ? "text-indigo-600" : "text-slate-400"} />
+                                            <span>{t(key)}</span>
+                                        </SidebarMenuItem>
+                                    )}
+                                </NavLink>
+                            ))}
                         </SidebarMenu>
-
                     </SidebarGroupContent>
                 </SidebarGroup>
             </SidebarContent>
+
+            {/* 底部：语言 / 改密 / 登出 */}
+            <div className="mt-auto border-t border-slate-100 p-3">
+                <div className="flex flex-col gap-1">
+                    <ChangePassword role="HR" />
+                    <LogoutButton role="HR" />
+                </div>
+                <div className="mt-2 flex justify-center">
+                    <LangSwitch />
+                </div>
+            </div>
         </Sidebar>
     )
-
 }

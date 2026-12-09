@@ -20,7 +20,7 @@ export const LogoutButton = ({ role = "HR" }) => {
     return (
         <button
             onClick={handleLogout}
-            className="w-full text-left px-4 py-2 font-bold text-red-600 hover:bg-red-50 rounded-lg"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50"
         >
             {t('auth.signout')}
         </button>

@@ -3,6 +3,7 @@ import { useFetchList } from "../../../components/common/Dashboard/useFetchList.
 import { Loading } from "../../../components/common/loading.jsx"
 import { HRRecruitmentEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 export const RecruitmentPage = () => {
     const { t } = useI18n()
@@ -24,8 +25,8 @@ export const RecruitmentPage = () => {
     ]
 
     return (
-        <div className="hqb-recruitment-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-recruitment-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.recruitment')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.recruitment')} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-error-text text-red-600">{error}</p>}

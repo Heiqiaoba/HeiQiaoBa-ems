@@ -61,7 +61,7 @@ export const ChangePassword = ({ role = "HR" }) => {
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <button className="w-full text-left px-4 py-2 font-bold text-blue-700 hover:bg-blue-50 rounded-lg">
+                <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900">
                     {t('auth.changePassword')}
                 </button>
             </DialogTrigger>

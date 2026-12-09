@@ -3,6 +3,7 @@ import { useFetchList } from "../../../components/common/Dashboard/useFetchList.
 import { Loading } from "../../../components/common/loading.jsx"
 import { HRNoticeEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
 
 // /notice/all 返回 { department_notices: [], employee_notices: [] }，合并为统一列表
 const normalizeNotices = (raw) => {
@@ -36,8 +37,8 @@ export const NoticePage = () => {
     ]
 
     return (
-        <div className="hqb-notice-page w-full mx-auto my-6 flex flex-col gap-4 h-[94%]">
-            <h1 className="hqb-notice-heading min-[250px]:text-xl md:text-4xl font-bold">{t('nav.notices')}</h1>
+        <div className="hqb-page">
+            <PageHeader title={t('nav.notices')} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-error-text text-red-600">{error}</p>}

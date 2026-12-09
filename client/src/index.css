@@ -80,7 +80,79 @@
     }
 }
 
-/* HeiQiaoBa EMS 自定义 class（hqb- 前缀）布局补全：保持克制，与 Tailwind 风格协调 */
+/* ============================================================
+   HeiQiaoBa EMS 现代 SaaS 设计系统（hqb- 前缀）
+   风格：浅灰画布 + 白色卡片 + 柔和阴影 + 细边框 + indigo 主色
+   ============================================================ */
+@layer components {
+  /* 页面画布：所有页面的统一背景 */
+  .hqb-app-canvas { @apply min-h-screen bg-slate-50 text-slate-800 antialiased; }
+
+  /* 页面容器：统一最大宽度与内边距 */
+  .hqb-page { @apply mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8; }
+  .hqb-page-narrow { @apply mx-auto w-full max-w-2xl px-4 py-10 sm:px-6; }
+
+  /* 页面头部：标题 + 副标题 + 右侧操作区 */
+  .hqb-page-header { @apply mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between; }
+  .hqb-page-title { @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl; }
+  .hqb-page-subtitle { @apply mt-1 text-sm text-slate-500; }
+
+  /* 卡片：现代 SaaS 白卡 */
+  .hqb-card { @apply rounded-xl border border-slate-200/80 bg-white shadow-sm; }
+  .hqb-card-header { @apply flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4; }
+  .hqb-card-title { @apply text-base font-semibold text-slate-900; }
+  .hqb-card-body { @apply p-5; }
+
+  /* 网格布局 */
+  .hqb-grid-stats { @apply grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4; }
+  .hqb-grid-2 { @apply grid grid-cols-1 gap-5 lg:grid-cols-2; }
+
+  /* 统计卡片 */
+  .hqb-stat-card { @apply hqb-card p-5 transition-shadow hover:shadow-md; }
+  .hqb-stat-label { @apply text-sm font-medium text-slate-500; }
+  .hqb-stat-value { @apply mt-2 text-3xl font-bold tracking-tight text-slate-900; }
+  .hqb-stat-icon { @apply flex h-11 w-11 items-center justify-center rounded-lg; }
+
+  /* 按钮 */
+  .hqb-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+  .hqb-btn-primary { @apply hqb-btn bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 focus:ring-indigo-500; }
+  .hqb-btn-secondary { @apply hqb-btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-300; }
+  .hqb-btn-danger { @apply hqb-btn bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus:ring-rose-500; }
+  .hqb-btn-ghost { @apply hqb-btn text-slate-600 hover:bg-slate-100 focus:ring-slate-300; }
+
+  /* 表单控件 */
+  .hqb-label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+  .hqb-input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20; }
+  .hqb-select { @apply hqb-input pr-10; }
+  .hqb-form-error { @apply mt-1 text-xs text-rose-600; }
+
+  /* 表格：现代轻量样式 */
+  .hqb-table-wrap { @apply w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+  .hqb-table { @apply w-full border-collapse text-sm; }
+  .hqb-table thead { @apply bg-slate-50/80; }
+  .hqb-table th { @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .hqb-table td { @apply border-t border-slate-100 px-4 py-3 text-slate-700; }
+  .hqb-table tbody tr { @apply transition-colors hover:bg-slate-50/60; }
+
+  /* 状态徽章 */
+  .hqb-badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; }
+  .hqb-badge-success { @apply hqb-badge bg-emerald-50 text-emerald-700; }
+  .hqb-badge-warning { @apply hqb-badge bg-amber-50 text-amber-700; }
+  .hqb-badge-danger { @apply hqb-badge bg-rose-50 text-rose-700; }
+  .hqb-badge-info { @apply hqb-badge bg-indigo-50 text-indigo-700; }
+  .hqb-badge-neutral { @apply hqb-badge bg-slate-100 text-slate-600; }
+
+  /* 空状态 */
+  .hqb-empty { @apply flex flex-col items-center justify-center gap-2 px-4 py-16 text-center text-slate-400; }
+
+  /* 认证页：左右分栏外壳 */
+  .hqb-auth-shell { @apply flex min-h-screen items-stretch bg-slate-50; }
+  .hqb-auth-aside { @apply relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 p-12 text-white lg:flex; }
+  .hqb-auth-panel { @apply flex w-full items-center justify-center px-6 py-12 lg:w-1/2; }
+  .hqb-auth-card { @apply w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60; }
+}
+
+/* 旧布局 class（hqb- 前缀）布局补全：保持克制，与 Tailwind 风格协调 */
 @layer components {
   /* 登录 / 注册 / 密码重置页面容器 */
   .hqb-employee-login-container,
