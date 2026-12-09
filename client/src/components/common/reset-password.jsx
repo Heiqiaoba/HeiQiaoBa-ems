@@ -1,79 +1,35 @@
+import { LockKeyhole } from "lucide-react"
 import { ErrorPopup } from "./error-popup"
+import { AuthCard } from "./AuthCard.jsx"
 import { useI18n } from "../../i18n/index.jsx"
-export const Reset_Password = ({ handlepasswordsubmit, handlepasswordform, passworderror, targetstate }) => { 
+
+export const Reset_Password = ({ handlepasswordsubmit, handlepasswordform, passworderror, targetstate }) => {
     const { t } = useI18n()
     return (
         <>
             {targetstate.error.status ? <ErrorPopup error={targetstate.error.message} /> : null}
             {passworderror ? <ErrorPopup error={t('auth.passwordNoMatch')} /> : null}
-            <div className="flex min-h-full flex-1 min-[200px]:flex-col md:flex-row md:items-center justify-center px-6 py-12 lg:px-8 md:gap-5">
-
-                <div className="sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
-                    <img
-                        alt="HeiQiaoBa EMS" src="/assets/resetpassword.png"
-                        className="mx-auto h-auto w-auto"
-                    />
-                    <img src="/assets/welcome.png" alt="" />
-                </div>
-                <div className="my-5 sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
-                    <h2 className="mb-5 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
-                        {t('auth.enterNewPassword')}
-                    </h2>
-                    <form className="space-y-6">
-                        <div>
-                            <label htmlFor="email" className="block text-sm/6 font-medium text-gray-900">
-                                {t('auth.password')}
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="text"
-                                    name="password"
-                                    type="text"
-                                    required
-                                    // autoComplete="email"
-                                    onChange={handlepasswordform}
-                                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
-                                />
-                            </div>
+            <AuthCard icon={LockKeyhole} title={t('auth.enterNewPassword')} subtitle={t('auth.password')}>
+                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handlepasswordsubmit(e) }}>
+                    <div>
+                        <label htmlFor="new-password" className="hqb-label">{t('auth.password')}</label>
+                        <div className="relative">
+                            <LockKeyhole size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <input id="new-password" name="password" type="password" required minLength={8}
+                                onChange={handlepasswordform} placeholder="••••••••" className="hqb-input pl-10" />
                         </div>
-
-                        <div>
-                            <div className="flex items-center justify-between">
-                                <label htmlFor="password" className="block text-sm/6 font-medium text-gray-900">
-                                    {t('auth.repeatPassword')}
-                                </label>
-                                {/* <div className="text-sm">
-                                        <Link to={"/auth/employee/forgot-password"}>
-                                            <a className="font-semibold text-indigo-600 hover:text-indigo-500">
-                                                Forgot password?
-                                            </a>
-                                        </Link>
-                                    </div> */}
-                            </div>
-                            <div className="mt-2">
-                                <input
-                                    id="password"
-                                    name="repeatpassword"
-                                    type="password"
-                                    required
-                                    autoComplete="current-password"
-                                    onChange={handlepasswordform}
-                                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
-                                />
-                            </div>
+                    </div>
+                    <div>
+                        <label htmlFor="repeat-password" className="hqb-label">{t('auth.repeatPassword')}</label>
+                        <div className="relative">
+                            <LockKeyhole size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <input id="repeat-password" name="repeatpassword" type="password" required minLength={8}
+                                onChange={handlepasswordform} placeholder="••••••••" className="hqb-input pl-10" />
                         </div>
-
-                        <div>
-                            <button
-                                type="submit"
-                                className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                                onClick={handlepasswordsubmit}>
-                                {t('common.confirm')}
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+                    </div>
+                    <button type="submit" className="hqb-btn-primary w-full py-2.5">{t('common.confirm')}</button>
+                </form>
+            </AuthCard>
         </>
     )
 }

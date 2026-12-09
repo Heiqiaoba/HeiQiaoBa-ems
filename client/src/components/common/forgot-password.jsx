@@ -1,5 +1,7 @@
-import { ErrorPopup } from "./error-popup"
 import { Link } from "react-router-dom"
+import { Mail, ArrowLeft } from "lucide-react"
+import { ErrorPopup } from "./error-popup"
+import { AuthCard } from "./AuthCard.jsx"
 import { useI18n } from "../../i18n/index.jsx"
 
 export const ForgotPassowrd = ({ handleforgotpasswordsubmit, handlesforgotpasswordform, targetState, redirectpath }) => {
@@ -7,54 +9,22 @@ export const ForgotPassowrd = ({ handleforgotpasswordsubmit, handlesforgotpasswo
     return (
         <>
             {targetState.error.status ? <ErrorPopup error={targetState.error.message} /> : null}
-            <div className="flex min-h-full flex-1 min-[200px]:flex-col md:flex-row md:items-center justify-center px-6 py-12 lg:px-8 md:gap-5">
-
-                <div className="sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
-                    <img
-                        alt="HeiQiaoBa EMS"
-                        src="/assets/forgotpassword.png"
-                        className="mx-auto h-auto w-auto"
-                    />
-                </div>
-                <div className="my-5 sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
-                    <h2 className="mb-5 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
-                        {t('auth.enterYourEmail')}
-                    </h2>
-                    <form className="space-y-6" onSubmit={handleforgotpasswordsubmit}>
-                        <div>
-                            <label htmlFor="email" className="block text-sm/6 font-medium text-gray-900">
-                                {t('auth.emailAddress')}
-                            </label>
-                            <div className="mt-2">
-                                <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    required
-                                    autoComplete="email"
-                                    onChange={handlesforgotpasswordform}
-                                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
-                                />
-                            </div>
+            <AuthCard icon={Mail} title={t('auth.enterYourEmail')} subtitle={t('auth.forgotPassword')} backTo={redirectpath}>
+                <form className="space-y-4" onSubmit={handleforgotpasswordsubmit}>
+                    <div>
+                        <label htmlFor="email" className="hqb-label">{t('auth.emailAddress')}</label>
+                        <div className="relative">
+                            <Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <input id="email" name="email" type="email" required autoComplete="email"
+                                onChange={handlesforgotpasswordform} placeholder="name@company.com" className="hqb-input pl-10" />
                         </div>
-                        <div className="flex flex-col gap-2">
-                            <button
-                                type="submit"
-                                className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                            >
-                                {t('auth.getResetEmail')}
-                            </button>
-                            <Link to={redirectpath}>
-                                <button
-                                    className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                                >
-                                    {t('auth.backToLogin')}
-                                </button>
-                            </Link>
-                        </div>
-                    </form>
-                </div>
-            </div>
+                    </div>
+                    <button type="submit" className="hqb-btn-primary w-full py-2.5">{t('auth.getResetEmail')}</button>
+                    <Link to={redirectpath} className="hqb-btn-secondary flex w-full py-2.5">
+                        <ArrowLeft size={16} /> {t('auth.backToLogin')}
+                    </Link>
+                </form>
+            </AuthCard>
         </>
     )
 }

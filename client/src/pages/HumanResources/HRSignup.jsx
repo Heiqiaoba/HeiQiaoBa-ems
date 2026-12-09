@@ -70,7 +70,7 @@ export const HRSignupPage = () => {
 
 
     return (
-        <div className="hqb-HRsignup-page-container h-screen flex justify-center min-[900px]:justify-center min-[900px]:items-center">
+        <div className="hqb-app-canvas flex min-h-screen items-center justify-center px-4 py-10">
             <LoadingBar ref={loadingbar} />
             <SignUP stateformdata={signupform} handlesignupform={handlesignupform} handlesubmitform={handlesubmitform} errorpopup={errorpopup} errorMessage={signupError} />
         </div>

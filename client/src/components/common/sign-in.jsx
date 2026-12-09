@@ -1,14 +1,15 @@
 import { ErrorPopup } from "./error-popup"
 import { Link } from "react-router-dom"
 import { useEffect, useState } from "react"
+import { ShieldCheck, UserRound, ArrowRight, Sparkles, Globe2, LockKeyhole, Mail } from "lucide-react"
 import { useI18n } from "../../i18n/index.jsx"
 import { apiService } from "../../redux/apis/APIService"
 import { DemoAccountCard } from "./DemoAccountCard.jsx"
 
-export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedstate, statevalue, redirectpath, demoType }) => {
+export const SignIn = ({ handlesigninform, handlesigninsubmit, targetedstate, statevalue, redirectpath, demoType }) => {
     const { t } = useI18n()
-    // 只读体验账号（来自后端 /public-config，未配置则静默隐藏）
     const [demo, setDemo] = useState(null)
+    const isHR = demoType === "HR"
 
     useEffect(() => {
         if (!demoType) return
@@ -16,11 +17,11 @@ export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedst
         apiService.get("/api/v1/public-config")
             .then((res) => {
                 if (cancelled) return
-                setDemo(demoType === "HR" ? res.data?.demoHR : res.data?.demoEmployee)
+                setDemo(isHR ? res.data?.demoHR : res.data?.demoEmployee)
             })
-            .catch(() => { /* 公开配置不可用时静默忽略，不影响登录 */ })
+            .catch(() => { /* 公开配置不可用时静默忽略 */ })
         return () => { cancelled = true }
-    }, [demoType])
+    }, [demoType, isHR])
 
     const fillDemo = () => {
         if (!demo) return
@@ -29,77 +30,93 @@ export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedst
     }
 
     return (
-        <>
+        <div className="hqb-auth-shell">
             {targetedstate.error.status ? <ErrorPopup error={targetedstate.error.message} /> : null}
-            <div className="flex min-h-full flex-1 min-[200px]:flex-col md:flex-row md:items-center justify-center px-6 py-12 lg:px-8 md:gap-5">
 
-                <div className="sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
-                    <img
-                        alt="HeiQiaoBa EMS"
-                        src={image}
-                        className="mx-auto h-auto w-auto"
-                    />
+            {/* 左侧品牌面板 */}
+            <aside className="hqb-auth-aside">
+                <div>
+                    <div className="flex items-center gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-lg font-bold text-white ring-1 ring-white/30">H</span>
+                        <div className="leading-tight">
+                            <p className="text-lg font-bold text-white">HeiQiaoBa EMS</p>
+                            <p className="text-xs text-indigo-200">{t('app.name')}</p>
+                        </div>
+                    </div>
+                    <div className="mt-20 max-w-md">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-indigo-100 ring-1 ring-white/20">
+                            <Sparkles size={13} /> {t('entry.welcome')}
+                        </span>
+                        <h2 className="mt-5 text-4xl font-bold leading-tight text-white">
+                            {isHR ? t('auth.entry.hrAdmin') : t('auth.entry.employee')}
+                        </h2>
+                        <p className="mt-4 text-sm leading-relaxed text-indigo-100/90">
+                            {isHR ? t('entry.hr.desc') : t('entry.employee.desc')}
+                        </p>
+                    </div>
                 </div>
-                <div className="my-5 sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
-                    <DemoAccountCard demo={demo} roleLabel={demoType === "HR" ? t('auth.entry.hrAdmin') : t('auth.entry.employee')} onFill={fillDemo} />
-                    <h2 className="mb-5 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
-                        {t('auth.signinToAccount')}
-                    </h2>
-                    <form className="space-y-6" onSubmit={handlesigninsubmit}>
+                <div className="flex items-center gap-2 text-xs text-indigo-200/80">
+                    <Globe2 size={14} /> © {new Date().getFullYear()} HeiQiaoBa
+                </div>
+            </aside>
+
+            {/* 右侧表单 */}
+            <main className="hqb-auth-panel">
+                <div className="hqb-auth-card">
+                    <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-indigo-600">
+                        ← {t('common.back') ?? t('auth.backToLogin')}
+                    </Link>
+
+                    <div className="mb-6 flex items-center gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                            {isHR ? <ShieldCheck size={22} /> : <UserRound size={22} />}
+                        </span>
                         <div>
-                            <label htmlFor="email" className="block text-sm/6 font-medium text-gray-900">
-                                {t('auth.emailAddress')}
-                            </label>
-                            <div className="mt-2">
+                            <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t('auth.signinToAccount')}</h1>
+                            <p className="text-xs text-slate-500">{isHR ? t('entry.hr.desc') : t('entry.employee.desc')}</p>
+                        </div>
+                    </div>
+
+                    <DemoAccountCard demo={demo} roleLabel={isHR ? t('auth.entry.hrAdmin') : t('auth.entry.employee')} onFill={fillDemo} />
+
+                    <form className="space-y-4" onSubmit={handlesigninsubmit}>
+                        <div>
+                            <label htmlFor="email" className="hqb-label">{t('auth.emailAddress')}</label>
+                            <div className="relative">
+                                <Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                 <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    required
-                                    autoComplete="email"
-                                    value={statevalue.email}
-                                    onChange={handlesigninform}
-                                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                    id="email" name="email" type="email" required autoComplete="email"
+                                    value={statevalue.email} onChange={handlesigninform}
+                                    placeholder="name@company.com"
+                                    className="hqb-input pl-10"
                                 />
                             </div>
                         </div>
 
-                        <div> 
+                        <div>
                             <div className="flex items-center justify-between">
-                                <label htmlFor="password" className="block text-sm/6 font-medium text-gray-900">
-                                    {t('auth.password')}
-                                </label>
-                                <div className="text-sm">
-                                    <Link to={redirectpath} className="font-semibold text-indigo-600 hover:text-indigo-500">
-                                        {t('auth.forgotPassword')}
-                                    </Link>
-                                </div>
+                                <label htmlFor="password" className="hqb-label">{t('auth.password')}</label>
+                                <Link to={redirectpath} className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+                                    {t('auth.forgotPassword')}
+                                </Link>
                             </div>
-                            <div className="mt-2">
+                            <div className="relative">
+                                <LockKeyhole size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                 <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    required
-                                    autoComplete="current-password"
-                                    value={statevalue.password}
-                                    onChange={handlesigninform}
-                                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                    id="password" name="password" type="password" required autoComplete="current-password"
+                                    value={statevalue.password} onChange={handlesigninform}
+                                    placeholder="••••••••"
+                                    className="hqb-input pl-10"
                                 />
                             </div>
                         </div>
 
-                        <div>
-                            <button
-                                type="submit"
-                                className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                            >
-                                {t('auth.signin')}
-                            </button>
-                        </div>
+                        <button type="submit" className="hqb-btn-primary w-full py-2.5">
+                            {t('auth.signin')} <ArrowRight size={16} />
+                        </button>
                     </form>
                 </div>
-            </div>
-        </>
+            </main>
+        </div>
     )
 }

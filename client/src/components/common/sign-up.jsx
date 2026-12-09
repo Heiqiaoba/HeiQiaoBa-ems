@@ -29,7 +29,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                             <div className="hqb-form-section-first min-[250px]:w-[80vw] sm:w-[30vw] md:w-[20vw] flex flex-col gap-5 sm:text-sm lg:text-md xl:text-lg">
 
                                 <div className="hqb-form-field">
-                                    <label htmlFor="firstname" className="block font-medium text-gray-900">
+                                    <label htmlFor="firstname" className="hqb-label">
                                         First Name
                                     </label>
                                     <div className="mt-2">
@@ -41,13 +41,13 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                             autoComplete="text"
                                             value={stateformdata.firstname}
                                             onChange={handlesignupform}
-                                            className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                            className="hqb-input"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="hqb-form-field">
-                                    <label htmlFor="lastname" className="block font-medium text-gray-900">
+                                    <label htmlFor="lastname" className="hqb-label">
                                         Last Name
                                     </label>
                                     <div className="mt-2">
@@ -59,13 +59,13 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                             autoComplete="text"
                                             value={stateformdata.lastname}
                                             onChange={handlesignupform}
-                                            className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                            className="hqb-input"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="hqb-form-field">
-                                    <label htmlFor="contactnumber" className="block font-medium text-gray-900">
+                                    <label htmlFor="contactnumber" className="hqb-label">
                                         Contact Number
                                     </label>
                                     <div className="mt-2">
@@ -77,7 +77,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                             autoComplete="number"
                                             onChange={handlesignupform}
                                             value={stateformdata.contactnumber}
-                                            className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                            className="hqb-input"
                                         />
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                             <div className="hqb-form-section-second sm:w-[30vw] md:w-[20vw] flex flex-col gap-5 sm:text-sm lg:text-md xl:text-lg">
 
                                 <div className="hqb-form-field">
-                                    <label htmlFor="email" className="block font-medium text-gray-900">
+                                    <label htmlFor="email" className="hqb-label">
                                         Email
                                     </label>
                                     <div className="mt-2">
@@ -98,13 +98,13 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                             autoComplete="email"
                                             value={stateformdata.email}
                                             onChange={handlesignupform}
-                                            className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                            className="hqb-input"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="hqb-form-field">
-                                    <label htmlFor="password" className="block font-medium text-gray-900">
+                                    <label htmlFor="password" className="hqb-label">
                                         Password
                                     </label>
                                     <div className="mt-2">
@@ -116,13 +116,13 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                             autoComplete="new-password"
                                             value={stateformdata.password}
                                             onChange={handlesignupform}
-                                            className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                            className="hqb-input"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="hqb-form-field">
-                                    <label htmlFor="textpassword" className="block font-medium text-gray-900">
+                                    <label htmlFor="textpassword" className="hqb-label">
                                         Confirm Password
                                     </label>
                                     <div className="mt-2">
@@ -134,7 +134,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                             autoComplete="new-password"
                                             value={stateformdata.textpassword}
                                             onChange={handlesignupform}
-                                            className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6 p-2"
+                                            className="hqb-input"
                                         />
                                     </div>
                                 </div>
