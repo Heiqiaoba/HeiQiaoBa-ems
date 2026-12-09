@@ -19,7 +19,7 @@ export const HRDashbaord = () => {
         const validChildren = [
             "dashboard-data", "employees", "departments",
             "salaries", "notices", "leaves", "attendances",
-            "recruitment", "interviews", "requests", "hr-profiles"
+            "recruitment", "interviews", "requests", "hr-profiles", "calendar"
         ]
         const target = validChildren.includes(lastSegment) ? lastSegment : "dashboard-data"
         navigate(`/HR/dashboard/${target}`)

@@ -67,11 +67,16 @@ export const HRNoticeEndPoints = {
 
 export const HRLeaveEndPoints = {
     GETALL: "/api/v1/leave/all",
-    HR_UPDATE: "/api/v1/leave/HR-update-leave"
+    CREATE: "/api/v1/leave/create-leave",
+    HR_UPDATE: "/api/v1/leave/HR-update-leave",
+    DELETE: (id) => `/api/v1/leave/delete-leave/${id}`
 }
 
 export const HRAttendanceEndPoints = {
-    GETALL: "/api/v1/attendance/all"
+    GETALL: "/api/v1/attendance/all",
+    INITIALIZE: "/api/v1/attendance/initialize",
+    UPDATE: "/api/v1/attendance/update-attendance",
+    DELETE: (id) => `/api/v1/attendance/delete-attendance/${id}`
 }
 
 export const HRRecruitmentEndPoints = {
@@ -97,11 +102,17 @@ export const HRInterviewEndPoints = {
 
 export const HRRequestEndPoints = {
     GETALL: "/api/v1/generate-request/all",
-    HR_UPDATE: "/api/v1/generate-request/update-request-status"
+    CREATE: "/api/v1/generate-request/create-request",
+    UPDATE_CONTENT: "/api/v1/generate-request/update-request-content",
+    HR_UPDATE: "/api/v1/generate-request/update-request-status",
+    DELETE: (id) => `/api/v1/generate-request/delete-request/${id}`
 }
 
 export const HRCalendarEndPoints = {
-    GETALL: "/api/v1/corporate-calendar/all"
+    GETALL: "/api/v1/corporate-calendar/all",
+    CREATE: "/api/v1/corporate-calendar/create-event",
+    UPDATE: "/api/v1/corporate-calendar/update-event",
+    DELETE: (id) => `/api/v1/corporate-calendar/delete-event/${id}`
 }
 
 export const HRHRProfilesEndPoints = {

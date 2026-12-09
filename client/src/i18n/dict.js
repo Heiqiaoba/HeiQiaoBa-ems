@@ -90,6 +90,8 @@ export const dict = {
     'nav.interviews': '面试',
     'nav.requests': '请求',
     'nav.hrProfiles': 'HR 档案',
+    'nav.calendar': '企业日历',
+    'hr.eventTitle': '事件标题',
     'nav.settings': '设置',
 
     // 员工门户
@@ -381,6 +383,8 @@ export const dict = {
     'nav.interviews': 'Interviews',
     'nav.requests': 'Requests',
     'nav.hrProfiles': 'HR Profiles',
+    'nav.calendar': 'Calendar',
+    'hr.eventTitle': 'Event Title',
     'nav.settings': 'Settings',
 
     'employee.dashboard': 'Employee Dashboard',
