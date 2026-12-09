@@ -38,7 +38,15 @@ export const HandleEmployeeByHR = async (req, res) => {
 
 export const HandleEmployeeByEmployee = async (req, res) => {
     try {
-        const employee = await Employee.findOne({ _id: req.EMid, organizationID: req.ORGID }).select("firstname lastname email contactnumber department attendance notice salary leaverequest generaterequest")
+        const employee = await Employee.findOne({ _id: req.EMid, organizationID: req.ORGID })
+            .select("firstname lastname email contactnumber department attendance notice salary leaverequest generaterequest")
+            // 员工端只读页需要展示记录详情；populate 关联文档，前端同时兼容 ID 数组（见 readOnlyData.js）
+            .populate("department", "name")
+            .populate("attendance")
+            .populate("notice", "title content audience createdAt createdby")
+            .populate("salary")
+            .populate("leaverequest")
+            .populate("generaterequest")
 
         if (!employee) {
             return res.status(404).json({ success: false, message: "employee not found" })
