@@ -104,6 +104,39 @@ export const EmployeeDashboard = () => {
                     </div>
                 )}
 
+                {/* 最新公告：直接平铺在仪表盘 */}
+                {profile?.notice?.length > 0 && (
+                    <section className="mb-8">
+                        <div className="mb-4 flex items-center justify-between gap-3">
+                            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                                <Megaphone size={19} className="text-amber-500" />
+                                {t('employee.latestNotices') ?? t('employee.notices')}
+                            </h2>
+                            <a href="/auth/employee/notice" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+                                {t('common.viewAll') ?? t('common.view')} →
+                            </a>
+                        </div>
+                        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                            {(Array.isArray(profile.notice) ? profile.notice : [])
+                                .slice()
+                                .sort((a, b) => new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0))
+                                .slice(0, 3)
+                                .map((n, i) => (
+                                    <a key={n._id ?? i} href="/auth/employee/notice" className="hqb-card block p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
+                                        <div className="mb-2 flex items-start justify-between gap-2">
+                                            <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${i === 0 ? "bg-indigo-50 text-indigo-600" : "bg-slate-100 text-slate-500"}`}>
+                                                <Megaphone size={17} />
+                                            </span>
+                                            <span className="text-[11px] text-slate-400">{n.createdAt ? new Date(n.createdAt).toLocaleDateString() : "-"}</span>
+                                        </div>
+                                        <h3 className="truncate text-sm font-bold text-slate-900">{n.title}</h3>
+                                        <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-500">{n.content}</p>
+                                    </a>
+                                ))}
+                        </div>
+                    </section>
+                )}
+
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label={t('employee.portal.access')}>
                     {portalLinks.map(({ to, title, description, icon, tone }) => (
                         <LinkCard key={to} to={to} title={title} description={description} icon={icon} tone={tone} />
