@@ -11,6 +11,9 @@ export const EmployeeLogin = () => {
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const loadingbar = useRef(null)
+    // CHECKLOGIN 失败会生成新的 error.content 对象；用 ref 保证每次挂载只探测一次，
+    // 避免"失败→重渲染→再探测"的无限循环。
+    const checkLoginAttempted = useRef(false)
     const EmployeeState = useSelector((state) => state.employeereducer)
     const [signinform, set_signinform] = useState({
         email: "",
@@ -44,7 +47,8 @@ export const EmployeeLogin = () => {
             navigate("/auth/employee/verify-email", { state: { email: signinform.email } })
             return
         }
-        if (!EmployeeState.isAuthenticated) {
+        if (!EmployeeState.isAuthenticated && !checkLoginAttempted.current) {
+            checkLoginAttempted.current = true
             dispatch(HandleGetEmployees({ apiroute: "CHECKELOGIN" }))
         }
 

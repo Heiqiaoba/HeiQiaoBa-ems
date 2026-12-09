@@ -13,6 +13,9 @@ export const HRLogin = () => {
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const loadingbar = useRef(null)
+    // CHECKLOGIN 每次失败都会生成新的 error.content 对象；用 ref 保证每次挂载只探测一次，
+    // 避免把该对象放进依赖数组导致"失败→重渲染→再探测"的无限循环。
+    const checkLoginAttempted = useRef(false)
     const [signinform, setsigninform] = useState({
         email: "",
         password: ""
@@ -40,7 +43,8 @@ export const HRLogin = () => {
             navigate("/auth/HR/verify-email")
             return
         }
-        if (!HRState.isAuthenticated) {
+        if (!HRState.isAuthenticated && !checkLoginAttempted.current) {
+            checkLoginAttempted.current = true
             dispatch(HandleGetHumanResources({ apiroute: "CHECKLOGIN" }))
         }
 
@@ -48,7 +52,7 @@ export const HRLogin = () => {
             loadingbar.current.complete()
             navigate("/HR/dashboard/dashboard-data")
         }
-    }, [HRState.isAuthenticated, HRState.error?.content])
+    }, [HRState.isAuthenticated, HRState.error?.content, navigate])
 
 
     return (
