@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { useEffect, useState } from "react"
 import { useI18n } from "../../i18n/index.jsx"
 import { apiService } from "../../redux/apis/APIService"
+import { DemoAccountCard } from "./DemoAccountCard.jsx"
 
 export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedstate, statevalue, redirectpath, demoType }) => {
     const { t } = useI18n()
@@ -30,18 +31,6 @@ export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedst
     return (
         <>
             {targetedstate.error.status ? <ErrorPopup error={targetedstate.error.message} /> : null}
-            {demo && (
-                <div className="hqb-demo-account mx-auto my-3 max-w-sm rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm">
-                    <p className="font-bold text-indigo-800">{t('login.demo.title')}</p>
-                    <p className="text-indigo-700">{t('login.demo.desc')}</p>
-                    <p className="my-1 break-all font-mono text-indigo-900">
-                        {demo.email} / {demo.password}
-                    </p>
-                    <button type="button" onClick={fillDemo} className="hqb-btn-sm rounded bg-indigo-600 px-2 py-1 text-white hover:bg-indigo-700">
-                        {t('login.demo.fill')}
-                    </button>
-                </div>
-            )}
             <div className="flex min-h-full flex-1 min-[200px]:flex-col md:flex-row md:items-center justify-center px-6 py-12 lg:px-8 md:gap-5">
 
                 <div className="sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
@@ -52,6 +41,7 @@ export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedst
                     />
                 </div>
                 <div className="my-5 sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">
+                    <DemoAccountCard demo={demo} roleLabel={demoType === "HR" ? t('auth.entry.hrAdmin') : t('auth.entry.employee')} onFill={fillDemo} />
                     <h2 className="mb-5 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
                         {t('auth.signinToAccount')}
                     </h2>
