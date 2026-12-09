@@ -3,10 +3,11 @@ import { Employee } from "../models/Employee.model.js"
 
 export const HandleInitializeAttendance = async (req, res) => {
     try {
-        const { employeeID } = req.body
+        // 员工自助初始化：ID 取自登录态，防止替他人初始化
+        const employeeID = req.EMid
 
         if (!employeeID) {
-            return res.status(400).json({ success: false, message: "All fields are required" })
+            return res.status(401).json({ success: false, message: "Unauthorized" })
         }
 
         const employee = await Employee.findOne({ _id: employeeID, organizationID: req.ORGID })

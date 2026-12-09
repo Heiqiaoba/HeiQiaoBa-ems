@@ -49,7 +49,9 @@ export const EmployeesIDsEndPoints = {
 
 // 员工端只读数据（来自 by-employee 的关联字段）与 HR 各管理页接口
 export const EmployeePortalEndPoints = {
-    PROFILE: "/api/v1/employee/by-employee"
+    PROFILE: "/api/v1/employee/by-employee",
+    SELF_LEAVE: "/api/v1/employee/self/leave",
+    SELF_REQUEST: "/api/v1/employee/self/request"
 }
 
 export const HRSalaryEndPoints = {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { CalendarDays, Wallet, Megaphone, CalendarClock } from "lucide-react"
+import { CalendarDays, Wallet, Megaphone, CalendarClock, HandHelping } from "lucide-react"
 import { apiService } from "@/redux/apis/APIService"
 import { APIsEndPoints } from "@/redux/apis/APIsEndpoints"
 import { LogoutButton } from "@/components/common/LogoutButton.jsx"
@@ -19,6 +19,7 @@ export const EmployeeDashboard = () => {
         { to: "/auth/employee/salary", title: t('employee.mySalary'), description: t('employee.mySalaryDesc'), icon: Wallet, tone: "emerald" },
         { to: "/auth/employee/notice", title: t('employee.notices'), description: t('employee.noticesDesc'), icon: Megaphone, tone: "amber" },
         { to: "/auth/employee/leave", title: t('employee.myLeave'), description: t('employee.myLeaveDesc'), icon: CalendarClock, tone: "violet" },
+        { to: "/auth/employee/self-service", title: t('employee.selfService') ?? "Self Service", description: t('employee.selfServiceDesc') ?? "Punch, apply leave and submit requests", icon: HandHelping, tone: "sky" },
     ]
 
     useEffect(() => {

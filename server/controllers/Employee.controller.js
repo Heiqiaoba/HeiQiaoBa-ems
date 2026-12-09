@@ -1,6 +1,8 @@
 import { Department } from "../models/Department.model.js" 
 import { Employee } from "../models/Employee.model.js"
 import { Organization } from "../models/Organization.model.js"
+import { Leave } from "../models/Leave.model.js"
+import { GenerateRequest } from "../models/GenerateRequest.model.js"
 
 export const HandleAllEmployees = async (req, res) => {
     try {
@@ -141,6 +143,48 @@ export const HandleHREmployeeUpdate = async (req, res) => {
         }
         await employee.save()
         return res.status(200).json({ success: true, message: "Employee updated successfully", data: employee })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
+    }
+}
+
+// ===== 员工自助（所有 ID 取自 req.EMid，不信任请求体，防止越权） =====
+
+export const HandleSelfCreateLeave = async (req, res) => {
+    try {
+        const { startdate, enddate, title, reason } = req.body
+        if (!startdate || !enddate || !title || !reason) {
+            return res.status(400).json({ success: false, message: "All fields are required" })
+        }
+        const employee = await Employee.findOne({ _id: req.EMid, organizationID: req.ORGID })
+        if (!employee) return res.status(404).json({ success: false, message: "Employee not found" })
+        const leave = await Leave.create({
+            employee: employee._id, startdate: new Date(startdate), enddate: new Date(enddate),
+            title, reason, status: "Pending", organizationID: req.ORGID,
+        })
+        employee.leaverequest.push(leave._id)
+        await employee.save()
+        return res.status(200).json({ success: true, message: "Leave request created successfully", data: leave })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
+    }
+}
+
+export const HandleSelfCreateRequest = async (req, res) => {
+    try {
+        const { requesttitle, requestconent } = req.body
+        if (!requesttitle || !requestconent) {
+            return res.status(400).json({ success: false, message: "All fields are required" })
+        }
+        const employee = await Employee.findOne({ _id: req.EMid, organizationID: req.ORGID })
+        if (!employee) return res.status(404).json({ success: false, message: "Employee not found" })
+        const request = await GenerateRequest.create({
+            requesttitle, requestconent, employee: employee._id,
+            department: employee.department, status: "Pending", organizationID: req.ORGID,
+        })
+        employee.generaterequest.push(request._id)
+        await employee.save()
+        return res.status(200).json({ success: true, message: "Request Generated Successfully", data: request })
     } catch (error) {
         return res.status(500).json({ success: false, message: "Internal Server Error" })
     }

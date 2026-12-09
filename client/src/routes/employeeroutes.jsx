@@ -10,6 +10,7 @@ import { AttendancePage } from "../pages/Employees/AttendancePage.jsx"
 import { SalaryPage } from "../pages/Employees/SalaryPage.jsx"
 import { NoticePage } from "../pages/Employees/NoticePage.jsx"
 import { LeavePage } from "../pages/Employees/LeavePage.jsx"
+import { SelfServicePage } from "../pages/Employees/SelfServicePage.jsx"
 
 export const EmployeeRoutes = [
     {
@@ -43,6 +44,10 @@ export const EmployeeRoutes = [
     {
         path: "/auth/employee/leave",
         element: <ProtectedRoutes> <LeavePage /> </ProtectedRoutes>
+    },
+    {
+        path: "/auth/employee/self-service",
+        element: <SelfServicePage />
     },
     {
         path: "/auth/employee/forgot-password",
