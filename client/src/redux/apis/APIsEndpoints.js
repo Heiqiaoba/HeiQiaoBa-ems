@@ -75,15 +75,24 @@ export const HRAttendanceEndPoints = {
 }
 
 export const HRRecruitmentEndPoints = {
-    GETALL: "/api/v1/recruitment/all"
+    GETALL: "/api/v1/recruitment/all",
+    CREATE: "/api/v1/recruitment/create-recruitment",
+    UPDATE: "/api/v1/recruitment/update-recruitment",
+    DELETE: (id) => `/api/v1/recruitment/delete-recruitment/${id}`
 }
 
 export const HRApplicantEndPoints = {
-    GETALL: "/api/v1/applicant/all"
+    GETALL: "/api/v1/applicant/all",
+    CREATE: "/api/v1/applicant/create-applicant",
+    UPDATE: "/api/v1/applicant/update-applicant",
+    DELETE: (id) => `/api/v1/applicant/delete-applicant/${id}`
 }
 
 export const HRInterviewEndPoints = {
-    GETALL: "/api/v1/interview-insights/all"
+    GETALL: "/api/v1/interview-insights/all",
+    CREATE: "/api/v1/interview-insights/create-interview",
+    UPDATE: "/api/v1/interview-insights/update-interview",
+    DELETE: (id) => `/api/v1/interview-insights/delete-interview/${id}`
 }
 
 export const HRRequestEndPoints = {
@@ -96,5 +105,7 @@ export const HRCalendarEndPoints = {
 }
 
 export const HRHRProfilesEndPoints = {
-    GETALL: "/api/v1/HR/all"
+    GETALL: "/api/v1/HR/all",
+    UPDATE: "/api/v1/HR/update-HR",
+    DELETE: (id) => `/api/v1/HR/delete-HR/${id}`
 }

@@ -118,80 +118,74 @@ export const AddEmployeesDialogBox = () => {
 export const EmployeeDetailsDialogBox = ({ EmployeeID }) => {
     const { t } = useI18n()
     const HREmployeesState = useSelector((state) => state.HREmployeesPageReducer)
-    const FetchEmployeeData = (EmID) => {
-        const employee = HREmployeesState.data.find((item) => item._id === EmID)
-        return employee
-    }
-    const employeeData = FetchEmployeeData(EmployeeID)
+    const employee = HREmployeesState.data?.find((item) => item._id === EmployeeID)
+    if (!employee) return null
+
+    const fullName = `${employee.firstname ?? ""} ${employee.lastname ?? ""}`.trim()
+    const initials = `${employee.firstname?.[0] ?? ""}${employee.lastname?.[0] ?? ""}`.toUpperCase()
+    const stats = [
+        { label: t('hr.noticeColon'), value: employee.notice?.length ?? 0, tone: "bg-amber-50 text-amber-700" },
+        { label: t('hr.salaryRecordsColon'), value: employee.salary?.length ?? 0, tone: "bg-emerald-50 text-emerald-700" },
+        { label: t('hr.leaveRequestsColon'), value: employee.leaverequest?.length ?? 0, tone: "bg-sky-50 text-sky-700" },
+        { label: t('hr.requestsColon'), value: employee.generaterequest?.length ?? 0, tone: "bg-violet-50 text-violet-700" },
+    ]
+    const info = [
+        { label: t('auth.email'), value: employee.email, icon: "✉" },
+        { label: t('hr.contactNumber'), value: employee.contactnumber, icon: "☎" },
+        { label: t('common.department'), value: employee.department?.name ?? t('hr.notSpecified'), icon: "🏢" },
+        { label: t('hr.emailVerifyColon'), value: employee.isverified ? t('hr.verified') : t('hr.notVerified'), icon: "✓" },
+    ]
+
     return (
-        <div className="hqb-Employees-Details-container">
-            <Dialog>
-                <div>
-                    <DialogTrigger className="hqb-btn-primary text-sm">{t('common.view')}</DialogTrigger>
-                </div>
-                <DialogContent className="max-w-2xl">
-                    <div className="hqb-employee-data-container flex flex-col gap-4">
-                        <div className="hqb-employee-profile-logo flex items-center gap-3">
-                            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100">
-                                <p className="text-lg font-bold text-indigo-700">{`${employeeData.firstname.slice(0, 1).toUpperCase()} ${employeeData.lastname.slice(0, 1).toUpperCase()}`}</p>
-                            </div>
-                            <div className="hqb-employee-fullname">
-                                <p className="text-lg font-bold text-slate-900">{`${employeeData.firstname} ${employeeData.lastname}`}</p>
-                            </div>
-                        </div>
-                        <div className="hqb-employees-all-details grid lg:grid-cols-2 min-[250px]:gap-2 lg:gap-10">
-                            <div className="hqb-details-group-1 flex flex-col gap-3">
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.fullNameColon')}</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.firstname}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.lastname')} :</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.lastname}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('auth.email')} :</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.email}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.contactNumber')} :</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.contactnumber}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('common.department')} :</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.department ? employeeData.department.name : t('hr.notSpecified')}</p>
-                                </div>
-                            </div>
-                            <div className="hqb-details-group-1 flex flex-col gap-3">
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.noticeColon')}</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.notice.length}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.salaryRecordsColon')}</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.salary.length}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.leaveRequestsColon')}</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.leaverequest.length}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.requestsColon')}</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.generaterequest.length}</p>
-                                </div>
-                                <div className="hqb-label-value-pair flex items-center gap-2">
-                                    <label className="font-bold md:text-sm xl:text-lg">{t('hr.emailVerifyColon')}</label>
-                                    <p className="md:text-sm xl:text-lg">{employeeData.isverified ? t('hr.verified') : t('hr.notVerified')}</p>
-                                </div>
-                            </div>
+        <Dialog>
+            <DialogTrigger className="hqb-btn-secondary text-sm">{t('common.view')}</DialogTrigger>
+            <DialogContent className="max-w-xl p-0">
+                {/* 头部：头像 + 姓名 + 状态 */}
+                <div className="relative overflow-hidden rounded-t-2xl bg-gradient-to-br from-indigo-600 to-violet-700 px-6 py-7 text-white">
+                    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
+                    <div className="relative flex items-center gap-4">
+                        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl font-bold ring-2 ring-white/40">{initials}</span>
+                        <div>
+                            <h2 className="text-2xl font-bold">{fullName || "-"}</h2>
+                            <p className="mt-1 flex items-center gap-2 text-sm text-indigo-100">
+                                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">{employee.role}</span>
+                                <span>· {employee.email}</span>
+                            </p>
                         </div>
                     </div>
-                </DialogContent>
-            </Dialog>
-        </div>
+                </div>
+
+                <div className="space-y-5 p-6">
+                    {/* 统计 */}
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        {stats.map((s, i) => (
+                            <div key={i} className="rounded-xl border border-slate-200 p-3 text-center">
+                                <p className={`text-xl font-bold ${s.tone.split(" ")[1]}`}>{s.value}</p>
+                                <p className="mt-1 text-[11px] leading-tight text-slate-500">{s.label.replace("：", "")}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* 基本信息 */}
+                    <div>
+                        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{t('hr.employeeInfo')}</h3>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                            {info.map((row, i) => (
+                                <div key={i} className="flex items-start gap-2 rounded-lg bg-slate-50 px-3 py-2.5">
+                                    <span className="text-base leading-none">{row.icon}</span>
+                                    <div className="min-w-0">
+                                        <p className="text-[11px] text-slate-400">{row.label.replace("：", "")}</p>
+                                        <p className="truncate text-sm font-medium text-slate-800">{row.value || "-"}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </DialogContent>
+        </Dialog>
     )
 }
-
 
 export const DeleteEmployeeDialogBox = ({ EmployeeID }) => {
     const { t } = useI18n()
