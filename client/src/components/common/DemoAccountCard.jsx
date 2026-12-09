@@ -1,6 +1,6 @@
 // 只读体验账号卡片：放在登录表单内，展示后端下发的游客账号并支持一键填入。
 // 设计目标：在登录页一眼可见、视觉上与登录表单一体、点击即可体验。
-import { Eye, Info, WandSparkles } from "lucide-react"
+import { Eye, WandSparkles } from "lucide-react"
 import { useI18n } from "../../i18n/index.jsx"
 
 export const DemoAccountCard = ({ demo, roleLabel, onFill }) => {
@@ -18,12 +18,6 @@ export const DemoAccountCard = ({ demo, roleLabel, onFill }) => {
                     <p className="text-[11px] text-sky-600">{roleLabel}</p>
                 </div>
             </div>
-
-            {/* 说明文字 */}
-            <p className="flex items-start gap-1.5 px-3 pt-2.5 text-xs leading-relaxed text-slate-600">
-                <Info size={13} className="mt-0.5 shrink-0 text-sky-500" />
-                {t('login.demo.desc')}
-            </p>
 
             {/* 账号密码 */}
             <dl className="mx-3 mt-2.5 space-y-1.5 rounded-lg bg-white/80 px-3 py-2 ring-1 ring-sky-100">
