@@ -198,8 +198,8 @@ export const dict = {
     'employee.col.approvedby': '审批人',
 
     // 员工认证 / 通用认证组件（i18n-employee 新增）
-    'auth.entry.employee': 'Employee',
-    'auth.entry.hrAdmin': 'HR-Admin',
+    'auth.entry.employee': '员工',
+    'auth.entry.hrAdmin': 'HR 管理员',
     'auth.emailAddress': '邮箱地址',
     'auth.enterYourEmail': '请输入你的邮箱地址',
     'auth.getResetEmail': '获取重置邮件',
