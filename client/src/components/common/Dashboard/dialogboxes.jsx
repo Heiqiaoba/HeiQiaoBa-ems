@@ -44,15 +44,15 @@ export const AddEmployeesDialogBox = () => {
         <div className="hqb-AddEmployees-content">
             <Dialog>
                 <DialogTrigger className="hqb-btn-primary">{t('hr.addEmployees')}</DialogTrigger>
-                <DialogContent className="max-w-[315px] sm:max-w-[50vw] 2xl:max-w-[45vw]">
+                <DialogContent className="max-w-2xl">
                     <div className="hqb-add-employees-container flex flex-col gap-5">
-                        <div className="hqb-heading">
-                            <h1 className="font-bold text-2xl">{t('hr.employeeInfo')}</h1>
+                        <div className="mb-2">
+                            <h1 className="text-lg font-bold text-slate-900">{t('hr.employeeInfo')}</h1>
                         </div>
                         <div className="hqb-form-container grid md:grid-cols-2 min-[250px]:grid-cols-1 gap-4">
                             <div className="hqb-form-group flex flex-col gap-3">
-                                <div className="hqb-label-input-field flex flex-col gap-1">
-                                    <label htmlFor="firstname" className="md:text-md lg:text-lg font-bold">{t('hr.firstname')}</label>
+                                <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="firstname" className="hqb-label">{t('hr.firstname')}</label>
                                     <input type="text"
                                         id="firstname"
                                         className="hqb-input"
@@ -60,8 +60,8 @@ export const AddEmployeesDialogBox = () => {
                                         value={formdata.firstname}
                                         onChange={handleformchange} />
                                 </div>
-                                <div className="hqb-label-input-field flex flex-col gap-1">
-                                    <label htmlFor="lastname" className="md:text-md lg:text-lg font-bold">{t('hr.lastname')}</label>
+                                <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="lastname" className="hqb-label">{t('hr.lastname')}</label>
                                     <input type="text"
                                         id="lastanme"
                                         className="hqb-input"
@@ -69,8 +69,8 @@ export const AddEmployeesDialogBox = () => {
                                         value={formdata.lastname}
                                         onChange={handleformchange} />
                                 </div>
-                                <div className="hqb-label-input-field flex flex-col gap-1">
-                                    <label htmlFor="email" className="md:text-md lg:text-lg font-bold">{t('auth.email')}</label>
+                                <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="email" className="hqb-label">{t('auth.email')}</label>
                                     <input type="email"
                                         id="email" required={true} className="hqb-input"
                                         name="email"
@@ -79,24 +79,24 @@ export const AddEmployeesDialogBox = () => {
                                 </div>
                             </div>
                             <div className="hqb-form-group flex flex-col gap-3">
-                                <div className="hqb-label-input-field flex flex-col gap-1">
-                                    <label htmlFor="contactnumber" className="md:text-md lg:text-lg font-bold">{t('hr.contactNumber')}</label>
+                                <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="contactnumber" className="hqb-label">{t('hr.contactNumber')}</label>
                                     <input type="number"
                                         id="contactnumber" className="hqb-input"
                                         name="contactnumber"
                                         value={formdata.contactnumber}
                                         onChange={handleformchange} />
                                 </div>
-                                <div className="hqb-label-input-field flex flex-col gap-1">
-                                    <label htmlFor="password" className="md:text-md lg:text-lg font-bold">{t('auth.password')}</label>
+                                <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="password" className="hqb-label">{t('auth.password')}</label>
                                     <input type="password"
                                         id="password" className="hqb-input"
                                         name="password"
                                         value={formdata.password}
                                         onChange={handleformchange} />
                                 </div>
-                                <div className="hqb-label-input-field flex flex-col gap-1">
-                                    <label htmlFor="text-password" className="md:text-md lg:text-lg font-bold">{t('auth.confirmPassword')}</label>
+                                <div className="flex flex-col gap-1.5">
+                                    <label htmlFor="text-password" className="hqb-label">{t('auth.confirmPassword')}</label>
                                     <input type="password"
                                         id="text-password" required={true} className="hqb-input"
                                         name="textpassword"
@@ -129,14 +129,14 @@ export const EmployeeDetailsDialogBox = ({ EmployeeID }) => {
                 <div>
                     <DialogTrigger className="hqb-btn-primary text-sm">{t('common.view')}</DialogTrigger>
                 </div>
-                <DialogContent className="max-w-[315px] lg:max-w-[55vw] 2xl:max-w-[45vw]">
+                <DialogContent className="max-w-2xl">
                     <div className="hqb-employee-data-container flex flex-col gap-4">
                         <div className="hqb-employee-profile-logo flex items-center gap-3">
                             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100">
                                 <p className="text-lg font-bold text-indigo-700">{`${employeeData.firstname.slice(0, 1).toUpperCase()} ${employeeData.lastname.slice(0, 1).toUpperCase()}`}</p>
                             </div>
                             <div className="hqb-employee-fullname">
-                                <p className="font-bold text-2xl">{`${employeeData.firstname} ${employeeData.lastname}`}</p>
+                                <p className="text-lg font-bold text-slate-900">{`${employeeData.firstname} ${employeeData.lastname}`}</p>
                             </div>
                         </div>
                         <div className="hqb-employees-all-details grid lg:grid-cols-2 min-[250px]:gap-2 lg:gap-10">
@@ -203,7 +203,7 @@ export const DeleteEmployeeDialogBox = ({ EmployeeID }) => {
         <div className="hqb-delete-employee-dialog-container">
             <Dialog>
                 <DialogTrigger className="hqb-btn-primary text-sm">{t('common.delete')}</DialogTrigger>
-                <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
+                <DialogContent className="max-w-md">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <p className="text-lg font-bold min-[250px]:text-center">{t('hr.deleteEmployeeConfirm')}</p>
                         <div className="hqb-delete-employee-button-group flex gap-2">
@@ -255,15 +255,15 @@ export const CreateDepartmentDialogBox = () => {
     return (
         <Dialog>
             <DialogTrigger className="hqb-btn-primary">{t('hr.createDepartment')}</DialogTrigger>
-            <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
+            <DialogContent className="max-w-md">
                 <div className="hqb-create-department-container flex flex-col gap-4">
                     <div className="hqb-create-department-heading">
-                        <h1 className="font-bold text-2xl">{t('hr.createDepartment')}</h1>
+                        <h1 className="text-lg font-bold text-slate-900">{t('hr.createDepartment')}</h1>
                     </div>
                     <div className="hqb-create-department-form flex flex-col gap-4">
                         <div className="hqb-form-group flex flex-col gap-3">
-                            <div className="hqb-label-input-field flex flex-col gap-1">
-                                <label htmlFor="departmentname" className="md:text-md lg:text-lg font-bold">{t('hr.departmentName')}</label>
+                            <div className="flex flex-col gap-1.5">
+                                <label htmlFor="departmentname" className="hqb-label">{t('hr.departmentName')}</label>
                                 <input type="text"
                                     id="departmentname"
                                     name="name"
@@ -272,8 +272,8 @@ export const CreateDepartmentDialogBox = () => {
                                     placeholder={t('hr.enterDepartmentName')}
                                     className="hqb-input" />
                             </div>
-                            <div className="hqb-label-input-field flex flex-col gap-1">
-                                <label htmlFor="departmentdescription" className="md:text-md lg:text-lg font-bold">{t('hr.departmentDescription')}</label>
+                            <div className="flex flex-col gap-1.5">
+                                <label htmlFor="departmentdescription" className="hqb-label">{t('hr.departmentDescription')}</label>
                                 <textarea
                                     id="departmentdescription"
                                     name="description"
@@ -345,10 +345,10 @@ export const EmployeesIDSDialogBox = ({ DepartmentID }) => {
         <div className="hqb-employeeIDs-box-container">
             <Dialog>
                 <DialogTrigger className="px-4 py-2 font-bold m-2 hqb-btn-primary min-[250px]:text-xs md:text-sm lg:text-lg" onClick={() => dispatch(fetchEmployeesIDs({ apiroute: "GETALL" }))}>{t('hr.addEmployees')}</DialogTrigger>
-                <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
+                <DialogContent className="max-w-md">
                     {EmployeesIDState.isLoading ? <Loading height={"h-auto"} /> : <div className="hqb-employeeID-checkbox-container flex flex-col gap-4">
                         <div>
-                            <h1 className="font-bold text-2xl">{t('hr.selectEmployeesHeading')}</h1>
+                            <h1 className="text-lg font-bold text-slate-900">{t('hr.selectEmployeesHeading')}</h1>
                         </div>
                         <div className="hqb-employeeID-checkbox-group">
                             <Command className="rounded-lg border shadow-md w-full">
@@ -358,7 +358,7 @@ export const EmployeesIDSDialogBox = ({ DepartmentID }) => {
                                     <CommandGroup heading={t('hr.allEmployees')}>
                                         {EmployeesIDState.data ? EmployeesIDState.data.map((item, index) => <CommandItem key={index}>
                                             <div className="hqb-employeeID-checkbox flex justify-center items-center gap-2">
-                                                <input type="checkbox" id={`EmployeeID-${index + 1}`} className="border-2 border-gray-700 w-4 h-4" onClick={() => SelectEmployees(item._id)} checked={SelectedEmployeesData.employeeIDArray.includes(item._id)} disabled={item.department ? true : false} />
+                                                <input type="checkbox" id={`EmployeeID-${index + 1}`} className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onClick={() => SelectEmployees(item._id)} checked={SelectedEmployeesData.employeeIDArray.includes(item._id)} disabled={item.department ? true : false} />
                                                 <label htmlFor={`EmployeeID-${index + 1}`} className="text-lg">{`${item.firstname} ${item.lastname}`} <span className="text-xs mx-0.5 overflow-hidden text-ellipsis">{item.department ? `(${item.department.name})` : null}</span> </label>
                                             </div>
                                         </CommandItem>) : null}
@@ -392,7 +392,7 @@ export const RemoveEmployeeFromDepartmentDialogBox = ({ DepartmentName, Departme
         <div className="hqb-remove-employee">
             <Dialog>
                 <DialogTrigger className="hqb-btn-primary text-sm">{t('hr.removeEmployee')}</DialogTrigger>
-                <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
+                <DialogContent className="max-w-md">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <p className="text-lg font-bold min-[250px]:text-center">{t('hr.removeEmployeeFromDepartmentConfirm', DepartmentName)}</p>
                         <div className="hqb-delete-employee-button-group flex gap-2">

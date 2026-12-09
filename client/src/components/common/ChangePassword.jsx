@@ -78,7 +78,7 @@ export const ChangePassword = ({ role = "HR" }) => {
                         value={form.currentPassword}
                         onChange={handleChange}
                         required
-                        className="w-full rounded-md border border-gray-300 px-3 py-2"
+                        className="hqb-input"
                     />
                     <input
                         type="password"
@@ -87,7 +87,7 @@ export const ChangePassword = ({ role = "HR" }) => {
                         value={form.newPassword}
                         onChange={handleChange}
                         required
-                        className="w-full rounded-md border border-gray-300 px-3 py-2"
+                        className="hqb-input"
                     />
                     <input
                         type="password"
@@ -96,7 +96,7 @@ export const ChangePassword = ({ role = "HR" }) => {
                         value={form.confirmPassword}
                         onChange={handleChange}
                         required
-                        className="w-full rounded-md border border-gray-300 px-3 py-2"
+                        className="hqb-input"
                     />
                     {error && <p className="text-red-600 text-sm">{error}</p>}
                     {success && <p className="text-green-600 text-sm">{success}</p>}
