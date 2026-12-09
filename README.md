@@ -56,6 +56,11 @@ cp client/.env.example client/.env
 > 该命令把所有 `isverified !== true` 的账号标记为已验证（**会同时把尚未完成验证的新账号标记为已验证**，
 > 请在确认没有必要保留待验证账号后执行）。
 
+## 云端部署（Railway 试用额度）
+
+使用 Railway 免费试用额度部署到 `*.railway.app`（含 MongoDB + 后端 + 前端），
+详见 [`docs/RAILWAY-DEPLOY.md`](docs/RAILWAY-DEPLOY.md)。
+
 ## 备份
 
 ```bash
