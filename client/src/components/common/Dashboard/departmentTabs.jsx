@@ -43,7 +43,10 @@ export const HRDepartmentTabs = () => {
     const { toast } = useToast()
     const HRDepartmentState = useSelector((state) => state.HRDepartmentPageReducer)
     const dispatch = useDispatch()
-    const [department, setdepartment] = useState(t('hr.allDepartments'))
+    // "全部部门"用与语言无关的哨兵值，避免切换语言后 t('hr.allDepartments') 变化导致
+    // 选中态失效、find 返回 undefined 从而读取 .name 崩溃。显示时再翻译。
+    const ALL_DEPTS = '__ALL_DEPARTMENTS__'
+    const [department, setdepartment] = useState(ALL_DEPTS)
 
     // 根据当前选中的部门名找到完整数据（含 _id），供更新/删除使用
     const currentDepartment = HRDepartmentState.data?.find((item) => item.name === department)
@@ -69,7 +72,7 @@ export const HRDepartmentTabs = () => {
             apiroute: "DELETE",
             data: { departmentID: currentDepartment._id, action: "delete-department" },
         }))
-        setdepartment(t('hr.allDepartments'))
+        setdepartment(ALL_DEPTS)
     }
 
     const departments = []
@@ -126,10 +129,10 @@ export const HRDepartmentTabs = () => {
             <div className="hqb-Dropdown-container flex justify-between items-center">
                 <div className="hqb-drop-down-select flex items-center gap-2 min-[250px]:flex-col sm:flex-row">
                     <h1 className="font-bold sm:text-sm lg:text-lg min-[250px]:hidden sm:flex">{t('hr.departmentColon')}</h1>
-                    <ComboDropDown DepartmentData={departments} CurrentDepartment={department} SetCurrentDepartment={setdepartment} />
+                    <ComboDropDown DepartmentData={departments} CurrentDepartment={department === ALL_DEPTS ? t('hr.allDepartments') : department} SetCurrentDepartment={setdepartment} AllDepartmentsValue={ALL_DEPTS} />
                 </div>
                 <div className="hqb-update-delete-department">
-                    {department !== t('hr.allDepartments') ?
+                    {department !== ALL_DEPTS ?
                         <DropdownMenu>
                             <DropdownMenuTrigger>
                                 <Button className="bg-blue-700 hover:bg-blue-900">
@@ -154,7 +157,7 @@ export const HRDepartmentTabs = () => {
             </div>
             <div className={`hqb-department-container min-[250px]:px-1 sm:px-4 rounded-lg flex flex-col gap-4 h-[100%]`}>
                 {
-                    department === t('hr.allDepartments') ? <AllDepartments DepartmentData={HRDepartmentState} SetCurrentDepartment={setdepartment} /> :
+                    department === ALL_DEPTS ? <AllDepartments DepartmentData={HRDepartmentState} SetCurrentDepartment={setdepartment} /> :
                         <DepartmentContent CurrentDepartmentData={HRDepartmentState.data ? HRDepartmentState.data.find((item) => item.name == department) : null} />
                 }
             </div>
@@ -164,7 +167,7 @@ export const HRDepartmentTabs = () => {
 }
 
 
-export const ComboDropDown = ({ DepartmentData, CurrentDepartment, SetCurrentDepartment }) => {
+export const ComboDropDown = ({ DepartmentData, CurrentDepartment, SetCurrentDepartment, AllDepartmentsValue }) => {
     const { t } = useI18n()
     const [open, setOpen] = useState(false)
 
@@ -193,7 +196,7 @@ export const ComboDropDown = ({ DepartmentData, CurrentDepartment, SetCurrentDep
                                         key={department.value}
                                         value={department.value}
                                         onSelect={(currentValue) => {
-                                            SetCurrentDepartment(currentValue === CurrentDepartment ? t('hr.allDepartments') : currentValue)
+                                            SetCurrentDepartment(currentValue === CurrentDepartment ? AllDepartmentsValue : currentValue)
                                             setOpen(false)
                                         }}
                                     >
