@@ -1,7 +1,6 @@
 /**
  * 轻量 i18n：不引入额外依赖，用 Context 提供 t() 与语言切换。
- * 与博客项目（HeiQiaoBa-personal-site）的实现保持一致：
- * 语言持久化到 localStorage，首次访问按浏览器语言自动选择。
+ * 语言持久化到 localStorage；无历史记录时默认中文（不跟随浏览器语言）。
  */
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { dict } from './dict.js'
@@ -16,7 +15,7 @@ function detectInitialLang() {
   } catch {
     // 隐私模式下 localStorage 不可用，忽略
   }
-  return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
+  return 'zh' // 默认中文；用户可通过右下角按钮切换为英文
 }
 
 /** 语言 Provider：包裹在整个应用外层，提供 t(key) 与切换方法。 */
