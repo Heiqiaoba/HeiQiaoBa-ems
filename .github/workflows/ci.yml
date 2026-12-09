@@ -1,0 +1,49 @@
+# CI：PR 与 push 到 main 时自动跑前后端构建与静态检查。
+# 与个人博客项目（HeiQiaoBa-personal-site）的 ci.yml 风格一致。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  server:
+    name: Backend / 后端
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install dependencies / 安装依赖
+        run: npm ci
+      - name: Syntax check / 语法检查
+        run: find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
+
+  client:
+    name: Frontend / 前端
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install dependencies / 安装依赖
+        run: npm ci
+      - name: Lint / 代码规范
+        run: npm run lint
+      - name: Build / 构建
+        run: npm run build

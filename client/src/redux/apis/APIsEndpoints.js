@@ -1,0 +1,100 @@
+export const APIsEndPoints = {
+    LOGIN: "/api/auth/employee/login",
+    CHECKELOGIN: "/api/auth/employee/check-login",
+    VERIFY_EMAIL: "/api/auth/employee/verify-email",
+    CHECK_VERIFY_EMAIL: "/api/auth/employee/check-verify-email",
+    RESEND_VERIFY_EMAIL: "/api/auth/employee/resend-verify-email",
+    FORGOT_PASSWORD: "/api/auth/employee/forgot-password",
+    RESET_PASSWORD: (token) => `/api/auth/employee/reset-password/${token}`,
+    LOGOUT: "/api/auth/employee/logout",
+    CHANGE_PASSWORD: "/api/auth/employee/change-password",
+    PROFILE: "/api/v1/employee/by-employee"
+}
+
+export const HREndPoints = {
+    SIGNUP: "/api/auth/HR/signup",
+    CHECKLOGIN: "/api/auth/HR/check-login",
+    LOGIN: "/api/auth/HR/login",
+    VERIFY_EMAIL: "/api/auth/HR/verify-email",
+    CHECK_VERIFY_EMAIL: "/api/auth/HR/check-verify-email",
+    RESEND_VERIFY_EMAIL: "/api/auth/HR/resend-verify-email",
+    FORGOT_PASSWORD: "/api/auth/HR/forgot-password",
+    RESET_PASSWORD: (token) => `/api/auth/HR/reset-password/${token}`,
+    LOGOUT: "/api/auth/HR/logout",
+    CHANGE_PASSWORD: "/api/auth/HR/change-password"
+}
+
+export const DashboardEndPoints = {
+    GETDATA: "/api/v1/dashboard/HR-dashboard"
+}
+
+export const HREmployeesPageEndPoints = {
+    GETALL: "/api/v1/employee/all",
+    ADDEMPLOYEE: "/api/auth/employee/signup",
+    GETONE: (EMID) => `/api/v1/employee/by-HR/${EMID}`,
+    DELETE: (EMID) => `/api/v1/employee/delete-employee/${EMID}`
+}
+
+export const HRDepartmentPageEndPoints = {
+    GETALL: "/api/v1/department/all",
+    CREATE: "/api/v1/department/create-department",
+    UPDATE: "/api/v1/department/update-department",
+    DELETE: "/api/v1/department/delete-department"
+}
+
+export const EmployeesIDsEndPoints = {
+    GETALL: "/api/v1/employee/all-employees-ids",
+}
+
+// 员工端只读数据（来自 by-employee 的关联字段）与 HR 各管理页接口
+export const EmployeePortalEndPoints = {
+    PROFILE: "/api/v1/employee/by-employee"
+}
+
+export const HRSalaryEndPoints = {
+    GETALL: "/api/v1/salary/all",
+    CREATE: "/api/v1/salary/create-salary",
+    UPDATE: "/api/v1/salary/update-salary",
+    DELETE: (id) => `/api/v1/salary/delete-salary/${id}`
+}
+
+export const HRNoticeEndPoints = {
+    GETALL: "/api/v1/notice/all",
+    CREATE: "/api/v1/notice/create-notice",
+    UPDATE: "/api/v1/notice/update-notice",
+    DELETE: (id) => `/api/v1/notice/delete-notice/${id}`
+}
+
+export const HRLeaveEndPoints = {
+    GETALL: "/api/v1/leave/all",
+    HR_UPDATE: "/api/v1/leave/HR-update-leave"
+}
+
+export const HRAttendanceEndPoints = {
+    GETALL: "/api/v1/attendance/all"
+}
+
+export const HRRecruitmentEndPoints = {
+    GETALL: "/api/v1/recruitment/all"
+}
+
+export const HRApplicantEndPoints = {
+    GETALL: "/api/v1/applicant/all"
+}
+
+export const HRInterviewEndPoints = {
+    GETALL: "/api/v1/interview-insights/all"
+}
+
+export const HRRequestEndPoints = {
+    GETALL: "/api/v1/generate-request/all",
+    HR_UPDATE: "/api/v1/generate-request/update-request-status"
+}
+
+export const HRCalendarEndPoints = {
+    GETALL: "/api/v1/corporate-calendar/all"
+}
+
+export const HRHRProfilesEndPoints = {
+    GETALL: "/api/v1/HR/all"
+}
