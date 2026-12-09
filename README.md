@@ -56,10 +56,14 @@ cp client/.env.example client/.env
 > 该命令把所有 `isverified !== true` 的账号标记为已验证（**会同时把尚未完成验证的新账号标记为已验证**，
 > 请在确认没有必要保留待验证账号后执行）。
 
-## 云端部署（Railway 试用额度）
+## 云端部署（永久免费，免信用卡）
 
-使用 Railway 免费试用额度部署到 `*.railway.app`（含 MongoDB + 后端 + 前端），
-详见 [`docs/RAILWAY-DEPLOY.md`](docs/RAILWAY-DEPLOY.md)。
+使用 MongoDB Atlas M0 + Render 免费 Web Service + Vercel 免费托管部署，
+三个平台均免绑信用卡、永久免费（后端闲置会休眠）。
+详见 [`docs/FREE-DEPLOY.md`](docs/FREE-DEPLOY.md)。
+
+> 另有一份 Railway 试用额度（约 $5，非永久免费）方案供参考：
+> [`docs/RAILWAY-DEPLOY.md`](docs/RAILWAY-DEPLOY.md)。
 
 ## 备份
 

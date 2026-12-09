@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "$comment": "SPA 回退：Vercel 会先返回真实存在的静态文件，未命中的路由回退到 index.html。",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
