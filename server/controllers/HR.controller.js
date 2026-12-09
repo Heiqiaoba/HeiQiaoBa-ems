@@ -1,6 +1,7 @@
 import { Department } from "../models/Department.model.js"
 import { HumanResources } from "../models/HR.model.js"
 import { Organization } from "../models/Organization.model.js"
+import bcrypt from "bcrypt"
 
 export const HandleAllHR = async (req, res) => {
     try {
@@ -90,5 +91,40 @@ export const HandleDeleteHR = async (req, res) => {
         return res.status(200).json({ success: true, message: "Human Resources Deleted Successfully" })
     } catch (error) {
         return res.status(500).json({ success: false, message: "Internal Server Error", error: error })
+    }
+}
+
+// HR 管理员在当前组织内创建同事：身份取自登录态，禁止提权，密码 bcrypt 哈希。
+export const HandleCreateHR = async (req, res) => {
+    try {
+        const { firstname, lastname, email, password, contactnumber, role } = req.body
+        if (!firstname || !lastname || !email || !password || !contactnumber) {
+            return res.status(400).json({ success: false, message: "All fields are required" })
+        }
+        // 仅允许创建 HR-Admin / HR-Viewer，禁止提到其它角色
+        const safeRole = role === "HR-Viewer" ? "HR-Viewer" : "HR-Admin"
+        const exists = await HumanResources.findOne({ email })
+        if (exists) {
+            return res.status(409).json({ success: false, message: "HR with this email already exists" })
+        }
+        const org = await Organization.findById(req.ORGID)
+        if (!org) {
+            return res.status(404).json({ success: false, message: "Organization not found" })
+        }
+        const hashed = await bcrypt.hash(password, 10)
+        const hr = await HumanResources.create({
+            firstname, lastname, email,
+            password: hashed,
+            contactnumber,
+            role: safeRole,
+            isverified: true,          // 内部创建免邮箱验证
+            tokenVersion: 0,
+            organizationID: org._id,
+        })
+        org.HRs.push(hr._id)
+        await org.save()
+        return res.status(201).json({ success: true, message: "HR created successfully", data: hr })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
     }
 }

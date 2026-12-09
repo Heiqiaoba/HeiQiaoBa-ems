@@ -120,6 +120,7 @@ export const HRCalendarEndPoints = {
 
 export const HRHRProfilesEndPoints = {
     GETALL: "/api/v1/HR/all",
+    CREATE: "/api/v1/HR/create-HR",
     UPDATE: "/api/v1/HR/update-HR",
     DELETE: (id) => `/api/v1/HR/delete-HR/${id}`
 }

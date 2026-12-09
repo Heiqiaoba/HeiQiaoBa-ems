@@ -14,12 +14,25 @@ export const HRProfilesPage = () => {
     const { data, loading, error, refetch } = useFetchList(HRHRProfilesEndPoints.GETALL)
     const list = Array.isArray(data) ? data : []
 
+    const roleOptions = [
+        { value: "HR-Admin", label: "HR-Admin" },
+        { value: "HR-Viewer", label: "HR-Viewer" },
+    ]
     const fields = [
         { name: "firstname", label: t('hr.firstname'), required: true },
         { name: "lastname", label: t('hr.lastname'), required: true },
         { name: "email", label: t('common.email'), type: "email", required: true },
         { name: "contactnumber", label: t('hr.contactNumber'), required: true },
     ]
+    const createFields = [
+        ...fields,
+        { name: "password", label: t('auth.password'), type: "password", required: true },
+        { name: "role", label: t('common.role'), type: "select", options: roleOptions, required: true },
+    ]
+    const createHR = async (v) => {
+        await apiService.post(HRHRProfilesEndPoints.CREATE, v, { withCredentials: true })
+        refetch()
+    }
     const updateHR = (row) => async (v) => {
         await apiService.patch(HRHRProfilesEndPoints.UPDATE, { HRID: row._id, Updatedata: v }, { withCredentials: true })
         refetch()
@@ -52,7 +65,8 @@ export const HRProfilesPage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader exportColumns={columns} exportRows={list} exportName="hr-profiles" title={t('nav.hrProfiles')} subtitle={t('hr.emailVerifyColon')} />
+            <PageHeader exportColumns={columns} exportRows={list} exportName="hr-profiles" title={t('nav.hrProfiles')} subtitle={t('hr.emailVerifyColon')}
+                actions={<CanWrite><CrudDialog title={t('nav.hrProfiles')} triggerLabel={t('common.add')} fields={createFields} onSubmit={createHR} /></CanWrite>} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-form-error">{error}</p>}
