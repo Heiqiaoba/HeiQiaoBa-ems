@@ -1,58 +1,62 @@
-import { ListWrapper } from "../../../components/common/Dashboard/ListDesigns"
-import { HeadingBar } from "../../../components/common/Dashboard/ListDesigns"
 import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { HandleGetHREmployees } from "../../../redux/Thunks/HREmployeesThunk.js"
 import { Loading } from "../../../components/common/loading.jsx"
-import { ListItems } from "../../../components/common/Dashboard/ListDesigns"
-import { ListContainer } from "../../../components/common/Dashboard/ListDesigns"
 import { AddEmployeesDialogBox } from "../../../components/common/Dashboard/dialogboxes.jsx"
 import { useI18n } from "../../../i18n/index.jsx"
 import { CanWrite } from "../../../components/common/CanWrite.jsx"
+import { PageHeader } from "../../../components/common/ui-kit.jsx"
+import { GenericTable } from "../../../components/common/Dashboard/GenericTable.jsx"
+import { EmployeeDetailsDialogBox, DeleteEmployeeDialogBox } from "../../../components/common/Dashboard/dialogboxes.jsx"
+
 export const HREmployeesPage = () => {
     const { t } = useI18n()
     const dispatch = useDispatch()
     const HREmployeesState = useSelector((state) => state.HREmployeesPageReducer)
-    const table_headings = [
-        t('hr.fullName'),
-        t('auth.email'),
-        t('common.department'),
-        t('hr.contactNumber'),
-        t('hr.modifyEmployee'),
-    ]
+    const role = useSelector((state) => state.HRReducer?.role)
 
     useEffect(() => {
-        if (HREmployeesState.fetchData) {
-            dispatch(HandleGetHREmployees({ apiroute: "GETALL" }))
-        }
+        if (HREmployeesState.fetchData) dispatch(HandleGetHREmployees({ apiroute: "GETALL" }))
     }, [HREmployeesState.fetchData])
 
     useEffect(() => {
         dispatch(HandleGetHREmployees({ apiroute: "GETALL" }))
     }, [])
 
-    if (HREmployeesState.isLoading) {
-        return (
-            <Loading />
-        )
-    }
+    if (HREmployeesState.isLoading) return <Loading />
+
+    const columns = [
+        {
+            key: "name",
+            label: t('hr.fullName'),
+            render: (row) => <span className="font-medium text-slate-900">{`${row?.firstname ?? ""} ${row?.lastname ?? ""}`.trim() || "-"}</span>,
+        },
+        { key: "email", label: t('auth.email') },
+        {
+            key: "department",
+            label: t('common.department'),
+            render: (row) => row?.department?.name ?? t('hr.notSpecified'),
+        },
+        { key: "contactnumber", label: t('hr.contactNumber') },
+        {
+            key: "actions",
+            label: t('hr.modifyEmployee'),
+            render: (row) => (
+                <div className="flex items-center gap-1">
+                    <EmployeeDetailsDialogBox EmployeeID={row._id} />
+                    {role !== "HR-Viewer" && <DeleteEmployeeDialogBox EmployeeID={row._id} />}
+                </div>
+            ),
+        },
+    ]
 
     return (
-        <div className="hqb-employee-page-content w-full mx-auto my-10 flex flex-col gap-5 h-[94%]">
-            <div className="hqb-employees-heading flex justify-between items-center md:pe-5">
-                <h1 className="min-[250px]:text-xl md:text-4xl font-bold">{t('nav.employees')}</h1>
-                <div className="hqb-employee-create-button">
-                    <CanWrite><AddEmployeesDialogBox /></CanWrite>
-                </div>
-            </div>
-            <div className="hqb-employees-data flex flex-col gap-4 md:pe-5 overflow-auto">
-                <ListWrapper>
-                    <HeadingBar table_layout={"grid-cols-5"} table_headings={table_headings} i18nKeys={['hr.fullName', 'auth.email', 'common.department', 'hr.contactNumber', 'hr.modifyEmployee']} />
-                </ListWrapper>
-                <ListContainer>
-                    <ListItems TargetedState={HREmployeesState} />
-                </ListContainer>
-            </div>
+        <div className="hqb-page">
+            <PageHeader
+                title={t('nav.employees')}
+                actions={<CanWrite><AddEmployeesDialogBox /></CanWrite>}
+            />
+            <GenericTable columns={columns} rows={HREmployeesState.data} />
         </div>
     )
 }
