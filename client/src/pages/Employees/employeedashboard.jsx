@@ -12,7 +12,8 @@ import { LinkCard } from "../../components/common/ui-kit.jsx"
 export const EmployeeDashboard = () => {
     const { t } = useI18n()
     const navigate = useNavigate()
-    const [name, setName] = useState("")
+    const [profile, setProfile] = useState(null)
+    const name = profile ? `${profile.firstname ?? ""} ${profile.lastname ?? ""}`.trim() : ""
 
     const portalLinks = [
         { to: "/auth/employee/attendance", title: t('employee.myAttendance'), description: t('employee.myAttendanceDesc'), icon: CalendarDays, tone: "indigo" },
@@ -29,7 +30,7 @@ export const EmployeeDashboard = () => {
                 const response = await apiService.get(APIsEndPoints.PROFILE, { withCredentials: true })
                 if (cancelled) return
                 const profile = response?.data?.data ?? {}
-                setName(`${profile.firstname ?? ""} ${profile.lastname ?? ""}`.trim())
+                setProfile(profile)
             } catch (error) {
                 if (!cancelled && error?.response?.status === 401) navigate("/auth/employee/login")
             }
@@ -63,6 +64,23 @@ export const EmployeeDashboard = () => {
                     </h1>
                     <p className="mt-2 text-slate-500">{t('employee.portalDesc') ?? t('employee.portal')}</p>
                 </div>
+
+                {/* 个人数据概览 */}
+                {profile && (
+                    <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        {[
+                            { label: t('employee.myAttendance'), value: profile.attendance?.attendancelog?.length ?? 0, icon: CalendarDays },
+                            { label: t('employee.mySalary'), value: profile.salary?.length ?? 0, icon: Wallet },
+                            { label: t('employee.notices'), value: profile.notice?.length ?? 0, icon: Megaphone },
+                            { label: t('employee.myLeave'), value: profile.leaverequest?.length ?? 0, icon: CalendarClock },
+                        ].map(({ label, value, icon: Icon }) => (
+                            <div key={label} className="hqb-card flex items-center gap-3 p-4">
+                                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><Icon size={19} /></span>
+                                <div><p className="text-xl font-bold text-slate-900">{value}</p><p className="truncate text-xs text-slate-500">{label}</p></div>
+                            </div>
+                        ))}
+                    </div>
+                )}
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label={t('employee.portal.access')}>
                     {portalLinks.map(({ to, title, description, icon, tone }) => (

@@ -12,7 +12,9 @@ export const isRecordObject = (item) => (
  * @returns {{ objects: object[], idCount: number, total: number }}
  */
 export const splitRecords = (value) => {
-    const list = Array.isArray(value) ? value : []
+    // 后端 populate 后：salary/notice/leaverequest 是对象数组，attendance 是单个对象。
+    // 单个对象也算一条可展示记录，避免考勤页空白。
+    const list = Array.isArray(value) ? value : (isRecordObject(value) ? [value] : [])
     const objects = []
     let idCount = 0
 

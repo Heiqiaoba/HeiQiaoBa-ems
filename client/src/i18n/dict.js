@@ -119,6 +119,7 @@ export const dict = {
     'employee.myLeave': '我的请假',
     'employee.myLeaveDesc': '查看请假记录',
     'employee.recordsCount': (n) => `共 ${n} 条记录，详细明细请联系 HR。`,
+    'employee.recordsTotal': '记录总数',
     'employee.noRecords': (what) => `暂无可展示的${what}`,
 
     // HR 仪表盘
@@ -427,6 +428,7 @@ export const dict = {
     'employee.myLeave': 'My Leave',
     'employee.myLeaveDesc': 'View leave requests',
     'employee.recordsCount': (n) => `${n} record(s). Contact HR for details.`,
+    'employee.recordsTotal': 'Total Records',
     'employee.noRecords': (what) => `No ${what} to display`,
 
     'hr.dashboard': 'Dashboard',

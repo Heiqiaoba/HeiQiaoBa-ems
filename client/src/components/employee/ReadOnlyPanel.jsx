@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Sparkles } from "lucide-react"
 import { apiService } from "@/redux/apis/APIService"
 import { APIsEndPoints } from "@/redux/apis/APIsEndpoints"
 import { splitRecords } from "./readOnlyData"
@@ -74,6 +74,9 @@ export const ReadOnlyPanel = ({
                         <h1 className="hqb-page-title">{title}</h1>
                         <p className="hqb-page-subtitle">{subtitle}</p>
                     </div>
+                    <button onClick={() => navigate("/auth/employee/self-service")} className="hqb-btn-primary ml-auto hidden gap-1.5 sm:flex">
+                        <Sparkles size={15} /> {t('employee.selfService') ?? "Self Service"}
+                    </button>
                 </div>
 
                 {loading && (
@@ -86,6 +89,10 @@ export const ReadOnlyPanel = ({
 
                 {!loading && !error && (
                     <>
+                        <div className="mb-4 flex items-center justify-between rounded-lg border border-indigo-100 bg-indigo-50/60 px-4 py-3">
+                            <span className="text-sm font-medium text-indigo-900">{t('employee.recordsTotal') ?? "Total records"}</span>
+                            <span className="text-xl font-bold text-indigo-700">{rows.length + idCount}</span>
+                        </div>
                         {idCount > 0 && (
                             <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                                 {t('employee.recordsCount', idCount)}
