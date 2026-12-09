@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { Building2, Users, Megaphone, Pencil, Trash2, Search, ArrowLeft } from "lucide-react"
+import { Building2, Users, Megaphone, Pencil, Trash2, Search, ArrowLeft, LayoutGrid, List, ChevronLeft, ChevronRight } from "lucide-react"
 import { HandleGetHRDepartments, HandlePatchHRDepartments, HandleDeleteHRDepartments } from "../../../redux/Thunks/HRDepartmentPageThunk.js"
 import { Loading } from "../../../components/common/loading.jsx"
 import { CreateDepartmentDialogBox, EmployeesIDSDialogBox, RemoveEmployeeFromDepartmentDialogBox } from "../../../components/common/Dashboard/dialogboxes.jsx"
@@ -26,6 +26,10 @@ export const HRDepartmentPage = () => {
     const canWrite = role !== "HR-Viewer"
     const [selectedId, setSelectedId] = useState(null)
     const [query, setQuery] = useState("")
+    const [memberQuery, setMemberQuery] = useState("")
+    const [memberView, setMemberView] = useState("auto") // auto | grid | table
+    const [memberPage, setMemberPage] = useState(1)
+    const PAGE_SIZE = 10
 
     useEffect(() => {
         dispatch(HandleGetHRDepartments({ apiroute: "GETALL" }))
@@ -46,6 +50,21 @@ export const HRDepartmentPage = () => {
 
     const totalEmployees = departments.reduce((sum, d) => sum + (Array.isArray(d.employees) ? d.employees.length : 0), 0)
 
+    // 成员搜索/分页：人少用卡片、人多默认表格，避免长列表
+    const allMembers = selected?.employees ?? []
+    const filteredMembers = useMemo(() => {
+        const q = memberQuery.trim().toLowerCase()
+        if (!q) return allMembers
+        return allMembers.filter((e) => {
+            const name = `${e.firstname ?? ""} ${e.lastname ?? ""}`.toLowerCase()
+            return name.includes(q) || (e.email ?? "").toLowerCase().includes(q)
+        })
+    }, [allMembers, memberQuery])
+    const effectiveView = memberView === "auto" ? (allMembers.length > 6 ? "table" : "grid") : memberView
+    const totalPages = Math.max(1, Math.ceil(filteredMembers.length / PAGE_SIZE))
+    const safePage = Math.min(memberPage, totalPages)
+    const pageMembers = filteredMembers.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
+
     const handleRename = () => {
         if (!selected) return
         const newName = window.prompt(t('hr.newDepartmentName'), selected.name)
@@ -58,6 +77,13 @@ export const HRDepartmentPage = () => {
         if (!window.confirm(t('hr.deleteDepartmentConfirm', selected.name))) return
         dispatch(HandleDeleteHRDepartments({ apiroute: "DELETE", data: { departmentID: selected._id, action: "delete-department" } }))
         setSelectedId(null)
+    }
+
+    const openDepartment = (id) => {
+        setSelectedId(id)
+        setMemberQuery("")
+        setMemberPage(1)
+        setMemberView("auto")
     }
 
     if (state.isLoading && departments.length === 0) return <Loading />
@@ -97,13 +123,31 @@ export const HRDepartmentPage = () => {
                     </div>
 
                     <div className="p-6">
-                        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700">
-                            <Users size={16} className="text-indigo-500" />
-                            {t('hr.employeesCount', selected.employees?.length ?? 0)}
-                        </h3>
-                        {selected.employees?.length > 0 ? (
+                        {/* 成员标题 + 工具栏 */}
+                        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <Users size={16} className="text-indigo-500" />
+                                {t('hr.employeesCount', allMembers.length)}
+                            </h3>
+                            {allMembers.length > 0 && (
+                                <div className="flex items-center gap-2">
+                                    <div className="relative">
+                                        <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                                        <input value={memberQuery} onChange={(e) => { setMemberQuery(e.target.value); setMemberPage(1) }} placeholder={t('common.search')} className="hqb-input h-9 w-44 pl-9 text-xs" />
+                                    </div>
+                                    <div className="flex rounded-lg border border-slate-200 bg-white p-0.5">
+                                        <button onClick={() => setMemberView("grid")} title="Grid" className={`flex h-8 w-8 items-center justify-center rounded-md transition ${effectiveView === "grid" ? "bg-indigo-50 text-indigo-600" : "text-slate-400 hover:text-slate-600"}`}><LayoutGrid size={15} /></button>
+                                        <button onClick={() => setMemberView("table")} title="Table" className={`flex h-8 w-8 items-center justify-center rounded-md transition ${effectiveView === "table" ? "bg-indigo-50 text-indigo-600" : "text-slate-400 hover:text-slate-600"}`}><List size={15} /></button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {filteredMembers.length === 0 ? (
+                            <EmptyState icon={Users} message={memberQuery ? t('common.nodata') : t('common.nodata')} />
+                        ) : effectiveView === "grid" ? (
                             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                {selected.employees.map((emp, i) => (
+                                {pageMembers.map((emp, i) => (
                                     <div key={emp._id} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-indigo-200 hover:shadow-sm">
                                         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold ${ACCENTS[i % ACCENTS.length].icon}`}>
                                             {(emp.firstname?.[0] ?? "")}{(emp.lastname?.[0] ?? "")}
@@ -117,7 +161,46 @@ export const HRDepartmentPage = () => {
                                 ))}
                             </div>
                         ) : (
-                            <EmptyState icon={Users} message={t('common.nodata')} />
+                            <div className="overflow-hidden rounded-xl border border-slate-200">
+                                <table className="hqb-table">
+                                    <thead>
+                                        <tr>
+                                            <th>{t('hr.fullName')}</th>
+                                            <th>{t('auth.email')}</th>
+                                            <th>{t('hr.contactNumber')}</th>
+                                            {canWrite && <th className="text-right">{t('hr.modifyEmployee')}</th>}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {pageMembers.map((emp, i) => (
+                                            <tr key={emp._id}>
+                                                <td>
+                                                    <div className="flex items-center gap-3">
+                                                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${ACCENTS[i % ACCENTS.length].icon}`}>
+                                                            {(emp.firstname?.[0] ?? "")}{(emp.lastname?.[0] ?? "")}
+                                                        </span>
+                                                        <span className="font-medium text-slate-900">{`${emp.firstname ?? ""} ${emp.lastname ?? ""}`.trim()}</span>
+                                                    </div>
+                                                </td>
+                                                <td className="text-slate-500">{emp.email}</td>
+                                                <td className="text-slate-500">{emp.contactnumber ?? "-"}</td>
+                                                {canWrite && <td className="text-right"><RemoveEmployeeFromDepartmentDialogBox DepartmentName={selected.name} DepartmentID={selected._id} EmployeeID={emp._id} /></td>}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+
+                        {/* 分页 */}
+                        {filteredMembers.length > PAGE_SIZE && (
+                            <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+                                <span>{filteredMembers.length} {t('hr.stat.employees')} · {safePage}/{totalPages}</span>
+                                <div className="flex items-center gap-1">
+                                    <button disabled={safePage <= 1} onClick={() => setMemberPage(safePage - 1)} className="hqb-btn-secondary h-8 px-2 disabled:opacity-40"><ChevronLeft size={15} /></button>
+                                    <button disabled={safePage >= totalPages} onClick={() => setMemberPage(safePage + 1)} className="hqb-btn-secondary h-8 px-2 disabled:opacity-40"><ChevronRight size={15} /></button>
+                                </div>
+                            </div>
                         )}
 
                         <h3 className="mb-4 mt-8 flex items-center gap-2 text-sm font-semibold text-slate-700">
@@ -154,7 +237,7 @@ export const HRDepartmentPage = () => {
                             {filtered.map((d, i) => {
                                 const accent = ACCENTS[i % ACCENTS.length]
                                 return (
-                                    <button key={d._id} onClick={() => setSelectedId(d._id)} className="hqb-card group overflow-hidden text-left transition-all hover:-translate-y-0.5 hover:shadow-md">
+                                    <button key={d._id} onClick={() => openDepartment(d._id)} className="hqb-card group overflow-hidden text-left transition-all hover:-translate-y-0.5 hover:shadow-md">
                                         <div className={`h-1.5 w-full ${accent.bar}`} />
                                         <div className="p-5">
                                             <div className="flex items-start justify-between gap-3">
