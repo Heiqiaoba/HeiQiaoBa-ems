@@ -28,7 +28,7 @@ export const HeadingBar = ({ table_layout, table_headings, i18nKeys }) => {
 
 export const ListContainer = ({ children }) => {
     return (
-        <div className={`hqb-list-item-container px-2 py-2 border-2 border-blue-700 rounded-lg w-auto`}>
+        <div className={`hqb-list-item-container p-3 rounded-xl border border-slate-200 bg-white`}>
             {children}
         </div>
     )

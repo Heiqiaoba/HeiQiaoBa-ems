@@ -47,7 +47,7 @@ export const FormSubmitToast = ({ formdata }) => {
             <Button
                 variant="outline"
                 onClick={SubmitFormData}
-                className="bg-blue-800 border-2 border-blue-800 px-4 py-2 text-white font-bold rounded-lg hover:bg-white hover:text-blue-800"
+                className="hqb-btn-primary"
             >
                 {t('hr.addEmployee')}
             </Button>

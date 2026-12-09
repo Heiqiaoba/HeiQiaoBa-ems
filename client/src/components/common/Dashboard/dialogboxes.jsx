@@ -127,13 +127,13 @@ export const EmployeeDetailsDialogBox = ({ EmployeeID }) => {
         <div className="hqb-Employees-Details-container">
             <Dialog>
                 <div>
-                    <DialogTrigger className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 border-blue-800 min-[250px]:px-2 min-[250px]:py-1 sm:px-1 sm:py-0.5 xl:px-2 xl:py-1 rounded-md hover:bg-blue-800 hover:text-white">{t('common.view')}</DialogTrigger>
+                    <DialogTrigger className="hqb-btn-primary text-sm">{t('common.view')}</DialogTrigger>
                 </div>
                 <DialogContent className="max-w-[315px] lg:max-w-[55vw] 2xl:max-w-[45vw]">
                     <div className="hqb-employee-data-container flex flex-col gap-4">
                         <div className="hqb-employee-profile-logo flex items-center gap-3">
-                            <div className="hqb-logo border-2 border-blue-800 rounded-[50%] flex justify-center items-center">
-                                <p className="font-bold text-2xl text-blue-700 p-2">{`${employeeData.firstname.slice(0, 1).toUpperCase()} ${employeeData.lastname.slice(0, 1).toUpperCase()}`}</p>
+                            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100">
+                                <p className="text-lg font-bold text-indigo-700">{`${employeeData.firstname.slice(0, 1).toUpperCase()} ${employeeData.lastname.slice(0, 1).toUpperCase()}`}</p>
                             </div>
                             <div className="hqb-employee-fullname">
                                 <p className="font-bold text-2xl">{`${employeeData.firstname} ${employeeData.lastname}`}</p>
@@ -202,7 +202,7 @@ export const DeleteEmployeeDialogBox = ({ EmployeeID }) => {
     return (
         <div className="hqb-delete-employee-dialog-container">
             <Dialog>
-                <DialogTrigger className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 border-blue-800 min-[250px]:px-2 min-[250px]:py-1 sm:px-1 sm:py-0.5 xl:px-2 xl:py-1 rounded-md hover:bg-blue-800 hover:text-white">{t('common.delete')}</DialogTrigger>
+                <DialogTrigger className="hqb-btn-primary text-sm">{t('common.delete')}</DialogTrigger>
                 <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <p className="text-lg font-bold min-[250px]:text-center">{t('hr.deleteEmployeeConfirm')}</p>
@@ -254,7 +254,7 @@ export const CreateDepartmentDialogBox = () => {
 
     return (
         <Dialog>
-            <DialogTrigger className="min-[250px]:text-sm sm:text-lg min-[250px]:px-2 min-[250px]:py-1 sm:px-4 sm:py-2 bg-blue-700 font-bold text-white rounded-lg border-2 border-blue-700 hover:bg-white hover:text-blue-700">{t('hr.createDepartment')}</DialogTrigger>
+            <DialogTrigger className="hqb-btn-primary">{t('hr.createDepartment')}</DialogTrigger>
             <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
                 <div className="hqb-create-department-container flex flex-col gap-4">
                     <div className="hqb-create-department-heading">
@@ -285,9 +285,9 @@ export const CreateDepartmentDialogBox = () => {
                         </div>
                         <div className="hqb-create-department-button flex justify-center items-center">
                             {
-                                (formdata.name.trim().length === 0 || formdata.description.trim().length === 0) ? <Button className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 bg-blue-700 border-blue-700 px-2 py-1 rounded-md hover:bg-white hover:text-blue-700" onClick={() => ShowToast()}>{t('hr.create')}</Button> :
+                                (formdata.name.trim().length === 0 || formdata.description.trim().length === 0) ? <Button className="hqb-btn-primary text-sm" onClick={() => ShowToast()}>{t('hr.create')}</Button> :
                                     <DialogClose asChild>
-                                        <Button className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 bg-blue-700 border-blue-700 px-2 py-1 rounded-md hover:bg-white hover:text-blue-700" onClick={() => CreateDepartment()}>{t('hr.create')}</Button>
+                                        <Button className="hqb-btn-primary text-sm" onClick={() => CreateDepartment()}>{t('hr.create')}</Button>
                                     </DialogClose>
                             }
                         </div>
@@ -367,9 +367,9 @@ export const EmployeesIDSDialogBox = ({ DepartmentID }) => {
                             </Command>
                         </div>
                         <div className="hqb-employeeID-checkbox-button-group flex justify-center items-center gap-2">
-                            <Button className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 bg-blue-700 border-blue-700 px-2 py-1 rounded-lg hover:bg-white hover:text-blue-700" onClick={() => SetEmployees()}>{t('common.add')}</Button>
+                            <Button className="hqb-btn-primary text-sm" onClick={() => SetEmployees()}>{t('common.add')}</Button>
                             <DialogClose asChild>
-                                <Button className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 bg-blue-700 border-blue-700 px-2 py-1 rounded-lg hover:bg-white hover:text-blue-700" onClick={() => ClearSelectedEmployeesData()}>{t('common.cancel')}</Button>
+                                <Button className="hqb-btn-primary text-sm" onClick={() => ClearSelectedEmployeesData()}>{t('common.cancel')}</Button>
                             </DialogClose>
                         </div>
                     </div>}
@@ -391,7 +391,7 @@ export const RemoveEmployeeFromDepartmentDialogBox = ({ DepartmentName, Departme
     return (
         <div className="hqb-remove-employee">
             <Dialog>
-                <DialogTrigger className="hqb-btn-sm hqb-btn-blue-700 text-md border-2 border-blue-800 min-[250px]:px-2 min-[250px]:py-1 sm:px-1 sm:py-0.5 xl:px-2 xl:py-1 rounded-md hover:bg-blue-800 hover:text-white">{t('hr.removeEmployee')}</DialogTrigger>
+                <DialogTrigger className="hqb-btn-primary text-sm">{t('hr.removeEmployee')}</DialogTrigger>
                 <DialogContent className="max-w-[315px] lg:max-w-[35vw] 2xl:max-w-[30vw]">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <p className="text-lg font-bold min-[250px]:text-center">{t('hr.removeEmployeeFromDepartmentConfirm', DepartmentName)}</p>
