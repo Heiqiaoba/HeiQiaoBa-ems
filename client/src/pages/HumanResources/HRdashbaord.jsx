@@ -27,7 +27,7 @@ export const HRDashbaord = () => {
 
 
     return (
-        <div className="hqb-HR-dashboard-container flex">
+        <div className="hqb-HR-dashboard-container flex min-h-screen w-full overflow-x-hidden">
 
             <div className="hqb-HRDashboard-sidebar">
                 <SidebarProvider>
@@ -37,7 +37,7 @@ export const HRDashbaord = () => {
                     </div>
                 </SidebarProvider>
             </div>
-            <div className="hqb-HRdashboard-container h-screen w-full min-[250px]:mx-1 md:mx-2 flex flex-col">
+            <div className="hqb-HRdashboard-container min-h-screen w-full min-w-0 flex-1 md:mx-2 flex flex-col">
                 <Outlet />
             </div>
         </div>

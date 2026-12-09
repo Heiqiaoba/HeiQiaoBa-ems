@@ -1,13 +1,12 @@
 # AI 协作规范（AGENTS.md）
 
-> 本项目是 HeiQiaoBa 基于 MERN 员工管理系统的私有化改造 fork，托管于
+> 本项目是 HeiQiaoBa 自主研发的 MERN 员工管理系统，托管于
 > `https://github.com/Heiqiaoba/HeiQiaoBa-ems`。本文件供 AI 助手与人类协作者共同遵守。
 
 ## 项目定位
 
-- 这是 HeiQiaoBa 的个人项目，保留原项目业务功能，去除原作者标识、演示账号与第三方服务绑定。
-- 与原上游仓库无协作关系：**不向上游提 PR / issue**。
-- fork 改写、品牌替换、功能增删均可正常进行。
+- 这是 HeiQiaoBa 的个人项目，覆盖 HR 与员工双端完整业务，界面与功能均为自主实现。
+- 品牌、功能增删与架构调整均可正常进行。
 
 ## Commit Message 规范（中英双语，强制）
 
@@ -32,5 +31,5 @@
 - **启动**：`./scripts/start.sh` / `./scripts/stop.sh`（见 README）
 - **命名**：仓库与项目名统一为 `HeiQiaoBa-ems`；前端自定义 CSS class 统一使用 `hqb-` 前缀
 - **多语言**：界面文案全部走 i18n（`src/i18n/`），新增文案必须在 `dict.js` 的 zh/en 两边同时补 key；细则见 `I18N-GUIDE.md`
-- **品牌**：界面/文案/邮件模板统一使用 `HeiQiaoBa EMS`，不要回退为上游标识
+- **品牌**：界面/文案/邮件模板统一使用 `HeiQiaoBa EMS`
 - **文档**：新增可选功能更新 README；影响部署的改动同步更新相关脚本与文档

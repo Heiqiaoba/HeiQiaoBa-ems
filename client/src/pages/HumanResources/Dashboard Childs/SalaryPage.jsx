@@ -80,7 +80,7 @@ export const SalaryPage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.salaries')} actions={<CanWrite><CrudDialog title={t('nav.salaries')} triggerLabel={t('common.add')} fields={fields} onSubmit={createSalary} /></CanWrite>} />
+            <PageHeader exportColumns={columns} exportRows={filtered} exportName="salaries" title={t('nav.salaries')} actions={<CanWrite><CrudDialog title={t('nav.salaries')} triggerLabel={t('common.add')} fields={fields} onSubmit={createSalary} /></CanWrite>} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-form-error">{error}</p>}

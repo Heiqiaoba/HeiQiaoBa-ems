@@ -81,7 +81,7 @@ export const RequestPage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.requests')} actions={<CanWrite><CrudDialog title={t('nav.requests')} triggerLabel={t('common.add')} fields={fields} onSubmit={createRequest} /></CanWrite>} />
+            <PageHeader exportColumns={columns} exportRows={filtered} exportName="requests" title={t('nav.requests')} actions={<CanWrite><CrudDialog title={t('nav.requests')} triggerLabel={t('common.add')} fields={fields} onSubmit={createRequest} /></CanWrite>} />
             {(error || actionError) && <p className="hqb-form-error">{error || actionError}</p>}
             {loading ? <Loading height="h-64" /> : (
                 <>

@@ -54,7 +54,7 @@ export const ResetHRPasswordPage = () => {
     return (
         <div className="hqb-reset-password-container">
             <LoadingBar ref={loadingbar} />
-            <div className="hqb-reset-password-content flex justify-center items-center h-[100vh]">
+            <div className="hqb-reset-password-content flex min-h-screen items-center justify-center">
                 <Reset_Password handlepasswordsubmit={handlepasswordsubmit} handlepasswordform={handlepasswordform} passworderror={passworderror} targetstate={HRState} submitLabel={t('auth.resetPassword')} errorFallback={HRState.error?.message || t('common.error')} />
             </div>
         </div>

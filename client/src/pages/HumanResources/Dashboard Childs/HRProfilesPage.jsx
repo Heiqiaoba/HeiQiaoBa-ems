@@ -52,7 +52,7 @@ export const HRProfilesPage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.hrProfiles')} subtitle={t('hr.emailVerifyColon')} />
+            <PageHeader exportColumns={columns} exportRows={list} exportName="hr-profiles" title={t('nav.hrProfiles')} subtitle={t('hr.emailVerifyColon')} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-form-error">{error}</p>}

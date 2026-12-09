@@ -55,7 +55,7 @@ export const AttendancePage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.attendance')} />
+            <PageHeader exportColumns={columns} exportRows={filtered} exportName="attendance" title={t('nav.attendance')} />
             {error && <p className="hqb-form-error">{error}</p>}
             {loading ? <Loading height="h-64" /> : (
                 <>

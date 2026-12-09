@@ -80,7 +80,7 @@ export const NoticePage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.notices')} actions={<CanWrite><CrudDialog title={t('hr.issueNotices')} triggerLabel={t('hr.issueNotices')} fields={fields} onSubmit={createNotice} /></CanWrite>} />
+            <PageHeader exportColumns={columns} exportRows={data} exportName="notices" title={t('nav.notices')} actions={<CanWrite><CrudDialog title={t('hr.issueNotices')} triggerLabel={t('hr.issueNotices')} fields={fields} onSubmit={createNotice} /></CanWrite>} />
             {loading ? <Loading height="h-64" /> : <>{error && <p className="hqb-form-error">{error}</p>}<GenericTable columns={columns} rows={data} /></>}
         </div>
     )

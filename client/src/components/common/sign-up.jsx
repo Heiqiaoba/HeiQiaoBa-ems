@@ -12,7 +12,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
         <>
             {employeestate.error.status ? <ErrorPopup error={employeestate.error.message} /> : null}
             {errorpopup ? <ErrorPopup error={t('auth.passwordNoMatch')} /> : null}
-            <div className="hqb-HR-form-content justify-center items-center min-[250px]:w-[90%] 2xl:w-[80%] grid grid-cols-1 min-[900px]:grid-cols-2 mx-auto">
+            <div className="hqb-HR-form-content mx-auto grid w-full max-w-4xl grid-cols-1 items-center justify-center gap-6 min-[900px]:grid-cols-2">
 
                 <div className="hqb-form-img mx-auto">
                     <img src="/assets/Employee-Welcome.jpg" alt="HeiQiaoBa EMS" className=" min-[250px]:max-w-[15rem] min-[600px]:max-w-sm min-[900px]:max-w-sm 2xl:max-w-md" />
@@ -26,7 +26,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
 
                         <div className="hqb-form-content flex gap-8 min-[250px]:flex-col sm:flex-row">
 
-                            <div className="hqb-form-section-first min-[250px]:w-[80vw] sm:w-[30vw] md:w-[20vw] flex flex-col gap-5 sm:text-sm lg:text-md xl:text-lg">
+                            <div className="hqb-form-section-first w-full flex flex-col gap-4 sm:text-sm lg:text-md xl:text-lg">
 
                                 <div className="hqb-form-field">
                                     <label htmlFor="firstname" className="hqb-label">
@@ -83,7 +83,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
                                 </div>
                             </div>
 
-                            <div className="hqb-form-section-second sm:w-[30vw] md:w-[20vw] flex flex-col gap-5 sm:text-sm lg:text-md xl:text-lg">
+                            <div className="hqb-form-section-second w-full flex flex-col gap-4 sm:text-sm lg:text-md xl:text-lg">
 
                                 <div className="hqb-form-field">
                                     <label htmlFor="email" className="hqb-label">
@@ -142,7 +142,7 @@ export const SignUP = ({ handlesignupform, handlesubmitform, stateformdata, erro
 
                         </div>
 
-                        <div className="hqb-sign-up-button flex justify-between items-end min-[250px]:w-[80vw] sm:w-[65vw] md:w-[42vw] 3xl:w-[41.5vw]">
+                        <div className="hqb-sign-up-button flex flex-wrap justify-between items-center gap-3 w-full">
                             <Button className="min-[250px]:text-xs min-[250px]:px-2 min-[250px]:py-1 sm:px-4 sm:py-2 sm:text-sm md:text-md  px-4 py-2 bg-purple-700 border-2 border-purple-700 text-white font-bold rounded-lg hover:bg-white hover:text-purple-700 hover:cursor-pointer" onClick={handlesubmitform}>{t("auth.signup")}</Button>
 
                             <div className="hqb-sign-in-button flex justify-center items-center gap-2">

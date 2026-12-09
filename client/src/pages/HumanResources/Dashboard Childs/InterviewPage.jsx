@@ -79,7 +79,7 @@ export const InterviewPage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.interviews')} actions={<CanWrite><CrudDialog title={t('nav.interviews')} triggerLabel={t('hr.interview.date')} fields={fields} onSubmit={createInterview} /></CanWrite>} />
+            <PageHeader exportColumns={columns} exportRows={data} exportName="interviews" title={t('nav.interviews')} actions={<CanWrite><CrudDialog title={t('nav.interviews')} triggerLabel={t('hr.interview.date')} fields={fields} onSubmit={createInterview} /></CanWrite>} />
             {loading ? <Loading height="h-64" /> : <>{error && <p className="hqb-form-error">{error}</p>}<GenericTable columns={columns} rows={data} /></>}
         </div>
     )

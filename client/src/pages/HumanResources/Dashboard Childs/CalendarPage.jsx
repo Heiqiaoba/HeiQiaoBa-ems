@@ -50,7 +50,7 @@ export const CalendarPage = () => {
     const list = Array.isArray(data) ? data : []
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.calendar') ?? "Calendar"} subtitle={t('hr.eventTitle') ?? undefined} actions={<CanWrite><CrudDialog title={t('nav.calendar') ?? "Calendar"} triggerLabel={t('common.add')} fields={fields} onSubmit={createEvent} /></CanWrite>} />
+            <PageHeader exportColumns={columns} exportRows={list} exportName="calendar" title={t('nav.calendar') ?? "Calendar"} subtitle={t('hr.eventTitle') ?? undefined} actions={<CanWrite><CrudDialog title={t('nav.calendar') ?? "Calendar"} triggerLabel={t('common.add')} fields={fields} onSubmit={createEvent} /></CanWrite>} />
             {loading ? <Loading height="h-64" /> : (
                 <>
                     {error && <p className="hqb-form-error">{error}</p>}

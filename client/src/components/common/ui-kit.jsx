@@ -1,15 +1,21 @@
 // 现代 SaaS 通用 UI 组件（hqb- 前缀）。
 // 统一页面头部、统计卡片、状态徽章、空状态，供各页面复用，保证视觉一致。
 import { ArrowUpRight } from "lucide-react"
+import { ExportButton } from "./ExportButton.jsx"
 
 /** 页面头部：标题 + 副标题 + 右侧操作区 */
-export const PageHeader = ({ title, subtitle, actions }) => (
+export const PageHeader = ({ title, subtitle, actions, exportColumns, exportRows, exportName }) => (
     <div className="hqb-page-header">
         <div>
             <h1 className="hqb-page-title">{title}</h1>
             {subtitle && <p className="hqb-page-subtitle">{subtitle}</p>}
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        {(actions || exportColumns) && (
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+                {actions}
+                {exportColumns && <ExportButton columns={exportColumns} rows={exportRows ?? []} fileName={exportName ?? "export"} />}
+            </div>
+        )}
     </div>
 )
 

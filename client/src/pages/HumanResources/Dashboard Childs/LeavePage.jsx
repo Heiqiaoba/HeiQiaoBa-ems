@@ -91,7 +91,7 @@ export const LeavePage = () => {
 
     return (
         <div className="hqb-page">
-            <PageHeader title={t('nav.leaves')} actions={<CanWrite><CrudDialog title={t('nav.leaves')} triggerLabel={t('common.add')} fields={fields} onSubmit={createLeave} /></CanWrite>} />
+            <PageHeader exportColumns={columns} exportRows={filtered} exportName="leaves" title={t('nav.leaves')} actions={<CanWrite><CrudDialog title={t('nav.leaves')} triggerLabel={t('common.add')} fields={fields} onSubmit={createLeave} /></CanWrite>} />
             {(error || actionError) && <p className="hqb-form-error">{error || actionError}</p>}
             {loading ? <Loading height="h-64" /> : (
                 <>
