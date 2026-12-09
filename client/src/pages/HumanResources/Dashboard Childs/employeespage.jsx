@@ -7,6 +7,9 @@ import { AddEmployeesDialogBox, EmployeeDetailsDialogBox, DeleteEmployeeDialogBo
 import { useI18n } from "../../../i18n/index.jsx"
 import { CanWrite } from "../../../components/common/CanWrite.jsx"
 import { PageHeader, StatCard, StatusBadge, EmptyState } from "../../../components/common/ui-kit.jsx"
+import { CrudDialog } from "../../../components/common/CrudDialog.jsx"
+import { apiService } from "../../../redux/apis/APIService.js"
+import { HREmployeesPageEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 
 const AVATAR_TONES = ["bg-indigo-100 text-indigo-700", "bg-emerald-100 text-emerald-700", "bg-amber-100 text-amber-700", "bg-violet-100 text-violet-700", "bg-sky-100 text-sky-700", "bg-rose-100 text-rose-700"]
 
@@ -120,7 +123,27 @@ export const HREmployeesPage = () => {
                                     <td>
                                         <div className="flex items-center justify-end gap-1">
                                             <EmployeeDetailsDialogBox EmployeeID={e._id} />
-                                            {canWrite && <DeleteEmployeeDialogBox EmployeeID={e._id} />}
+                                            {canWrite && (
+                                                <>
+                                                    <CrudDialog
+                                                        mode="edit"
+                                                        title={t('hr.modifyEmployee')}
+                                                        triggerLabel={t('common.update')}
+                                                        fields={[
+                                                            { name: "firstname", label: t('hr.firstname'), required: true },
+                                                            { name: "lastname", label: t('hr.lastname'), required: true },
+                                                            { name: "email", label: t('auth.email'), type: "email", required: true },
+                                                            { name: "contactnumber", label: t('hr.contactNumber'), required: true },
+                                                        ]}
+                                                        initial={{ firstname: e.firstname, lastname: e.lastname, email: e.email, contactnumber: e.contactnumber }}
+                                                        onSubmit={async (v) => {
+                                                            await apiService.patch(HREmployeesPageEndPoints.UPDATE, { employeeID: e._id, UpdatedData: v }, { withCredentials: true })
+                                                            dispatch(HandleGetHREmployees({ apiroute: "GETALL" }))
+                                                        }}
+                                                    />
+                                                    <DeleteEmployeeDialogBox EmployeeID={e._id} />
+                                                </>
+                                            )}
                                         </div>
                                     </td>
                                 </tr>

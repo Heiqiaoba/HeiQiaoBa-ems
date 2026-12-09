@@ -122,3 +122,26 @@ export const HandleEmployeeDelete = async (req, res) => {
         return res.status(500).json({ success: false, error: error, message: "internal server error" })
     }
 }
+
+
+// HR 端更新员工基础信息：仅允许修改白名单字段，禁止提权（role/isverified/organizationID 等）
+export const HandleHREmployeeUpdate = async (req, res) => {
+    try {
+        const { employeeID, UpdatedData } = req.body
+        if (!employeeID || !UpdatedData) {
+            return res.status(400).json({ success: false, message: "Missing employeeID or UpdatedData" })
+        }
+        const employee = await Employee.findOne({ _id: employeeID, organizationID: req.ORGID })
+        if (!employee) {
+            return res.status(404).json({ success: false, message: "employee not found" })
+        }
+        const allowed = ["firstname", "lastname", "email", "contactnumber", "department"]
+        for (const key of allowed) {
+            if (UpdatedData[key] !== undefined) employee[key] = UpdatedData[key]
+        }
+        await employee.save()
+        return res.status(200).json({ success: true, message: "Employee updated successfully", data: employee })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
+    }
+}
