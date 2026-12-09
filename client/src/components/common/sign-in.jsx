@@ -1,12 +1,47 @@
 import { ErrorPopup } from "./error-popup"
 import { Link } from "react-router-dom"
+import { useEffect, useState } from "react"
 import { useI18n } from "../../i18n/index.jsx"
+import { apiService } from "../../redux/apis/APIService"
 
-export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedstate, statevalue, redirectpath }) => {
+export const SignIn = ({ image, handlesigninform, handlesigninsubmit, targetedstate, statevalue, redirectpath, demoType }) => {
     const { t } = useI18n()
+    // 只读体验账号（来自后端 /public-config，未配置则静默隐藏）
+    const [demo, setDemo] = useState(null)
+
+    useEffect(() => {
+        if (!demoType) return
+        let cancelled = false
+        apiService.get("/api/v1/public-config")
+            .then((res) => {
+                if (cancelled) return
+                setDemo(demoType === "HR" ? res.data?.demoHR : res.data?.demoEmployee)
+            })
+            .catch(() => { /* 公开配置不可用时静默忽略，不影响登录 */ })
+        return () => { cancelled = true }
+    }, [demoType])
+
+    const fillDemo = () => {
+        if (!demo) return
+        handlesigninform({ target: { name: "email", value: demo.email } })
+        handlesigninform({ target: { name: "password", value: demo.password } })
+    }
+
     return (
         <>
             {targetedstate.error.status ? <ErrorPopup error={targetedstate.error.message} /> : null}
+            {demo && (
+                <div className="hqb-demo-account mx-auto my-3 max-w-sm rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm">
+                    <p className="font-bold text-indigo-800">{t('login.demo.title')}</p>
+                    <p className="text-indigo-700">{t('login.demo.desc')}</p>
+                    <p className="my-1 break-all font-mono text-indigo-900">
+                        {demo.email} / {demo.password}
+                    </p>
+                    <button type="button" onClick={fillDemo} className="hqb-btn-sm rounded bg-indigo-600 px-2 py-1 text-white hover:bg-indigo-700">
+                        {t('login.demo.fill')}
+                    </button>
+                </div>
+            )}
             <div className="flex min-h-full flex-1 min-[200px]:flex-col md:flex-row md:items-center justify-center px-6 py-12 lg:px-8 md:gap-5">
 
                 <div className="sm:mx-auto sm:w-full sm:max-w-sm lg:mx-10">

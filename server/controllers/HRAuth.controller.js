@@ -142,7 +142,7 @@ export const HandleHRLogin = async (req, res) => {
         GenerateJwtTokenAndSetCookiesHR(res, HR._id, HR.role, HR.organizationID, currentVersion)
         HR.lastlogin = new Date()
         await HR.save()
-        return res.status(200).json({ success: true, message: "HR Login Successfull", type: "HRLogin" })
+        return res.status(200).json({ success: true, message: "HR Login Successfull", type: "HRLogin", role: HR.role })
     }
     catch (error) {
         return res.status(500).json({ success: false, message: "Internal Server Error", error: error, type: "HRLogin" })
@@ -164,7 +164,7 @@ export const HandleHRCheck = async (req, res) => {
         if (!HR) {
             return res.status(404).json({ success: false, message: "HR not found", type: "checkHR" })
         }
-        return res.status(200).json({ success: true, message: "HR Already Logged In", type: "checkHR" })
+        return res.status(200).json({ success: true, message: "HR Already Logged In", type: "checkHR", role: HR.role })
     } catch (error) {
         return res.status(500).json({ success: false, error: error, message: "internal error", type: "checkHR" })
     }

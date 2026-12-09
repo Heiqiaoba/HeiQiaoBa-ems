@@ -24,6 +24,7 @@ export const AsyncReducer = (builder, thunk) => {
             // 只有明确的 LOGIN / CHECKLOGIN 才设登录态；forgot/reset 成功不代表已登录
             else if (route === "LOGIN" || route === "CHECKELOGIN") {
                 state.isAuthenticated = action.payload?.success;
+                state.role = action.payload?.role ?? null
             }
         })
         .addCase(thunk.rejected, (state, action) => {
@@ -66,6 +67,7 @@ export const HRAsyncReducer = (builder, thunk) => {
                 state.isLoading = false;
                 state.isAuthenticated = true
                 state.isAuthourized = true
+                state.role = action.payload?.role ?? null
                 state.error.status = false;
                 state.data = action.payload;
             }

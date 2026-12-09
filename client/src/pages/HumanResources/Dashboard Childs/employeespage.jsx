@@ -8,6 +8,7 @@ import { ListItems } from "../../../components/common/Dashboard/ListDesigns"
 import { ListContainer } from "../../../components/common/Dashboard/ListDesigns"
 import { AddEmployeesDialogBox } from "../../../components/common/Dashboard/dialogboxes.jsx"
 import { useI18n } from "../../../i18n/index.jsx"
+import { CanWrite } from "../../../components/common/CanWrite.jsx"
 export const HREmployeesPage = () => {
     const { t } = useI18n()
     const dispatch = useDispatch()
@@ -41,7 +42,7 @@ export const HREmployeesPage = () => {
             <div className="hqb-employees-heading flex justify-between items-center md:pe-5">
                 <h1 className="min-[250px]:text-xl md:text-4xl font-bold">{t('nav.employees')}</h1>
                 <div className="hqb-employee-create-button">
-                    <AddEmployeesDialogBox />
+                    <CanWrite><AddEmployeesDialogBox /></CanWrite>
                 </div>
             </div>
             <div className="hqb-employees-data flex flex-col gap-4 md:pe-5 overflow-auto">

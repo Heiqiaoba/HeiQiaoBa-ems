@@ -171,7 +171,7 @@ export const HandleEmplyoeeLogin = async (req, res) => {
         employee.lastlogin = new Date()
 
         await employee.save()
-        return res.status(200).json({ success: true, message: "Emplyoee Login Successfull" })
+        return res.status(200).json({ success: true, message: "Emplyoee Login Successfull", role: employee.role })
 
     } catch (error) {
         res.status(500).json({ success: false, message: "Internal Server Error", error: error })
@@ -185,7 +185,7 @@ export const HandleEmployeeCheck = async (req, res) => {
         if (!employee) {
             return res.status(404).json({ success: false, message: "Employee not found" })
         }
-        return res.status(200).json({ success: true, message: "Employee Already Logged In" })
+        return res.status(200).json({ success: true, message: "Employee Already Logged In", role: employee.role })
     } catch (error) {
         return res.status(500).json({ success: false, error: error, message: "internal error" })
     }

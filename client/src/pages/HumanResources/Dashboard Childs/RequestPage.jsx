@@ -1,4 +1,6 @@
 import { useState } from "react"
+import { useSelector } from "react-redux"
+import { isHRViewer } from "../../../utils/role"
 import { GenericTable } from "../../../components/common/Dashboard/GenericTable.jsx"
 import { useFetchList } from "../../../components/common/Dashboard/useFetchList.js"
 import { useHRId } from "../../../components/common/Dashboard/useHRId.js"
@@ -15,6 +17,8 @@ const StatusBadge = ({ status, label }) => (
 
 export const RequestPage = () => {
     const { t } = useI18n()
+    const role = useSelector((state) => state.HRReducer?.role)
+    const canWrite = !isHRViewer(role)
     const { data, loading, error, refetch } = useFetchList(HRRequestEndPoints.GETALL)
     const hrId = useHRId()
     const [actionError, setActionError] = useState("")
@@ -65,7 +69,7 @@ export const RequestPage = () => {
         {
             key: "actions",
             label: t('common.actions'),
-            render: (row) => row?.status === "Pending" ? (
+            render: (row) => row?.status === "Pending" && canWrite ? (
                 <div className="hqb-request-actions flex gap-2">
                     <button
                         type="button"

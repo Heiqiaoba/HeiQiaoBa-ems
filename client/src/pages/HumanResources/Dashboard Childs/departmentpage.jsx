@@ -1,6 +1,7 @@
 import { HRDepartmentTabs } from "../../../components/common/Dashboard/departmentTabs"
 import { CreateDepartmentDialogBox } from "../../../components/common/Dashboard/dialogboxes"
 import { useI18n } from "../../../i18n/index.jsx"
+import { CanWrite } from "../../../components/common/CanWrite.jsx"
 export const HRDepartmentPage = () => {
     const { t } = useI18n()
     return (
@@ -9,7 +10,7 @@ export const HRDepartmentPage = () => {
                 <h1 className="min-[250px]:text-2xl md:text-4xl font-bold">
                     {t('nav.departments')}
                 </h1>
-                <CreateDepartmentDialogBox />
+                <CanWrite><CreateDepartmentDialogBox /></CanWrite>
             </div>
             <HRDepartmentTabs />
         </div>

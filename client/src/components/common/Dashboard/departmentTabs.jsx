@@ -35,6 +35,7 @@ import { DepartmentListItems } from "./ListDesigns.jsx"
 import { useToast } from "../../../hooks/use-toast.js"
 import { EmployeesIDSDialogBox } from "./dialogboxes.jsx"
 import { useI18n } from "../../../i18n/index.jsx"
+import { CanWrite } from "../CanWrite.jsx"
 
 
 
@@ -133,7 +134,7 @@ export const HRDepartmentTabs = () => {
                 </div>
                 <div className="hqb-update-delete-department">
                     {department !== ALL_DEPTS ?
-                        <DropdownMenu>
+                        <CanWrite><DropdownMenu>
                             <DropdownMenuTrigger>
                                 <Button className="bg-blue-700 hover:bg-blue-900">
                                     <img src="/assets/HR-Dashboard/settings.png" alt="" className="w-5" />
@@ -152,7 +153,7 @@ export const HRDepartmentTabs = () => {
                                     </Button>
                                 </div>
                             </DropdownMenuContent>
-                        </DropdownMenu> : null}
+                        </DropdownMenu></CanWrite> : null}
                 </div>
             </div>
             <div className={`hqb-department-container min-[250px]:px-1 sm:px-4 rounded-lg flex flex-col gap-4 h-[100%]`}>
@@ -243,7 +244,7 @@ export const DepartmentContent = ({ CurrentDepartmentData }) => {
                         </TabsTrigger>
                     </TabsList>
                     <div className="hqb-edit-employees-dialog-box">
-                        <EmployeesIDSDialogBox DepartmentID={CurrentDepartmentData._id} />
+                        <CanWrite><EmployeesIDSDialogBox DepartmentID={CurrentDepartmentData._id} /></CanWrite>
                     </div>
                 </div>
                 <TabsContent value="account" className={`border-2 border-blue-500 rounded-lg min-[250px]:h-[100%] md:h-[85%] min-[1650px]:h-[90%] overflow-auto p-2`}>

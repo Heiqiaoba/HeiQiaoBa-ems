@@ -31,7 +31,7 @@ const HumanResourcesSchema = new Schema({
     },
     role: {
         type: String,
-        enum: ["HR-Admin", "Employee"],
+        enum: ["HR-Admin", "Employee", "HR-Viewer"],
         required: true,
         default: "HR-Admin"
     },

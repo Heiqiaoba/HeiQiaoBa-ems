@@ -18,6 +18,7 @@ import InterviewInsightRouter from './routes/InterviewInsights.route.js'
 import GenerateRequestRouter from './routes/GenerateRequest.route.js'
 import CorporateCalendarRouter from './routes/CorporateCalendar.route.js'
 import BalanceRouter from './routes/Balance.route.js'
+import PublicConfigRouter from './routes/PublicConfig.route.js'
 import { ConnectDB } from './config/connectDB.js';
 import cookieParser from 'cookie-parser';
 import cors from "cors"
@@ -85,6 +86,9 @@ app.use("/api/v1/generate-request", GenerateRequestRouter)
 app.use("/api/v1/corporate-calendar", CorporateCalendarRouter)
 
 app.use("/api/v1/balance", BalanceRouter)
+
+// 公开配置（游客账号展示，无需鉴权）；放在鉴权路由之前无妨，路径独立
+app.use("/api/v1", PublicConfigRouter)
 
 // 404 兜底
 app.use((req, res) => {

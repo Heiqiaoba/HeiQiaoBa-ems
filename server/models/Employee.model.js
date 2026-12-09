@@ -31,7 +31,7 @@ const EmployeeSchema = new Schema({
     },
     role: {
         type: String,
-        enum: ["HR-Admin", "Employee"],
+        enum: ["HR-Admin", "Employee", "Employee-Viewer"],
         required: true,
     },
     lastlogin: {

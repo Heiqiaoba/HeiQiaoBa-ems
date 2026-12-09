@@ -10,6 +10,7 @@ const EmployeeSlice = createSlice({
         isAuthenticated: false,
         isAuthourized: false,
         isVerified: false,
+        role: null,
         isResetPasswords: false,
         error: {
             status: false,

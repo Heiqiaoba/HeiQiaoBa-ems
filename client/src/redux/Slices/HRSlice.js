@@ -11,7 +11,8 @@ const HRSlice = createSlice({
         isSignUp: false,
         isAuthourized: false,
         isVerified: false,
-        isVerifiedEmailAvailable : false, 
+        role: null,
+        isVerifiedEmailAvailable : false,
         isResetPassword: false,
         error: {
             status: false,  

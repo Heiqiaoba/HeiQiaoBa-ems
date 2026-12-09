@@ -59,7 +59,7 @@ export const HRLogin = () => {
         <div>
             <div className="hqb-employee-login-content flex justify-center items-center h-[100vh]">
                 <LoadingBar ref={loadingbar} />
-                <SignIn image={"/assets/Employee-Welcome.jpg"} handlesigninform={handlesigninform} handlesigninsubmit={handlesigninsubmit} targetedstate={HRState} statevalue={signinform} redirectpath={"/auth/HR/forgot-password"} errorFallback={t('msg.invalidCredentials')} />
+                <SignIn image={"/assets/Employee-Welcome.jpg"} handlesigninform={handlesigninform} handlesigninsubmit={handlesigninsubmit} targetedstate={HRState} statevalue={signinform} redirectpath={"/auth/HR/forgot-password"} errorFallback={t('msg.invalidCredentials')} demoType="HR" />
             </div>
         </div>
     )

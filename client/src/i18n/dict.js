@@ -200,6 +200,9 @@ export const dict = {
     // 员工认证 / 通用认证组件（i18n-employee 新增）
     'auth.entry.employee': '员工',
     'auth.entry.hrAdmin': 'HR 管理员',
+    'login.demo.title': '只读体验账号',
+    'login.demo.desc': '可直接登录浏览，无法进行任何增删改操作：',
+    'login.demo.fill': '一键填入',
     'auth.emailAddress': '邮箱地址',
     'auth.enterYourEmail': '请输入你的邮箱地址',
     'auth.getResetEmail': '获取重置邮件',
@@ -480,6 +483,9 @@ export const dict = {
     // Employee auth / common auth components (added by i18n-employee)
     'auth.entry.employee': 'Employee',
     'auth.entry.hrAdmin': 'HR-Admin',
+    'login.demo.title': 'Read-only demo account',
+    'login.demo.desc': 'Sign in to browse — no create, edit, or delete allowed:',
+    'login.demo.fill': 'Fill in',
     'auth.emailAddress': 'Email address',
     'auth.enterYourEmail': 'Enter Your Email Address',
     'auth.getResetEmail': 'Get Reset Email',
