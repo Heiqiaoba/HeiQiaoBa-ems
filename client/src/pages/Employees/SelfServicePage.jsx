@@ -55,18 +55,22 @@ export const SelfServicePage = () => {
     const todayLog = profile?.attendance?.attendancelog?.find((l) => fmtDate(l.logdate) === today())
     const punchedStatus = todayLog?.logstatus ?? null
 
-    const punch = async (status) => {
+    const punch = async () => {
         try {
             if (!profile?.attendance?._id) {
                 await apiService.post("/api/v1/attendance/initialize", {}, { withCredentials: true })
             }
             await apiService.patch("/api/v1/attendance/update-attendance", {
-                attendanceID: profile.attendance._id, status, currentdate: today(),
+                attendanceID: profile.attendance._id, status: "Present", currentdate: today(),
             }, { withCredentials: true })
             await loadProfile()
             show("success", t('employee.punchSuccess') ?? "Attendance recorded")
         } catch (err) { fail(err) }
     }
+
+    const fmtTime = (d) => d ? new Date(d).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null
+    const checkin = fmtTime(todayLog?.checkintime)
+    const checkout = fmtTime(todayLog?.checkouttime)
 
     const submitLeave = async (e) => {
         e.preventDefault()
@@ -166,9 +170,15 @@ export const SelfServicePage = () => {
                             <p className="mb-4 text-sm text-slate-500">
                                 {punchedStatus ? `${t('employee.punchedToday') ?? "Recorded today:"} ${punchedStatus}` : (t('employee.notPunched') ?? "Not recorded yet")}
                             </p>
+                            {(checkin || checkout) && (
+                                <div className="mb-4 flex gap-4 text-sm">
+                                    <span className="text-slate-600">{t('employee.checkin')}: <b className={checkin ? "text-emerald-600" : "text-slate-400"}>{checkin ?? "-"}</b></span>
+                                    <span className="text-slate-600">{t('employee.checkout')}: <b className={checkout ? "text-indigo-600" : "text-slate-400"}>{checkout ?? "-"}</b></span>
+                                </div>
+                            )}
                             <div className="flex gap-2">
-                                <button onClick={() => punch("Present")} className="hqb-btn-primary flex-1">{t('employee.punchIn') ?? "Present"}</button>
-                                <button onClick={() => punch("Absent")} className="hqb-btn-secondary flex-1">{t('employee.punchOut') ?? "Absent"}</button>
+                                <button onClick={punch} disabled={!!checkin} className="hqb-btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-50">{checkin ? t('employee.checkedIn') : t('employee.checkin')}</button>
+                                <button onClick={punch} disabled={!checkin || !!checkout} className="hqb-btn-secondary flex-1 disabled:cursor-not-allowed disabled:opacity-50">{checkout ? t('employee.checkedOut') : t('employee.checkout')}</button>
                             </div>
                         </section>
 

@@ -23,6 +23,14 @@ const AttendanceSchema = new Schema({
                 type: String,
                 required: true,
                 enum: ['Present', 'Absent', 'Not Specified']
+            },
+            checkintime: {
+                type: Date,
+                default: null
+            },
+            checkouttime: {
+                type: Date,
+                default: null
             }
         }
     ],

@@ -85,17 +85,28 @@ export const HandleUpdateAttendance = async (req, res) => {
             return res.status(404).json({ success: false, message: "Attendance not found" })
         }
 
+        const now = new Date()
         const FindDate = attendance.attendancelog.find((item) => item.logdate.toISOString().split("T")[0] === currentdate)
 
+        // 签到：首次打卡写 checkintime；签退：写 checkouttime 且不覆盖已设状态
         if (!FindDate) {
             const newLog = {
                 logdate: currentdate,
-                logstatus: status
+                logstatus: status,
+                checkintime: now,
+                checkouttime: null
             }
             attendance.attendancelog.push(newLog)
         }
         else {
-            FindDate.logstatus = status
+            // 签退（第二次打卡）：保留原状态，只补签退时间
+            if (FindDate.checkintime && !FindDate.checkouttime) {
+                FindDate.checkouttime = now
+            } else if (!FindDate.checkintime) {
+                // HR 已记状态但没有打卡时间：员工补打卡视作签到，保留 HR 状态不被覆盖
+                FindDate.checkintime = now
+            }
+            // 已完整打卡（签到+签退）则不再变更
         }
 
         await attendance.save()
