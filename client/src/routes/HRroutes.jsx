@@ -21,6 +21,7 @@ import { RequestPage } from "../pages/HumanResources/Dashboard Childs/RequestPag
 import { HRProfilesPage } from "../pages/HumanResources/Dashboard Childs/HRProfilesPage.jsx"
 import { CalendarPage } from "../pages/HumanResources/Dashboard Childs/CalendarPage.jsx"
 import { OrgSettingsPage } from "../pages/HumanResources/Dashboard Childs/OrgSettingsPage.jsx"
+import { AuditLogPage } from "../pages/HumanResources/Dashboard Childs/AuditLogPage.jsx"
 import { BalancePage } from "../pages/HumanResources/Dashboard Childs/BalancePage.jsx"
 export const HRRoutes = [
     {
@@ -82,6 +83,10 @@ export const HRRoutes = [
             {
                 path: "/HR/dashboard/org-settings",
                 element: <OrgSettingsPage />,
+            },
+            {
+                path: "/HR/dashboard/audit-logs",
+                element: <AuditLogPage />,
             },
             {
                 path: "/HR/dashboard/calendar",

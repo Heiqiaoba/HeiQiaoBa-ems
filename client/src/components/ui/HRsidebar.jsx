@@ -10,7 +10,7 @@ import { NavLink } from "react-router-dom"
 import {
     LayoutDashboard, Users, Building2, Wallet, Megaphone,
     CalendarCheck, CalendarDays, BriefcaseBusiness, UserSearch,
-    ClipboardList, ContactRound, CalendarRange, PiggyBank, Settings,
+    ClipboardList, ContactRound, CalendarRange, PiggyBank, Settings, ScrollText,
 } from "lucide-react"
 import { LogoutButton } from "../common/LogoutButton.jsx"
 import { ChangePassword } from "../common/ChangePassword.jsx"
@@ -31,6 +31,7 @@ const navItems = [
     { to: "/HR/dashboard/hr-profiles", key: "nav.hrProfiles", icon: ContactRound },
     { to: "/HR/dashboard/calendar", key: "nav.calendar", icon: CalendarRange },
     { to: "/HR/dashboard/org-settings", key: "nav.orgSettings", icon: Settings },
+    { to: "/HR/dashboard/audit-logs", key: "nav.auditLog", icon: ScrollText },
     { to: "/HR/dashboard/balances", key: "nav.balances", icon: PiggyBank },
 ]
 

@@ -1,4 +1,5 @@
 import { Balance } from "../models/Balance.model.js"
+import { writeAuditLog } from "./AuditLog.controller.js"
 
 export const HandleCreateBalance = async (req, res) => {
     try {
@@ -75,6 +76,13 @@ export const HandleDeleteBalance = async (req, res) => {
     try {
         const { balanceID } = req.params
         const deletedBalance = await Balance.findOneAndDelete({ _id: balanceID, organizationID: req.ORGID })
+        // 审计：删除账户余额留痕
+        await writeAuditLog(req, {
+            action: "delete",
+            entityType: "balance",
+            entityID: deletedBalance?._id || null,
+            detail: `balance ${deletedBalance?.balance ?? ""}`
+        })
         if (!deletedBalance) {
             return res.status(404).json({ success: false, message: "Balance Record not found" })
         }

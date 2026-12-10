@@ -1,4 +1,5 @@
 import { Employee } from "../models/Employee.model.js"
+import { writeAuditLog } from "./AuditLog.controller.js"
 import { Salary } from "../models/Salary.model.js"
 
 export const HandleCreateSalary = async (req, res) => {
@@ -118,6 +119,13 @@ export const HandleDeleteSalary = async (req, res) => {
 
         await employee.save()
         await salary.deleteOne()
+        // 审计：删除工资记录留痕
+        await writeAuditLog(req, {
+            action: "delete",
+            entityType: "salary",
+            entityID: salary._id,
+            detail: `basicpay ${salary.basicpay ?? ""}`
+        })
 
         return res.status(200).json({ success: true, message: "Salary deleted successfully" })
 

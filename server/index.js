@@ -14,6 +14,7 @@ import LeaveRouter from './routes/Leave.route.js'
 import LeaveBalanceRouter from './routes/LeaveBalance.route.js'
 import NotificationRouter from './routes/Notification.route.js'
 import OrgSettingsRouter from './routes/OrgSettings.route.js'
+import AuditLogRouter from './routes/AuditLog.route.js'
 import AttendanceRouter from './routes/Attendance.route.js'
 import RecruitmentRouter from './routes/Recuritment.route.js'
 import ApplicantRouter from './routes/Applicant.route.js'
@@ -78,6 +79,7 @@ app.use("/api/v1/leave", LeaveRouter)
 app.use("/api/v1/leave-balance", LeaveBalanceRouter)
 app.use("/api/v1/notification", NotificationRouter)
 app.use("/api/v1/org-settings", OrgSettingsRouter)
+app.use("/api/v1/audit-logs", AuditLogRouter)
 
 app.use("/api/v1/attendance", AttendanceRouter)
 

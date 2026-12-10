@@ -1,4 +1,5 @@
 import { Department } from "../models/Department.model.js"
+import { writeAuditLog } from "./AuditLog.controller.js"
 import { Employee } from "../models/Employee.model.js"
 
 export const HandleCreateDepartment = async (req, res) => {
@@ -125,6 +126,13 @@ export const HandleDeleteDepartment = async (req, res) => {
             await Employee.updateMany({ _id: { $in: department.employees }, organizationID: req.ORGID }, { $set: { department: null } })
 
             await Department.findOneAndDelete({ _id: departmentID, organizationID: req.ORGID })
+            // 审计：删除部门留痕
+            await writeAuditLog(req, {
+                action: "delete",
+                entityType: "department",
+                entityID: department._id || null,
+                entityLabel: department?.name || departmentID
+            })
 
             return res.status(200).json({ success: true, message: "Department deleted successfully", type: "DepartmentDelete" })
         }

@@ -119,6 +119,15 @@ export const HandleEmployeeDelete = async (req, res) => {
         await organization.save()
         await employee.deleteOne()
 
+        // 审计：删除员工留痕
+        await writeAuditLog(req, {
+            action: "delete",
+            entityType: "employee",
+            entityID: employee._id,
+            entityLabel: `${employee.firstname ?? ""} ${employee.lastname ?? ""}`.trim(),
+            detail: employee.employeeid || ""
+        })
+
         return res.status(200).json({ success: true, message: "Employee deleted successfully", type : "EmployeeDelete" })
     } catch (error) {
         return res.status(500).json({ success: false, error: error, message: "internal server error" })

@@ -3,6 +3,7 @@ import { HumanResources } from "../models/HR.model.js"
 import { Leave } from "../models/Leave.model.js"
 import { LeaveBalance } from "../models/LeaveBalance.model.js"
 import { pushNotification } from "./Notification.controller.js"
+import { writeAuditLog } from "./AuditLog.controller.js"
 
 // 审批通过时按请假类型扣减年度额度；拒绝时回滚已扣的天数
 const adjustBalanceOnStatus = async (leave, organizationID) => {
@@ -154,6 +155,15 @@ export const HandleUpdateLeavebyHR = async (req, res) => {
             })
         }
 
+        // 审计：审批操作留痕
+        await writeAuditLog(req, {
+            action: leave.status === "Approved" ? "approve" : (leave.status === "Rejected" ? "reject" : "update"),
+            entityType: "leave",
+            entityID: leave._id,
+            entityLabel: leave.title || leave.leavetype,
+            detail: `status ${prevStatus} -> ${leave.status}`
+        })
+
         return res.status(200).json({ success: true, message: "Leave record updated successfully", data: leave })
     } catch (error) {
         return res.status(500).json({ success: false, message: "Internal server error" })
@@ -175,6 +185,15 @@ export const HandleDeleteLeave = async (req, res) => {
 
         await employee.save()
         await leave.deleteOne()
+
+        // 审计：删除请假记录留痕
+        await writeAuditLog(req, {
+            action: "delete",
+            entityType: "leave",
+            entityID: leave._id,
+            entityLabel: leave.title || leave.leavetype,
+            detail: `${leave.startdate?.toISOString?.().slice(0, 10) || ""} ~ ${leave.enddate?.toISOString?.().slice(0, 10) || ""}`
+        })
 
         return res.status(200).json({ success: true, message: "Leave record deleted successfully" })
     } catch (error) {

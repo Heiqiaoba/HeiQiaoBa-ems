@@ -21,7 +21,7 @@ export const VerifyEmployeeVerificationToken = (req, res, next) => {
     }
 }
 
-export const VerifyHRVerificationToken = (req, res, next) => {
+export const VerifyHRVerificationToken = async (req, res, next) => {
     const token = req.cookies.HRtoken
     if (!token) {
         return res.status(401).json({ success: false, message: "请先登录以验证邮箱", gologin: true })
@@ -30,6 +30,11 @@ export const VerifyHRVerificationToken = (req, res, next) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
         req.HRid = decoded.HRid
         req.ORGID = decoded.ORGID
+        // 审计日志用：取操作者姓名（失败不阻塞请求）
+        try {
+            const hr = await HumanResources.findById(decoded.HRid).select("firstname lastname").lean()
+            req.HRname = hr ? `${hr.firstname ?? ""} ${hr.lastname ?? ""}`.trim() : ""
+        } catch (e) { req.HRname = "" }
         next()
     } catch (error) {
         res.clearCookie("HRtoken")
@@ -88,6 +93,11 @@ export const VerifyhHRToken = async (req, res, next) => {
         }
         req.HRid = decoded.HRid
         req.ORGID = decoded.ORGID
+        // 审计日志用：取操作者姓名（失败不阻塞请求）
+        try {
+            const hrDoc = await HumanResources.findById(decoded.HRid).select("firstname lastname").lean()
+            req.HRname = hrDoc ? `${hrDoc.firstname ?? ""} ${hrDoc.lastname ?? ""}`.trim() : ""
+        } catch (e) { req.HRname = "" }
         req.Role = decoded.HRrole
         next()
     } catch (error) {

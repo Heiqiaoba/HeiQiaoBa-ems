@@ -1,4 +1,5 @@
 import { Department } from "../models/Department.model.js"
+import { writeAuditLog } from "./AuditLog.controller.js"
 import { Employee } from "../models/Employee.model.js"
 import { HumanResources } from "../models/HR.model.js"
 import { Notice } from "../models/Notice.model.js"
@@ -188,6 +189,14 @@ export const HandleDeleteNotice = async (req, res) => {
 
             await employee.save()
             await notice.deleteOne()
+            // 审计：删除公告留痕
+            await writeAuditLog(req, {
+                action: "delete",
+                entityType: "notice",
+                entityID: notice._id,
+                entityLabel: notice.title || "",
+                detail: notice.audience || ""
+            })
 
             return res.status(200).json({ success: true, message: "Notice deleted successfully" })
         }
@@ -198,6 +207,14 @@ export const HandleDeleteNotice = async (req, res) => {
 
             await department.save()
             await notice.deleteOne()
+            // 审计：删除公告留痕
+            await writeAuditLog(req, {
+                action: "delete",
+                entityType: "notice",
+                entityID: notice._id,
+                entityLabel: notice.title || "",
+                detail: notice.audience || ""
+            })
 
             return res.status(200).json({ success: true, message: "Notice deleted successfully" })
         }
