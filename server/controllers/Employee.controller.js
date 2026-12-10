@@ -3,6 +3,7 @@ import { Employee } from "../models/Employee.model.js"
 import { Organization } from "../models/Organization.model.js"
 import { Leave } from "../models/Leave.model.js"
 import { GenerateRequest } from "../models/GenerateRequest.model.js"
+import { validateLeaveDates, findOverlappingLeave, checkLeaveBalance } from "../utils/leaveValidation.js"
 
 export const HandleAllEmployees = async (req, res) => {
     try {
@@ -25,7 +26,7 @@ export const HandleAllEmployeesIDS = async (req, res) => {
 export const HandleEmployeeByHR = async (req, res) => {
     try {
         const { employeeId } = req.params
-        const employee = await Employee.findOne({ _id: employeeId, organizationID: req.ORGID }).select("firstname lastname email contactnumber department attendance notice salary leaverequest generaterequest")
+        const employee = await Employee.findOne({ _id: employeeId, organizationID: req.ORGID }).select("firstname lastname email contactnumber department employeeid dateofjoining position employmenttype attendance notice salary leaverequest generaterequest")
 
         if (!employee) {
             return res.status(404).json({ success: false, message: "employee not found" })
@@ -41,7 +42,7 @@ export const HandleEmployeeByHR = async (req, res) => {
 export const HandleEmployeeByEmployee = async (req, res) => {
     try {
         const employee = await Employee.findOne({ _id: req.EMid, organizationID: req.ORGID })
-            .select("firstname lastname email contactnumber department attendance notice salary leaverequest generaterequest")
+            .select("firstname lastname email contactnumber department employeeid dateofjoining position employmenttype attendance notice salary leaverequest generaterequest")
             // 员工端只读页需要展示记录详情；populate 关联文档，前端同时兼容 ID 数组（见 readOnlyData.js）
             .populate("department", "name")
             .populate("attendance")
@@ -161,15 +162,35 @@ export const HandleHREmployeeUpdate = async (req, res) => {
 
 export const HandleSelfCreateLeave = async (req, res) => {
     try {
-        const { startdate, enddate, title, reason } = req.body
+        const { startdate, enddate, title, reason, leavetype } = req.body
         if (!startdate || !enddate || !title || !reason) {
             return res.status(400).json({ success: false, message: "All fields are required" })
         }
         const employee = await Employee.findOne({ _id: req.EMid, organizationID: req.ORGID })
         if (!employee) return res.status(404).json({ success: false, message: "Employee not found" })
+
+        // 日期合法性校验
+        const dateError = validateLeaveDates(startdate, enddate)
+        if (dateError) {
+            return res.status(400).json({ success: false, message: dateError })
+        }
+
+        // 时间段重叠校验
+        const overlap = await findOverlappingLeave(employee._id, req.ORGID, startdate, enddate)
+        if (overlap) {
+            return res.status(409).json({ success: false, message: "Leave dates overlap with an existing request / 请假日期与已有申请重叠" })
+        }
+
+        // 额度预检（未设置额度则不限）
+        const typeToCheck = leavetype || "Annual"
+        const balanceCheck = await checkLeaveBalance(employee._id, req.ORGID, typeToCheck, startdate, enddate)
+        if (!balanceCheck.ok) {
+            return res.status(400).json({ success: false, message: balanceCheck.message })
+        }
+
         const leave = await Leave.create({
             employee: employee._id, startdate: new Date(startdate), enddate: new Date(enddate),
-            title, reason, status: "Pending", organizationID: req.ORGID,
+            title, reason, leavetype: typeToCheck, status: "Pending", organizationID: req.ORGID,
         })
         employee.leaverequest.push(leave._id)
         await employee.save()

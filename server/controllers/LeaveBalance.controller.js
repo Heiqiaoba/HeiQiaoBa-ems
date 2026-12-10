@@ -1,6 +1,7 @@
 import { Employee } from "../models/Employee.model.js"
 import { Leave } from "../models/Leave.model.js"
 import { LeaveBalance } from "../models/LeaveBalance.model.js"
+import { countWorkingDays } from "../utils/leaveValidation.js"
 
 export const LEAVE_TYPES = ["Annual", "Sick", "Personal", "Marriage", "Bereavement", "Unpaid"]
 
@@ -73,15 +74,21 @@ export const HandleMyLeaveBalances = async (req, res) => {
             leavetype: { $exists: true }
         })
 
+        // 按组织工作日配置统计占用天数（跳过休息日/节假日）
+        const workingDaysCache = new Map()
+        for (const l of leaves) {
+            workingDaysCache.set(String(l._id), await countWorkingDays(req.ORGID, l.startdate, l.enddate))
+        }
+
         const data = LEAVE_TYPES.map((type) => {
             const b = balances.find((x) => x.leavetype === type)
             const totaldays = b?.totaldays ?? 0
             const approved = leaves
                 .filter((l) => l.leavetype === type && l.status === "Approved")
-                .reduce((sum, l) => sum + countLeaveDays(l.startdate, l.enddate), 0)
+                .reduce((sum, l) => sum + (workingDaysCache.get(String(l._id)) ?? countLeaveDays(l.startdate, l.enddate)), 0)
             const pending = leaves
                 .filter((l) => l.leavetype === type && l.status === "Pending")
-                .reduce((sum, l) => sum + countLeaveDays(l.startdate, l.enddate), 0)
+                .reduce((sum, l) => sum + (workingDaysCache.get(String(l._id)) ?? countLeaveDays(l.startdate, l.enddate)), 0)
             return {
                 leavetype: type,
                 year,

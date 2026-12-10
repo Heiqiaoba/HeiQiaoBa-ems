@@ -4,11 +4,12 @@ import { Leave } from "../models/Leave.model.js"
 import { LeaveBalance } from "../models/LeaveBalance.model.js"
 import { pushNotification } from "./Notification.controller.js"
 import { writeAuditLog } from "./AuditLog.controller.js"
+import { validateLeaveDates, findOverlappingLeave, checkLeaveBalance, countWorkingDays } from "../utils/leaveValidation.js"
 
-// 审批通过时按请假类型扣减年度额度；拒绝时回滚已扣的天数
+// 审批通过时按请假类型扣减年度额度（按组织工作日配置计天数）；拒绝时回滚已扣的天数
 const adjustBalanceOnStatus = async (leave, organizationID) => {
     if (!leave.leavetype) return
-    const days = Math.max(0, Math.floor((new Date(leave.enddate) - new Date(leave.startdate)) / 86400000)) + 1
+    const days = await countWorkingDays(organizationID, leave.startdate, leave.enddate)
     const year = new Date(leave.startdate).getFullYear()
     const balance = await LeaveBalance.findOne({ employee: leave.employee, year, leavetype: leave.leavetype, organizationID })
     if (!balance) return
@@ -35,16 +36,23 @@ export const HandleCreateLeave = async (req, res) => {
             return res.status(404).json({ success: false, message: "Employee not found" })
         }
 
-        const checkleave = await Leave.findOne({
-            employee: employeeID,
-            organizationID: req.ORGID,
-            startdate: new Date(startdate),
-            enddate: new Date(enddate)
-        })
+        // 日期合法性校验
+        const dateError = validateLeaveDates(startdate, enddate)
+        if (dateError) {
+            return res.status(400).json({ success: false, message: dateError })
+        }
 
+        // 时间段重叠校验
+        const overlap = await findOverlappingLeave(employeeID, req.ORGID, startdate, enddate)
+        if (overlap) {
+            return res.status(409).json({ success: false, message: "Leave dates overlap with an existing request / 请假日期与已有申请重叠" })
+        }
 
-        if (checkleave) {
-            return res.status(400).json({ success: false, message: "Leave record already exists for this employee" })
+        // 额度预检（未设置额度则不限）
+        const typeToCheck = leavetype || "Annual"
+        const balanceCheck = await checkLeaveBalance(employeeID, req.ORGID, typeToCheck, startdate, enddate)
+        if (!balanceCheck.ok) {
+            return res.status(400).json({ success: false, message: balanceCheck.message })
         }
 
         const leave = await Leave.create({
