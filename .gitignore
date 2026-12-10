@@ -23,3 +23,6 @@ coverage/
 .DS_Store
 .vscode/
 .idea/
+
+# 生产环境变量模板（含密钥，仅本地参考，不提交）
+docs/*.env
