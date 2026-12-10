@@ -96,6 +96,8 @@ export const HREmployeesPage = () => {
                         <thead>
                             <tr>
                                 <th>{t('hr.fullName')}</th>
+                                <th>{t('hr.employees.employeeid')}</th>
+                                <th>{t('hr.employees.position')}</th>
                                 <th>{t('auth.email')}</th>
                                 <th>{t('common.department')}</th>
                                 <th>{t('hr.contactNumber')}</th>
@@ -105,7 +107,7 @@ export const HREmployeesPage = () => {
                         </thead>
                         <tbody>
                             {filtered.length === 0 ? (
-                                <tr><td colSpan={6} className="px-0"><EmptyState icon={Users} message={t('common.nodata')} /></td></tr>
+                                <tr><td colSpan={8} className="px-0"><EmptyState icon={Users} message={t('common.nodata')} /></td></tr>
                             ) : filtered.map((e, index) => (
                                 <tr key={e._id}>
                                     <td>
@@ -114,6 +116,13 @@ export const HREmployeesPage = () => {
                                                 {(e.firstname?.[0] ?? "")}{(e.lastname?.[0] ?? "")}
                                             </span>
                                             <span className="font-medium text-slate-900">{`${e.firstname ?? ""} ${e.lastname ?? ""}`.trim() || "-"}</span>
+                                        </div>
+                                    </td>
+                                    <td><span className="text-slate-600">{e.employeeid || "-"}</span></td>
+                                    <td>
+                                        <div className="flex flex-col">
+                                            <span className="text-slate-700">{e.position || "-"}</span>
+                                            {e.employmenttype && <span className="text-xs text-slate-400">{t(`hr.employees.et.${e.employmenttype}`)}</span>}
                                         </div>
                                     </td>
                                     <td><span className="inline-flex items-center gap-1.5 text-slate-600"><Mail size={13} className="text-slate-400" />{e.email}</span></td>
@@ -130,12 +139,30 @@ export const HREmployeesPage = () => {
                                                         title={t('hr.modifyEmployee')}
                                                         triggerLabel={t('common.update')}
                                                         fields={[
+                                                            { name: "employeeid", label: t('hr.employees.employeeid') },
+                                                            { name: "dateofjoining", label: t('hr.employees.dateofjoining'), type: "date" },
+                                                            { name: "position", label: t('hr.employees.position') },
+                                                            { name: "employmenttype", label: t('hr.employees.employmenttype'), type: "select", options: [
+                                                                { value: "Full-time", label: t('hr.employees.et.Full-time') },
+                                                                { value: "Part-time", label: t('hr.employees.et.Part-time') },
+                                                                { value: "Contract", label: t('hr.employees.et.Contract') },
+                                                                { value: "Intern", label: t('hr.employees.et.Intern') },
+                                                            ] },
                                                             { name: "firstname", label: t('hr.firstname'), required: true },
                                                             { name: "lastname", label: t('hr.lastname'), required: true },
                                                             { name: "email", label: t('auth.email'), type: "email", required: true },
                                                             { name: "contactnumber", label: t('hr.contactNumber'), required: true },
                                                         ]}
-                                                        initial={{ firstname: e.firstname, lastname: e.lastname, email: e.email, contactnumber: e.contactnumber }}
+                                                        initial={{
+                                                            firstname: e.firstname,
+                                                            lastname: e.lastname,
+                                                            email: e.email,
+                                                            contactnumber: e.contactnumber,
+                                                            employeeid: e.employeeid || "",
+                                                            dateofjoining: e.dateofjoining ? String(e.dateofjoining).slice(0, 10) : "",
+                                                            position: e.position || "",
+                                                            employmenttype: e.employmenttype || "Full-time",
+                                                        }}
                                                         onSubmit={async (v) => {
                                                             await apiService.patch(HREmployeesPageEndPoints.UPDATE, { employeeID: e._id, UpdatedData: v }, { withCredentials: true })
                                                             dispatch(HandleGetHREmployees({ apiroute: "GETALL" }))

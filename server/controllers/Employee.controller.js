@@ -6,7 +6,7 @@ import { GenerateRequest } from "../models/GenerateRequest.model.js"
 
 export const HandleAllEmployees = async (req, res) => {
     try {
-        const employees = await Employee.find({ organizationID: req.ORGID }).populate("department", "name").select("firstname lastname email contactnumber department attendance notice salary leaverequest generaterequest isverified")
+        const employees = await Employee.find({ organizationID: req.ORGID }).populate("department", "name").select("firstname lastname email contactnumber department employeeid dateofjoining position employmenttype attendance notice salary leaverequest generaterequest isverified")
         return res.status(200).json({ success: true, data: employees, type: "AllEmployees" })
     } catch (error) {
         return res.status(500).json({ success: false, error: error, message: "internal server error" })
@@ -74,7 +74,7 @@ export const HandleEmployeeUpdate = async (req, res) => {
             return res.status(403).json({ success: false, message: "只能修改自己的资料" })
         }
         // 白名单：禁止员工通过更新接口提权（role / isverified / organizationID 等）
-        const allowed = ["firstname", "lastname", "email", "contactnumber", "department"]
+        const allowed = ["firstname", "lastname", "email", "contactnumber", "department", "employeeid", "dateofjoining", "position", "employmenttype"]
         const safeUpdate = {}
         for (const key of allowed) {
             if (updatedEmployee && updatedEmployee[key] !== undefined) safeUpdate[key] = updatedEmployee[key]
@@ -137,7 +137,7 @@ export const HandleHREmployeeUpdate = async (req, res) => {
         if (!employee) {
             return res.status(404).json({ success: false, message: "employee not found" })
         }
-        const allowed = ["firstname", "lastname", "email", "contactnumber", "department"]
+        const allowed = ["firstname", "lastname", "email", "contactnumber", "department", "employeeid", "dateofjoining", "position", "employmenttype"]
         for (const key of allowed) {
             if (UpdatedData[key] !== undefined) employee[key] = UpdatedData[key]
         }

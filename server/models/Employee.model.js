@@ -63,6 +63,22 @@ const EmployeeSchema = new Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "Department"
     },
+    employeeid: {
+        type: String,
+        trim: true
+    },
+    dateofjoining: {
+        type: Date
+    },
+    position: {
+        type: String,
+        trim: true
+    },
+    employmenttype: {
+        type: String,
+        enum: ["Full-time", "Part-time", "Contract", "Intern"],
+        default: "Full-time"
+    },
     attendance: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Attendance"
