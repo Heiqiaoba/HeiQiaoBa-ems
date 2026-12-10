@@ -1,5 +1,6 @@
 import { Employee } from "../models/Employee.model.js"
 import { writeAuditLog } from "./AuditLog.controller.js"
+import { pushNotification } from "./Notification.controller.js"
 import { Salary } from "../models/Salary.model.js"
 
 export const HandleCreateSalary = async (req, res) => {
@@ -83,6 +84,9 @@ export const HandleUpdateSalary = async (req, res) => {
     const { salaryID, basicpay, bonusePT, deductionPT, duedate, currency, status, payperiod } = req.body
     try {
 
+        // 记录旧状态，用于判断是否新发放（→ Paid 通知员工）
+        const prevSalary = await Salary.findOne({ _id: salaryID, organizationID: req.ORGID }).select("status payperiod").lean()
+
         const bonuses = (basicpay * bonusePT) / 100
         const deductions = (basicpay * deductionPT) / 100
         const netpay = (basicpay + bonuses) - deductions
@@ -106,6 +110,18 @@ export const HandleUpdateSalary = async (req, res) => {
 
         if (!salary) {
             return res.status(404).send({ success: false, message: "Salary record does not found" })
+        }
+
+        // 新标记为 Paid 时通知员工
+        if (prevSalary && prevSalary.status !== "Paid" && salary.status === "Paid") {
+            await pushNotification({
+                employee: salary.employee,
+                organizationID: req.ORGID,
+                type: "salary",
+                title: "工资已发放 / Salary paid",
+                body: `${salary.payperiod ?? ""} ${salary.currency} ${salary.netpay}`.trim(),
+                link: "/auth/employee/salary"
+            })
         }
 
         return res.status(200).json({ success: true, message: "Salary updated successfully", data: salary })
