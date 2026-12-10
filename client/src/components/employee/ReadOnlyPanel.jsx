@@ -14,7 +14,7 @@ import { EmptyState } from "../common/ui-kit.jsx"
  * 员工端只读页面通用容器：调用 PROFILE 接口，401 跳登录，展示关联记录表格。
  */
 export const ReadOnlyPanel = ({
-    title, subtitle, icon, field, columns, rowsFromRecords, emptyHint, extraContent,
+    title, subtitle, icon, field, columns, rowsFromRecords, emptyHint, extraContent, rowActions,
 }) => {
     const { t } = useI18n()
     const navigate = useNavigate()
@@ -108,6 +108,7 @@ export const ReadOnlyPanel = ({
                                     <thead>
                                         <tr>
                                             {columns.map((column) => <th key={column.key}>{column.label}</th>)}
+                                            {rowActions && <th className="text-right">{t('common.actions') ?? "Actions"}</th>}
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -119,6 +120,11 @@ export const ReadOnlyPanel = ({
                                                             {column.render ? column.render(row) : (row[column.key] ?? "-")}
                                                         </td>
                                                     ))}
+                                                    {rowActions && (
+                                                        <td className="text-right">
+                                                            <div className="flex items-center justify-end gap-1">{rowActions(row, fullData)}</div>
+                                                        </td>
+                                                    )}
                                                 </tr>
                                             ))
                                         ) : (
