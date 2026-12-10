@@ -2,6 +2,7 @@ import { Department } from "../models/Department.model.js"
 import { Employee } from "../models/Employee.model.js"
 import { HumanResources } from "../models/HR.model.js"
 import { Notice } from "../models/Notice.model.js"
+import { pushNotification, broadcastNotification } from "./Notification.controller.js"
 
 export const HandleCreateNotice = async (req, res) => {
     try {
@@ -44,6 +45,17 @@ export const HandleCreateNotice = async (req, res) => {
             department.notice.push(notice._id)
             await department.save()
 
+            // 通知该部门全部员工
+            const deptEmployees = await Employee.find({ department: departmentID, organizationID: req.ORGID }, "_id")
+            await broadcastNotification({
+                employees: deptEmployees.map((e) => e._id),
+                organizationID: req.ORGID,
+                type: "notice",
+                title: `新公告 / New notice: ${title}`,
+                body: content.slice(0, 120),
+                link: "/auth/employee/notice"
+            })
+
             return res.status(200).json({ success: true, message: "Specific Notice Created Successfully", data: notice })
         }
 
@@ -82,6 +94,15 @@ export const HandleCreateNotice = async (req, res) => {
 
             employee.notice.push(notice._id)
             await employee.save()
+
+            await pushNotification({
+                employee: employee._id,
+                organizationID: req.ORGID,
+                type: "notice",
+                title: `新公告 / New notice: ${title}`,
+                body: content.slice(0, 120),
+                link: "/auth/employee/notice"
+            })
 
             return res.status(200).json({ success: true, message: "Specific Notice Created Successfully", data: notice })
         }

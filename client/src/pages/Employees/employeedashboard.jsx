@@ -6,6 +6,7 @@ import { APIsEndPoints } from "@/redux/apis/APIsEndpoints"
 import { LogoutButton } from "@/components/common/LogoutButton.jsx"
 import { ChangePassword } from "@/components/common/ChangePassword.jsx"
 import { LangSwitch } from "@/components/common/LangSwitch.jsx"
+import { NotificationBell } from "@/components/common/NotificationBell.jsx"
 import { useI18n } from "../../i18n/index.jsx"
 import { LinkCard } from "../../components/common/ui-kit.jsx"
 import { CrudDialog } from "../../components/common/CrudDialog.jsx"
@@ -49,6 +50,7 @@ export const EmployeeDashboard = () => {
                         <span className="text-sm font-bold text-slate-900">HeiQiaoBa EMS</span>
                     </div>
                     <div className="flex items-center gap-2">
+                        <NotificationBell />
                         <LangSwitch />
                         <ChangePassword role="employee" />
                         <LogoutButton role="employee" />

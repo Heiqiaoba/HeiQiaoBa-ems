@@ -2,6 +2,7 @@ import { Employee } from "../models/Employee.model.js"
 import { HumanResources } from "../models/HR.model.js"
 import { Leave } from "../models/Leave.model.js"
 import { LeaveBalance } from "../models/LeaveBalance.model.js"
+import { pushNotification } from "./Notification.controller.js"
 
 // 审批通过时按请假类型扣减年度额度；拒绝时回滚已扣的天数
 const adjustBalanceOnStatus = async (leave, organizationID) => {
@@ -139,6 +140,18 @@ export const HandleUpdateLeavebyHR = async (req, res) => {
         // 状态变化时同步额度：Pending→Approved 扣减；Approved→Rejected 回滚
         if (leave.leavetype && prevStatus !== leave.status && (leave.status === "Approved" || (prevStatus === "Approved" && leave.status === "Rejected"))) {
             await adjustBalanceOnStatus(leave, req.ORGID)
+        }
+
+        // 状态变化时通知员工审批结果
+        if (prevStatus !== leave.status && (leave.status === "Approved" || leave.status === "Rejected")) {
+            await pushNotification({
+                employee: leave.employee,
+                organizationID: req.ORGID,
+                type: "leave",
+                title: leave.status === "Approved" ? "请假申请已批准 / Leave approved" : "请假申请被拒绝 / Leave rejected",
+                body: `${leave.startdate.toISOString().slice(0, 10)} 至 ${leave.enddate.toISOString().slice(0, 10)}：${leave.title || leave.leavetype}`,
+                link: "/auth/employee/self-service"
+            })
         }
 
         return res.status(200).json({ success: true, message: "Leave record updated successfully", data: leave })
