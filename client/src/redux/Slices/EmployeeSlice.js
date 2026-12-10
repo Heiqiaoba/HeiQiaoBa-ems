@@ -18,6 +18,10 @@ const EmployeeSlice = createSlice({
             content: null
         }
     },
+    reducers: {
+        // 会话失效时由 ApiAuthSync 直接派发，清除登录态
+        resetAuth: (state) => { state.isAuthenticated = false; },
+    },
     extraReducers: (builder) => {
         AsyncReducer(builder, HandlePostEmployees); 
         AsyncReducer(builder, HandleGetEmployees)

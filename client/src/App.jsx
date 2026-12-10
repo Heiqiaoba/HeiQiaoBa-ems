@@ -1,10 +1,12 @@
 import { RouterProvider } from "react-router-dom"
 import { router } from "./routes/AppRoutes.jsx"
 import { LangSwitch } from "./components/common/LangSwitch.jsx"
+import { ApiAuthSync } from "./components/common/ApiAuthSync.jsx"
 
 function App() {
   return (
     <>
+      <ApiAuthSync />
       <RouterProvider router={router} future={{
         v7_startTransition: true,
       }} />
