@@ -28,6 +28,7 @@ export const SalaryPage = () => {
         { name: "bonusePT", label: `${t('hr.salary.bonuses')} (%)`, type: "number", required: true },
         { name: "deductionPT", label: `${t('hr.salary.deductions')} (%)`, type: "number", required: true },
         { name: "duedate", label: t('hr.salary.duedate'), type: "date", required: true },
+        { name: "payperiod", label: `${t('hr.salary.payperiod') ?? "Pay period (YYYY-MM)"} `, type: "text", pattern: "^\\d{4}-(0[1-9]|1[0-2])$", placeholder: "2026-12" },
         { name: "currency", label: t('settings.currency') ?? "Currency", required: true },
         { name: "status", label: t('common.status'), type: "select", options: statusOptions },
     ]
@@ -39,7 +40,7 @@ export const SalaryPage = () => {
     const updateSalary = (row) => async (v) => {
         await apiService.patch(HRSalaryEndPoints.UPDATE, {
             salaryID: row._id, basicpay: v.basicpay, bonusePT: v.bonusePT, deductionPT: v.deductionPT,
-            duedate: v.duedate, currency: v.currency, status: v.status,
+            duedate: v.duedate, currency: v.currency, status: v.status, payperiod: v.payperiod,
         }, { withCredentials: true })
         refetch()
     }
@@ -66,11 +67,12 @@ export const SalaryPage = () => {
         { key: "netpay", label: t('employee.col.netpay'), render: (row) => formatMoney(row, "netpay") },
         { key: "status", label: t('common.status'), render: (row) => <StatusBadge status={row?.status} /> },
         { key: "duedate", label: t('hr.salary.duedate'), render: (row) => formatDate(row?.duedate) },
+        { key: "payperiod", label: t('hr.salary.payperiod') ?? "Pay period", render: (row) => row?.payperiod ?? "-" },
         {
             key: "actions", label: t('hr.modifyEmployee'), render: (row) => (
                 <div className="flex items-center gap-1">
                     <CanWrite>
-                        <CrudDialog mode="edit" title={t('nav.salaries')} triggerLabel={t('common.update')} fields={fields} initial={{ employeeID: row?.employee?._id, basicpay: row?.basicpay, bonusePT: row?.basicpay ? Math.round((row.bonuses / row.basicpay) * 100) : 0, deductionPT: row?.basicpay ? Math.round((row.deductions / row.basicpay) * 100) : 0, duedate: row?.duedate ? new Date(row.duedate).toISOString().slice(0, 10) : "", currency: row?.currency, status: row?.status }} onSubmit={updateSalary(row)} />
+                        <CrudDialog mode="edit" title={t('nav.salaries')} triggerLabel={t('common.update')} fields={fields} initial={{ employeeID: row?.employee?._id, basicpay: row?.basicpay, bonusePT: row?.basicpay ? Math.round((row.bonuses / row.basicpay) * 100) : 0, deductionPT: row?.basicpay ? Math.round((row.deductions / row.basicpay) * 100) : 0, duedate: row?.duedate ? new Date(row.duedate).toISOString().slice(0, 10) : "", payperiod: row?.payperiod ?? "", currency: row?.currency, status: row?.status }} onSubmit={updateSalary(row)} />
                         <button onClick={() => deleteSalary(row._id)} className="hqb-btn-danger text-xs" title={t('common.delete')}><Trash2 size={14} /></button>
                     </CanWrite>
                 </div>

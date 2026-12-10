@@ -4,10 +4,16 @@ import { Salary } from "../models/Salary.model.js"
 
 export const HandleCreateSalary = async (req, res) => {
     try {
-        const { employeeID, basicpay, bonusePT, deductionPT, duedate, currency } = req.body
+        const { employeeID, basicpay, bonusePT, deductionPT, duedate, currency, payperiod } = req.body
 
         if (!employeeID || !basicpay || !bonusePT || !deductionPT || !duedate || !currency) {
             return res.status(400).json({ success: false, message: "All fields are required" })
+        }
+
+        // 发薪周期：默认取 duedate 所在月份（YYYY-MM）
+        const period = payperiod || new Date(duedate).toISOString().slice(0, 7)
+        if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
+            return res.status(400).json({ success: false, message: "payperiod must be YYYY-MM / 发薪周期格式应为 YYYY-MM" })
         }
 
         const employee = await Employee.findOne({ _id: employeeID, organizationID: req.ORGID })
@@ -20,19 +26,15 @@ export const HandleCreateSalary = async (req, res) => {
         const deductions = (basicpay * deductionPT) / 100
         const netpay = (basicpay + bonuses) - deductions
 
+        // 同一员工同一发薪周期（月份）只允许一条记录；补发需用不同 payperiod
         const salarycheck = await Salary.findOne({
             employee: employeeID,
             organizationID: req.ORGID,
-            basicpay: basicpay,
-            bonuses: bonuses,
-            deductions: deductions,
-            netpay: netpay,
-            currency: currency,
-            duedate: new Date(duedate),
+            payperiod: period,
         })
 
         if (salarycheck) {
-            return res.status(400).json({ success: false, message: "Particular salary record already exists for this employee" })
+            return res.status(400).json({ success: false, message: `Salary for pay period ${period} already exists for this employee / 该员工 ${period} 月度工资已存在` })
         }
 
         const salary = await Salary.create({
@@ -43,6 +45,7 @@ export const HandleCreateSalary = async (req, res) => {
             netpay: netpay,
             currency: currency,
             duedate: new Date(duedate),
+            payperiod: period,
             organizationID: req.ORGID
         })
 
@@ -77,14 +80,18 @@ export const HandleSalary = async (req, res) => {
 }
 
 export const HandleUpdateSalary = async (req, res) => {
-    const { salaryID, basicpay, bonusePT, deductionPT, duedate, currency, status } = req.body
+    const { salaryID, basicpay, bonusePT, deductionPT, duedate, currency, status, payperiod } = req.body
     try {
 
         const bonuses = (basicpay * bonusePT) / 100
         const deductions = (basicpay * deductionPT) / 100
         const netpay = (basicpay + bonuses) - deductions
 
-        const salary = await Salary.findOneAndUpdate({ _id: salaryID, organizationID: req.ORGID }, {
+        if (payperiod && !/^\d{4}-(0[1-9]|1[0-2])$/.test(payperiod)) {
+            return res.status(400).json({ success: false, message: "payperiod must be YYYY-MM / 发薪周期格式应为 YYYY-MM" })
+        }
+
+        const updateFields = {
             basicpay: basicpay,
             bonuses: bonuses,
             deductions: deductions,
@@ -92,7 +99,10 @@ export const HandleUpdateSalary = async (req, res) => {
             currency: currency,
             duedate: new Date(duedate),
             status: status
-        }, { new: true })
+        }
+        if (payperiod) updateFields.payperiod = payperiod
+
+        const salary = await Salary.findOneAndUpdate({ _id: salaryID, organizationID: req.ORGID }, updateFields, { new: true })
 
         if (!salary) {
             return res.status(404).send({ success: false, message: "Salary record does not found" })

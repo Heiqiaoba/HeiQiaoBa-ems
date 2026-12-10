@@ -31,6 +31,7 @@ export const exportPayslip = (record, employee, labels) => {
         row(L.netpay, record.netpay, true),
         row(L.currency, record.currency || "-"),
         row(L.divider, ""),
+        row(L.payperiod ?? "Pay Period", record.payperiod || "-"),
         row(L.duedate, record.duedate ? new Date(record.duedate).toISOString().slice(0, 10) : "-"),
         row(L.paymentdate, record.paymentdate ? new Date(record.paymentdate).toISOString().slice(0, 10) : "-"),
         row(L.status, record.status || "-"),

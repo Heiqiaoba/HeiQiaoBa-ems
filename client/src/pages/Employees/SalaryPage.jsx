@@ -12,6 +12,7 @@ export const SalaryPage = () => {
         { key: "deductions", label: t('hr.salary.deductions') },
         { key: "netpay", label: t('employee.col.netpay') },
         { key: "duedate", label: t('employee.col.duedate') },
+        { key: "payperiod", label: t('hr.salary.payperiod') },
         { key: "status", label: t('common.status') },
     ]
 
@@ -23,6 +24,7 @@ export const SalaryPage = () => {
         deductions: formatText(record.deductions, t),
         netpay: formatText(record.netpay, t),
         duedate: formatDate(record.duedate),
+        payperiod: formatText(record.payperiod ?? "-", t),
         status: formatText(record.status, t),
         currency: record.currency,
     }))
@@ -40,6 +42,7 @@ export const SalaryPage = () => {
         netpay: t('employee.col.netpay'),
         currency: t('hr.salary.currency'),
         duedate: t('employee.col.duedate'),
+        payperiod: t('hr.salary.payperiod'),
         paymentdate: t('hr.salary.paymentdate'),
         status: t('common.status'),
         generated: t('employee.payslip.generated'),

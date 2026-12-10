@@ -38,6 +38,11 @@ const SalarySchema = new Schema({
     paymentdate: {
         type: Date,
     },
+    // 发薪周期（工资所属月份，格式 YYYY-MM），用于区分同月多次发放/补发
+    payperiod: {
+        type: String,
+        match: [/^\d{4}-(0[1-9]|1[0-2])$/, "Pay period must be YYYY-MM"],
+    },
     status: {
         type: String,
         required: true,
