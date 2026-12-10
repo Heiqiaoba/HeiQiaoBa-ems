@@ -20,6 +20,12 @@ const LeaveSchema = new Schema({
     required: true,
     default: "Leave Application"
   },
+  leavetype: {
+    type: String,
+    required: true,
+    enum: ["Annual", "Sick", "Personal", "Marriage", "Bereavement", "Unpaid"],
+    default: "Annual"
+  },
   reason: {
     type: String,
     required: true

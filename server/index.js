@@ -11,6 +11,7 @@ import DepartmentRouter from './routes/Department.route.js'
 import SalaryRouter from './routes/Salary.route.js'
 import NoticeRouter from "./routes/Notice.route.js"
 import LeaveRouter from './routes/Leave.route.js'
+import LeaveBalanceRouter from './routes/LeaveBalance.route.js'
 import AttendanceRouter from './routes/Attendance.route.js'
 import RecruitmentRouter from './routes/Recuritment.route.js'
 import ApplicantRouter from './routes/Applicant.route.js'
@@ -72,6 +73,7 @@ app.use("/api/v1/salary", SalaryRouter)
 app.use("/api/v1/notice", NoticeRouter)
 
 app.use("/api/v1/leave", LeaveRouter)
+app.use("/api/v1/leave-balance", LeaveBalanceRouter)
 
 app.use("/api/v1/attendance", AttendanceRouter)
 

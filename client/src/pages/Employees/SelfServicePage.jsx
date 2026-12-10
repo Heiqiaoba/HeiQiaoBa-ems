@@ -5,7 +5,7 @@ import {
     Trash2, Pencil, X,
 } from "lucide-react"
 import { apiService } from "@/redux/apis/APIService"
-import { APIsEndPoints, EmployeePortalEndPoints } from "@/redux/apis/APIsEndpoints"
+import { APIsEndPoints, EmployeePortalEndPoints, EmployeeLeaveBalanceEndPoints } from "@/redux/apis/APIsEndpoints"
 import { LogoutButton } from "@/components/common/LogoutButton.jsx"
 import { ChangePassword } from "@/components/common/ChangePassword.jsx"
 import { LangSwitch } from "@/components/common/LangSwitch.jsx"
@@ -20,7 +20,9 @@ export const SelfServicePage = () => {
     const navigate = useNavigate()
     const [profile, setProfile] = useState(null)
     const [loading, setLoading] = useState(true)
-    const [leave, setLeave] = useState({ title: "", startdate: today(), enddate: today(), reason: "" })
+    const [leave, setLeave] = useState({ title: "", leavetype: "Annual", startdate: today(), enddate: today(), reason: "" })
+    const LEAVE_TYPES = ["Annual", "Sick", "Personal", "Marriage", "Bereavement", "Unpaid"]
+    const [balances, setBalances] = useState([])
     const [request, setRequest] = useState({ requesttitle: "", requestconent: "" })
     const [editingLeave, setEditingLeave] = useState(null)
     const [editingRequest, setEditingRequest] = useState(null)
@@ -35,6 +37,9 @@ export const SelfServicePage = () => {
         let cancelled = false
         apiService.get(APIsEndPoints.PROFILE, { withCredentials: true })
             .then((res) => { if (!cancelled) setProfile(res?.data?.data ?? null) })
+        apiService.get(EmployeeLeaveBalanceEndPoints.MY, { withCredentials: true })
+            .then((res) => { if (!cancelled) setBalances(Array.isArray(res?.data?.data) ? res.data.data : []) })
+            .catch(() => {})
             .catch((err) => { if (!cancelled && err?.response?.status === 401) navigate("/auth/employee/login") })
             .finally(() => { if (!cancelled) setLoading(false) })
         return () => { cancelled = true }
@@ -76,7 +81,7 @@ export const SelfServicePage = () => {
                 await apiService.post(EmployeePortalEndPoints.SELF_LEAVE, leave, { withCredentials: true })
                 show("success", t('employee.leaveSubmitted') ?? "Leave request submitted")
             }
-            setLeave({ title: "", startdate: today(), enddate: today(), reason: "" })
+            setLeave({ title: "", leavetype: "Annual", startdate: today(), enddate: today(), reason: "" })
             await loadProfile()
         } catch (err) { fail(err) }
     }
@@ -116,7 +121,7 @@ export const SelfServicePage = () => {
 
     const editLeave = (l) => {
         setEditingLeave(l._id)
-        setLeave({ title: l.title ?? "", startdate: fmtDate(l.startdate), enddate: fmtDate(l.enddate), reason: l.reason ?? "" })
+        setLeave({ title: l.title ?? "", leavetype: l.leavetype ?? "Annual", startdate: fmtDate(l.startdate), enddate: fmtDate(l.enddate), reason: l.reason ?? "" })
     }
     const editRequest = (r) => {
         setEditingRequest(r._id)
@@ -167,6 +172,22 @@ export const SelfServicePage = () => {
                             </div>
                         </section>
 
+                        {/* 我的假期额度 */}
+                        {balances.length > 0 && (
+                            <section className="hqb-card p-6">
+                                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900"><CalendarPlus size={19} className="text-amber-500" /> {t('employee.leaveBalance')}</h2>
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                                    {balances.map((b) => (
+                                        <div key={b.leavetype} className="rounded-xl border border-slate-200 p-3 text-center">
+                                            <p className="text-xs font-medium text-slate-500">{t(`hr.leave.type.${b.leavetype}`)}</p>
+                                            <p className="mt-1 text-xl font-bold text-slate-900">{b.remainingdays}<span className="text-xs font-normal text-slate-400">/{b.totaldays}</span></p>
+                                            {(b.pendingdays ?? 0) > 0 && <p className="mt-0.5 text-[11px] text-amber-600">+{b.pendingdays} {t('employee.leaveBalance.pending')}</p>}
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
                         <div className="grid gap-5 lg:grid-cols-2">
                             {/* 请假申请 */}
                             <section className="hqb-card p-6">
@@ -175,10 +196,13 @@ export const SelfServicePage = () => {
                                         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><CalendarPlus size={22} /></span>
                                         <h2 className="text-lg font-bold text-slate-900">{editingLeave ? t('common.update') : (t('employee.applyLeave') ?? "Apply Leave")}</h2>
                                     </div>
-                                    {editingLeave && <button onClick={() => { setEditingLeave(null); setLeave({ title: "", startdate: today(), enddate: today(), reason: "" }) }} className="hqb-btn-ghost text-xs"><X size={14} /> {t('common.cancel')}</button>}
+                                    {editingLeave && <button onClick={() => { setEditingLeave(null); setLeave({ title: "", leavetype: "Annual", startdate: today(), enddate: today(), reason: "" }) }} className="hqb-btn-ghost text-xs"><X size={14} /> {t('common.cancel')}</button>}
                                 </div>
                                 <form onSubmit={submitLeave} className="space-y-3">
                                     <input className="hqb-input" placeholder={t('hr.leaveTypeTitle')} value={leave.title} onChange={(e) => setLeave({ ...leave, title: e.target.value })} required />
+                                    <select className="hqb-input" value={leave.leavetype} onChange={(e) => setLeave({ ...leave, leavetype: e.target.value })}>
+                                        {LEAVE_TYPES.map((x) => <option key={x} value={x}>{t(`hr.leave.type.${x}`)}</option>)}
+                                    </select>
                                     <div className="grid grid-cols-2 gap-2">
                                         <input className="hqb-input" type="date" value={leave.startdate} onChange={(e) => setLeave({ ...leave, startdate: e.target.value })} required />
                                         <input className="hqb-input" type="date" value={leave.enddate} onChange={(e) => setLeave({ ...leave, enddate: e.target.value })} required />
@@ -194,7 +218,7 @@ export const SelfServicePage = () => {
                                         {leaves.map((l) => (
                                             <li key={l._id} className="flex items-center justify-between gap-3 px-3 py-2.5">
                                                 <div className="min-w-0">
-                                                    <p className="truncate text-sm font-medium text-slate-800">{l.title} <span className="text-xs text-slate-400">{fmtDate(l.startdate)} ~ {fmtDate(l.enddate)}</span></p>
+                                                    <p className="truncate text-sm font-medium text-slate-800">{l.title} <span className="text-xs text-slate-400">{l.leavetype ? t(`hr.leave.type.${l.leavetype}`) : ""} · {fmtDate(l.startdate)} ~ {fmtDate(l.enddate)}</span></p>
                                                 </div>
                                                 <div className="flex shrink-0 items-center gap-1">
                                                     <StatusBadge status={l.status} />

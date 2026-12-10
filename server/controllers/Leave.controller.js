@@ -1,11 +1,27 @@
 import { Employee } from "../models/Employee.model.js"
 import { HumanResources } from "../models/HR.model.js"
 import { Leave } from "../models/Leave.model.js"
+import { LeaveBalance } from "../models/LeaveBalance.model.js"
+
+// 审批通过时按请假类型扣减年度额度；拒绝时回滚已扣的天数
+const adjustBalanceOnStatus = async (leave, organizationID) => {
+    if (!leave.leavetype) return
+    const days = Math.max(0, Math.floor((new Date(leave.enddate) - new Date(leave.startdate)) / 86400000)) + 1
+    const year = new Date(leave.startdate).getFullYear()
+    const balance = await LeaveBalance.findOne({ employee: leave.employee, year, leavetype: leave.leavetype, organizationID })
+    if (!balance) return
+    if (leave.status === "Approved") {
+        balance.useddays += days
+    } else if (leave.status === "Rejected") {
+        balance.useddays = Math.max(0, balance.useddays - days)
+    }
+    await balance.save()
+}
 
 
 export const HandleCreateLeave = async (req, res) => {
     try {
-        const { employeeID, startdate, enddate, title, reason } = req.body
+        const { employeeID, startdate, enddate, title, reason, leavetype } = req.body
 
         if (!employeeID || !startdate || !enddate || !title || !reason) {
             return res.status(400).json({ success: false, message: "All fields are required" })
@@ -35,6 +51,7 @@ export const HandleCreateLeave = async (req, res) => {
             enddate: new Date(enddate),
             title,
             reason,
+            leavetype: leavetype || "Annual",
             organizationID: req.ORGID
         })
 
@@ -74,7 +91,7 @@ export const HandleLeave = async (req, res) => {
 
 export const HandleUpdateLeaveByEmployee = async (req, res) => {
     try {
-        const { leaveID, startdate, enddate, title, reason } = req.body
+        const { leaveID, startdate, enddate, title, reason, leavetype } = req.body
 
         if (!leaveID || !startdate || !enddate || !title || !reason) {
             return res.status(400).json({ success: false, message: "All fields are required" })
@@ -90,6 +107,7 @@ export const HandleUpdateLeaveByEmployee = async (req, res) => {
         leave.enddate = new Date(enddate)
         leave.title = title
         leave.reason = reason
+        if (leavetype) leave.leavetype = leavetype
 
         await leave.save()
 
@@ -113,9 +131,16 @@ export const HandleUpdateLeavebyHR = async (req, res) => {
             return res.status(404).json({ success: false, message: "Leave record not found" })
         }
 
+        const prevStatus = leave.status
         leave.status = status
         leave.approvedby = req.HRid
         await leave.save()
+
+        // 状态变化时同步额度：Pending→Approved 扣减；Approved→Rejected 回滚
+        if (leave.leavetype && prevStatus !== leave.status && (leave.status === "Approved" || (prevStatus === "Approved" && leave.status === "Rejected"))) {
+            await adjustBalanceOnStatus(leave, req.ORGID)
+        }
+
         return res.status(200).json({ success: true, message: "Leave record updated successfully", data: leave })
     } catch (error) {
         return res.status(500).json({ success: false, message: "Internal server error" })

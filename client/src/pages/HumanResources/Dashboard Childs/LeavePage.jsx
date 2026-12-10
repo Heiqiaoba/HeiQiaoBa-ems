@@ -7,13 +7,14 @@ import { useFetchList } from "../../../components/common/Dashboard/useFetchList.
 import { useHRId } from "../../../components/common/Dashboard/useHRId.js"
 import { Loading } from "../../../components/common/loading.jsx"
 import { apiService } from "../../../redux/apis/APIService.js"
-import { HRLeaveEndPoints, HREmployeesPageEndPoints } from "../../../redux/apis/APIsEndpoints.js"
+import { HRLeaveEndPoints, HREmployeesPageEndPoints, HRLeaveBalanceEndPoints } from "../../../redux/apis/APIsEndpoints.js"
 import { useI18n } from "../../../i18n/index.jsx"
 import { PageHeader, StatCard, StatusBadge } from "../../../components/common/ui-kit.jsx"
 import { CanWrite } from "../../../components/common/CanWrite.jsx"
 import { CrudDialog } from "../../../components/common/CrudDialog.jsx"
 
 const formatDate = (v) => v ? new Date(v).toLocaleDateString() : "-"
+const LEAVE_TYPES = ["Annual", "Sick", "Personal", "Marriage", "Bereavement", "Unpaid"]
 
 export const LeavePage = () => {
     const { t } = useI18n()
@@ -26,11 +27,16 @@ export const LeavePage = () => {
     const [busyId, setBusyId] = useState("")
     const [query, setQuery] = useState("")
     const [statusFilter, setStatusFilter] = useState("all")
+    const [balYear, setBalYear] = useState(String(new Date().getFullYear()))
+    const [balForm, setBalForm] = useState({ employeeID: "", leavetype: "Annual", totaldays: "" })
+    const [initForm, setInitForm] = useState({ leavetype: "Annual", totaldays: "" })
+    const { data: balances, refetch: refetchBalances } = useFetchList(`${HRLeaveBalanceEndPoints.GETALL}?year=${balYear}`)
 
     const empOptions = (Array.isArray(employees) ? employees : []).map((e) => ({ value: e._id, label: `${e.firstname ?? ""} ${e.lastname ?? ""}`.trim() }))
     const fields = [
         { name: "employeeID", label: t('hr.employeeName'), type: "select", options: empOptions, required: true },
         { name: "title", label: t('hr.leaveTypeTitle'), required: true },
+        { name: "leavetype", label: t('hr.leave.leavetype'), type: "select", options: LEAVE_TYPES.map((x) => ({ value: x, label: t(`hr.leave.type.${x}`) })) },
         { name: "startdate", label: t('hr.leave.startDate'), type: "date", required: true },
         { name: "enddate", label: t('hr.leave.endDate'), type: "date", required: true },
         { name: "reason", label: t('hr.leave.reason'), type: "textarea", required: true },
@@ -51,6 +57,7 @@ export const LeavePage = () => {
         try {
             await apiService.patch(HRLeaveEndPoints.HR_UPDATE, { leaveID, status, HRID: hrId }, { withCredentials: true })
             refetch()
+            refetchBalances()
         } catch (err) {
             setActionError(err?.response?.data?.message || t('hr.actionFailed'))
         } finally { setBusyId("") }
@@ -69,6 +76,7 @@ export const LeavePage = () => {
     const columns = [
         { key: "employee", label: t('hr.employeeName'), render: (row) => row?.employee ? `${row.employee.firstname ?? ""} ${row.employee.lastname ?? ""}`.trim() || "-" : "-" },
         { key: "title", label: t('hr.leaveTypeTitle') },
+        { key: "leavetype", label: t('hr.leave.leavetype'), render: (row) => row?.leavetype ? t(`hr.leave.type.${row.leavetype}`) : "-" },
         { key: "startdate", label: t('hr.leaveDateRange'), render: (row) => `${formatDate(row?.startdate)} ~ ${formatDate(row?.enddate)}` },
         { key: "reason", label: t('hr.leave.reason') },
         { key: "status", label: t('common.status'), render: (row) => <StatusBadge status={row?.status} label={statusLabel(row?.status)} /> },
@@ -111,6 +119,84 @@ export const LeavePage = () => {
                     <GenericTable columns={columns} rows={filtered} />
                 </>
             )}
+
+            {/* 假期额度管理 */}
+            <section className="hqb-card mt-8 p-6">
+                <h2 className="mb-1 text-lg font-bold text-slate-900">{t('hr.leaveBalance.title')}</h2>
+                <p className="mb-4 text-xs text-slate-500">{t('hr.leaveBalance.subtitle')}</p>
+
+                <div className="mb-4 flex flex-wrap items-end gap-3">
+                    <div>
+                        <label className="mb-1 block text-xs font-medium text-slate-500">{t('hr.leaveBalance.year')}</label>
+                        <input type="number" value={balYear} onChange={(e) => setBalYear(e.target.value)} className="hqb-input w-28" />
+                    </div>
+                </div>
+
+                <CanWrite>
+                    <div className="mb-6 grid gap-4 md:grid-cols-2">
+                        <div className="rounded-xl border border-slate-200 p-4">
+                            <h3 className="mb-3 text-sm font-semibold text-slate-700">{t('hr.leaveBalance.setFor')}</h3>
+                            <div className="space-y-2">
+                                <select value={balForm.employeeID} onChange={(e) => setBalForm({ ...balForm, employeeID: e.target.value })} className="hqb-input">
+                                    <option value="">--</option>
+                                    {empOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                                </select>
+                                <div className="grid grid-cols-2 gap-2">
+                                    <select value={balForm.leavetype} onChange={(e) => setBalForm({ ...balForm, leavetype: e.target.value })} className="hqb-input">
+                                        {LEAVE_TYPES.map((x) => <option key={x} value={x}>{t(`hr.leave.type.${x}`)}</option>)}
+                                    </select>
+                                    <input type="number" min="0" placeholder={t('hr.leaveBalance.totaldays')} value={balForm.totaldays} onChange={(e) => setBalForm({ ...balForm, totaldays: e.target.value })} className="hqb-input" />
+                                </div>
+                                <button
+                                    disabled={!balForm.employeeID || balForm.totaldays === ""}
+                                    onClick={async () => {
+                                        try {
+                                            await apiService.post(HRLeaveBalanceEndPoints.SET, { ...balForm, year: Number(balYear), totaldays: Number(balForm.totaldays) }, { withCredentials: true })
+                                            setBalForm({ employeeID: "", leavetype: "Annual", totaldays: "" })
+                                            refetchBalances()
+                                        } catch (err) { setActionError(err?.response?.data?.message || t('hr.actionFailed')) }
+                                    }}
+                                    className="hqb-btn-primary w-full disabled:opacity-50">{t('common.save')}</button>
+                            </div>
+                        </div>
+                        <div className="rounded-xl border border-slate-200 p-4">
+                            <h3 className="mb-3 text-sm font-semibold text-slate-700">{t('hr.leaveBalance.initAll')}</h3>
+                            <div className="space-y-2">
+                                <div className="grid grid-cols-2 gap-2">
+                                    <select value={initForm.leavetype} onChange={(e) => setInitForm({ ...initForm, leavetype: e.target.value })} className="hqb-input">
+                                        {LEAVE_TYPES.map((x) => <option key={x} value={x}>{t(`hr.leave.type.${x}`)}</option>)}
+                                    </select>
+                                    <input type="number" min="0" placeholder={t('hr.leaveBalance.totaldays')} value={initForm.totaldays} onChange={(e) => setInitForm({ ...initForm, totaldays: e.target.value })} className="hqb-input" />
+                                </div>
+                                <button
+                                    disabled={initForm.totaldays === ""}
+                                    onClick={async () => {
+                                        try {
+                                            await apiService.post(HRLeaveBalanceEndPoints.INIT, { year: Number(balYear), ...initForm, totaldays: Number(initForm.totaldays) }, { withCredentials: true })
+                                            setInitForm({ leavetype: "Annual", totaldays: "" })
+                                            refetchBalances()
+                                            setActionError("")
+                                        } catch (err) { setActionError(err?.response?.data?.message || t('hr.actionFailed')) }
+                                    }}
+                                    className="hqb-btn-secondary w-full disabled:opacity-50">{t('common.save')}</button>
+                            </div>
+                        </div>
+                    </div>
+                </CanWrite>
+
+                {Array.isArray(balances) && balances.length > 0 && (
+                    <GenericTable
+                        columns={[
+                            { key: "employee", label: t('hr.employeeName'), render: (row) => row?.employee ? `${row.employee.firstname ?? ""} ${row.employee.lastname ?? ""}`.trim() : "-" },
+                            { key: "leavetype", label: t('hr.leave.leavetype'), render: (row) => t(`hr.leave.type.${row?.leavetype}`) },
+                            { key: "totaldays", label: t('hr.leaveBalance.totaldays') },
+                            { key: "useddays", label: t('hr.leaveBalance.useddays') },
+                            { key: "remaining", label: t('hr.leaveBalance.remainingdays'), render: (row) => Math.max(0, (row?.totaldays ?? 0) - (row?.useddays ?? 0)) },
+                        ]}
+                        rows={balances}
+                    />
+                )}
+            </section>
         </div>
     )
 }
