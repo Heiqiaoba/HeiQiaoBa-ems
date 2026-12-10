@@ -3,6 +3,7 @@ import { HandleEmplyoeeSignup, HandleEmplyoeeVerifyEmail, HandleEmplyoeeLogout, 
 import { VerifyEmployeeToken, VerifyEmployeeVerificationToken } from '../middlewares/Auth.middleware.js'
 import { VerifyhHRToken } from '../middlewares/Auth.middleware.js'
 import { RoleAuthorization } from '../middlewares/RoleAuth.middleware.js'
+import { authLimiter, passwordResetLimiter } from "../middlewares/rateLimit.middleware.js"
 
 const router = express.Router()
 
@@ -12,7 +13,7 @@ router.post("/verify-email", VerifyEmployeeVerificationToken, HandleEmplyoeeVeri
 
 router.post("/resend-verify-email", VerifyEmployeeVerificationToken, HandleResetEmplyoeeVerifyEmail)
 
-router.post("/login", HandleEmplyoeeLogin)
+router.post("/login", authLimiter, HandleEmplyoeeLogin)
 
 router.get("/check-login", VerifyEmployeeToken, HandleEmployeeCheck)
 
@@ -22,7 +23,7 @@ router.post("/logout", HandleEmplyoeeLogout)
 router.post("/change-password", VerifyEmployeeToken, HandleEmployeeChangePassword)
 
 // 忘记密码必须公开：未登录用户无法携带 token。
-router.post("/forgot-password", HandleEmplyoeeForgotPassword)
+router.post("/forgot-password", passwordResetLimiter, HandleEmplyoeeForgotPassword)
 
 router.post("/reset-password/:token", HandleEmplyoeeSetPassword)
 
