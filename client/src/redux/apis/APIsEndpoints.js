@@ -115,6 +115,13 @@ export const HRRequestEndPoints = {
     DELETE: (id) => `/api/v1/generate-request/delete-request/${id}`
 }
 
+export const HRBalanceEndPoints = {
+    GETALL: "/api/v1/balance/all",
+    CREATE: "/api/v1/balance/add-balance",
+    UPDATE: "/api/v1/balance/update-balance",
+    DELETE: (id) => `/api/v1/balance/delete-balance/${id}`
+}
+
 export const HRLeaveBalanceEndPoints = {
     GETALL: "/api/v1/leave-balance/all",
     SET: "/api/v1/leave-balance/set",

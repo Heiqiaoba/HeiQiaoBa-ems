@@ -20,6 +20,7 @@ import { InterviewPage } from "../pages/HumanResources/Dashboard Childs/Intervie
 import { RequestPage } from "../pages/HumanResources/Dashboard Childs/RequestPage.jsx"
 import { HRProfilesPage } from "../pages/HumanResources/Dashboard Childs/HRProfilesPage.jsx"
 import { CalendarPage } from "../pages/HumanResources/Dashboard Childs/CalendarPage.jsx"
+import { BalancePage } from "../pages/HumanResources/Dashboard Childs/BalancePage.jsx"
 export const HRRoutes = [
     {
         path: "/auth/HR/signup",
@@ -79,7 +80,11 @@ export const HRRoutes = [
             },
             {
                 path: "/HR/dashboard/calendar",
-                element: <CalendarPage />
+                element: <CalendarPage />,
+            },
+            {
+                path: "/HR/dashboard/balances",
+                element: <BalancePage />
             }
         ]
     },
