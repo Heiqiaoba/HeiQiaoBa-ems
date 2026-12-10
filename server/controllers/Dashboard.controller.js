@@ -34,6 +34,15 @@ export const HandleHRDashboard = async (req, res) => {
             Salary.countDocuments({ organizationID: org, status: "Paid" }),
             Attendance.countDocuments({ organizationID: org, status: "Present" }),
         ])
+        // 今日出勤人数：今天有 Present 打卡日志的去重员工数（attendanceRecords 是历史累计，语义不同）
+        const todayStart = new Date()
+        todayStart.setHours(0, 0, 0, 0)
+        const todayAttendance = await Attendance.find({
+            organizationID: org,
+            "attendancelog.logdate": { $gte: todayStart },
+            "attendancelog.logstatus": "Present"
+        }).select("employee").lean()
+        const presentTodayCount = todayAttendance.length
 
         // 部门人数分布
         const departmentDistribution = await Department.aggregate([
@@ -96,6 +105,7 @@ export const HandleHRDashboard = async (req, res) => {
                 employees, departments, leaves, requestes, balance, notices,
                 recruitments, applicants, interviews, attendanceRecords, hrCount,
                 verifiedEmployees, pendingLeaves, pendingRequests, paidSalaries, presentToday,
+                presentTodayCount,
             },
         })
     } catch (error) {
