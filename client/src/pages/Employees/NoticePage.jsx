@@ -20,6 +20,13 @@ export const NoticePage = () => {
     const [query, setQuery] = useState("")
     const [audience, setAudience] = useState("all")
     const [expanded, setExpanded] = useState(null)
+    const [readIds, setReadIds] = useState(() => new Set())
+
+    const markRead = (id) => {
+        if (!id || readIds.has(id)) return
+        setReadIds((prev) => new Set(prev).add(id))
+        apiService.post("/api/v1/notice/mark-read", { noticeID: id }, { withCredentials: true }).catch(() => {})
+    }
 
     useEffect(() => {
         let cancelled = false
@@ -98,12 +105,13 @@ export const NoticePage = () => {
                                                 </div>
                                             </div>
                                             {n.audience && <StatusBadge status={n.audience === "Department-Specific" ? "info" : "neutral"} label={n.audience} />}
+                                            <StatusBadge status={readIds.has(n._id) || n._isread ? "active" : "pending"} label={readIds.has(n._id) || n._isread ? t('common.read') : t('common.unread')} />
                                         </div>
 
                                         <p className={`whitespace-pre-wrap text-sm leading-relaxed text-slate-700 ${isOpen ? "" : "line-clamp-3"}`}>{n.content}</p>
 
                                         {long && (
-                                            <button onClick={() => setExpanded(isOpen ? null : (n._id ?? i))} className="mt-3 text-sm font-medium text-indigo-600 hover:text-indigo-700">
+                                            <button onClick={() => { setExpanded(isOpen ? null : (n._id ?? i)); if (!isOpen) markRead(n._id) }} className="mt-3 text-sm font-medium text-indigo-600 hover:text-indigo-700">
                                                 {isOpen ? t('common.collapse') ?? "收起" : t('common.expand') ?? "展开全文"} {isOpen ? "↑" : "↓"}
                                             </button>
                                         )}

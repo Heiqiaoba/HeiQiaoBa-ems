@@ -1,6 +1,7 @@
 import express from "express"
-import { HandleCreateNotice, HandleAllNotice, HandleNotice, HandleUpdateNotice, HandleDeleteNotice } from "../controllers/Notice.controller.js"
-import { VerifyhHRToken } from "../middlewares/Auth.middleware.js"
+import { HandleMarkNoticeRead,
+    HandleCreateNotice, HandleAllNotice, HandleNotice, HandleUpdateNotice, HandleDeleteNotice } from "../controllers/Notice.controller.js"
+import { VerifyhHRToken, VerifyEmployeeToken } from "../middlewares/Auth.middleware.js"
 import { RoleAuthorization } from "../middlewares/RoleAuth.middleware.js"
 
 const router = express.Router()
@@ -16,5 +17,7 @@ router.patch("/update-notice", VerifyhHRToken, RoleAuthorization("HR-Admin"), Ha
 
 router.delete("/delete-notice/:noticeID", VerifyhHRToken, RoleAuthorization("HR-Admin"), HandleDeleteNotice) 
 
+
+router.post("/mark-read", VerifyEmployeeToken, HandleMarkNoticeRead)
 
 export default router

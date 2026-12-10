@@ -205,3 +205,25 @@ export const HandleDeleteNotice = async (req, res) => {
         return res.status(500).json({ success: false, message: "internal server error", error: error })
     }
 }
+
+
+// 员工：标记公告已读（幂等）
+export const HandleMarkNoticeRead = async (req, res) => {
+    try {
+        const { noticeID } = req.body
+        if (!noticeID) {
+            return res.status(400).json({ success: false, message: "noticeID is required" })
+        }
+        const notice = await Notice.findOne({ _id: noticeID, organizationID: req.ORGID })
+        if (!notice) {
+            return res.status(404).json({ success: false, message: "Notice not found" })
+        }
+        if (!notice.readby.some((id) => String(id) === String(req.EMid))) {
+            notice.readby.push(req.EMid)
+            await notice.save()
+        }
+        return res.status(200).json({ success: true, message: "Notice marked as read", data: { readby: notice.readby.length } })
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Internal Server Error" })
+    }
+}

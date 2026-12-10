@@ -66,6 +66,7 @@ export const NoticePage = () => {
         { key: "audience", label: t('hr.noticeAudience') },
         { key: "createdby", label: t('hr.createdBy'), render: (row) => row?.createdby ? `${row.createdby.firstname ?? ""} ${row.createdby.lastname ?? ""}`.trim() || "-" : "-" },
         { key: "createdAt", label: t('hr.createdAt'), render: (row) => row?.createdAt ? new Date(row.createdAt).toLocaleString() : "-" },
+        { key: "readby", label: t('hr.noticeReadby'), render: (row) => `${Array.isArray(row?.readby) ? row.readby.length : 0} / ${t('hr.noticeReadCount')}` },
         {
             key: "actions", label: t('hr.modifyEmployee'), render: (row) => (
                 <div className="flex items-center gap-1">

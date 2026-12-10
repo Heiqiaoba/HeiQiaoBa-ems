@@ -23,6 +23,12 @@ const NoticeSchema = new Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "Employee"
     },
+    readby: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Employee"
+        }
+    ],
     createdby: {
         type: mongoose.Schema.Types.ObjectId,
         required: true,
