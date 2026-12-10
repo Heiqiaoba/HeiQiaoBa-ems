@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { CalendarDays, Wallet, Megaphone, CalendarClock, HandHelping } from "lucide-react"
+import { CalendarDays, Wallet, Megaphone, CalendarClock, HandHelping, BadgeCheck } from "lucide-react"
 import { apiService } from "@/redux/apis/APIService"
 import { APIsEndPoints } from "@/redux/apis/APIsEndpoints"
 import { LogoutButton } from "@/components/common/LogoutButton.jsx"
@@ -87,6 +87,31 @@ export const EmployeeDashboard = () => {
                     </div>
                     <p className="mt-2 text-slate-500">{t('employee.portalDesc') ?? t('employee.portal')}</p>
                 </div>
+
+                {/* 个人档案卡：工号/入职日期/职位/用工类型（只读，由 HR 维护） */}
+                {profile && (
+                    <div className="mb-8 hqb-card p-5">
+                        <div className="mb-3 flex items-center justify-between gap-3">
+                            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
+                                <BadgeCheck size={18} className="text-indigo-600" />
+                                {t('employee.profileCard') ?? "My Profile"}
+                            </h2>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                            {[
+                                { label: t('hr.employees.employeeid') ?? "Employee ID", value: profile.employeeid ?? "-" },
+                                { label: t('hr.employees.dateofjoining') ?? "Date of Joining", value: profile.dateofjoining ? new Date(profile.dateofjoining).toLocaleDateString() : "-" },
+                                { label: t('hr.employees.position') ?? "Position", value: profile.position ?? "-" },
+                                { label: t('hr.employees.employmenttype') ?? "Employment Type", value: profile.employmenttype ?? "-" },
+                            ].map(({ label, value }) => (
+                                <div key={label}>
+                                    <p className="text-xs text-slate-500">{label}</p>
+                                    <p className="mt-0.5 truncate text-sm font-semibold text-slate-900">{value}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 {/* 个人数据概览 */}
                 {profile && (
