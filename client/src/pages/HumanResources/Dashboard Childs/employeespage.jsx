@@ -148,6 +148,10 @@ export const HREmployeesPage = () => {
                                                                 { value: "Contract", label: t('hr.employees.et.Contract') },
                                                                 { value: "Intern", label: t('hr.employees.et.Intern') },
                                                             ] },
+                                                            { name: "employmentstatus", label: t('hr.employees.employmentstatus') ?? "Employment Status", type: "select", options: [
+                                                                { value: "Active", label: t('hr.employees.st.Active') ?? "Active" },
+                                                                { value: "Inactive", label: t('hr.employees.st.Inactive') ?? "Inactive" },
+                                                            ] },
                                                             { name: "firstname", label: t('hr.firstname'), required: true },
                                                             { name: "lastname", label: t('hr.lastname'), required: true },
                                                             { name: "email", label: t('auth.email'), type: "email", required: true },
@@ -162,6 +166,7 @@ export const HREmployeesPage = () => {
                                                             dateofjoining: e.dateofjoining ? String(e.dateofjoining).slice(0, 10) : "",
                                                             position: e.position || "",
                                                             employmenttype: e.employmenttype || "Full-time",
+                                                            employmentstatus: e.employmentstatus || "Active",
                                                         }}
                                                         onSubmit={async (v) => {
                                                             await apiService.patch(HREmployeesPageEndPoints.UPDATE, { employeeID: e._id, UpdatedData: v }, { withCredentials: true })

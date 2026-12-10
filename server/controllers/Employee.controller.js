@@ -151,6 +151,17 @@ export const HandleHREmployeeUpdate = async (req, res) => {
         for (const key of allowed) {
             if (UpdatedData[key] !== undefined) employee[key] = UpdatedData[key]
         }
+        // 在职状态切换（Active/Inactive）；停用即吊销会话
+        if (UpdatedData.employmentstatus !== undefined) {
+            if (!["Active", "Inactive"].includes(UpdatedData.employmentstatus)) {
+                return res.status(400).json({ success: false, message: "employmentstatus must be Active or Inactive" })
+            }
+            const wasActive = employee.employmentstatus === "Active"
+            employee.employmentstatus = UpdatedData.employmentstatus
+            if (wasActive && employee.employmentstatus === "Inactive") {
+                employee.tokenVersion = (employee.tokenVersion ?? 0) + 1
+            }
+        }
         await employee.save()
         return res.status(200).json({ success: true, message: "Employee updated successfully", data: employee })
     } catch (error) {

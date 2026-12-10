@@ -42,6 +42,12 @@ const EmployeeSchema = new Schema({
         type: Boolean,
         default: false
     },
+    // 在职状态：Active 在职 / Inactive 停用（停用后无法登录，历史数据保留）
+    employmentstatus: {
+        type: String,
+        enum: ["Active", "Inactive"],
+        default: "Active"
+    },
     verificationtoken: {
         type: String
     },

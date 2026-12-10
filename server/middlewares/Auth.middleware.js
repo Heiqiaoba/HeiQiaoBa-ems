@@ -55,12 +55,18 @@ export const VerifyEmployeeToken = async (req, res, next) => {
         }
         // 校验 tokenVersion：命中缓存不查库，miss 才查库并回填
         const currentVersion = await getCachedTokenVersion('employee', decoded.EMid, async () => {
-            const employee = await Employee.findById(decoded.EMid).select('tokenVersion')
+            const employee = await Employee.findById(decoded.EMid).select('tokenVersion employmentstatus')
             return employee ? (employee.tokenVersion ?? 0) : null
         })
         if (currentVersion === null || (decoded.tokenVersion ?? 0) !== currentVersion) {
             res.clearCookie("EMtoken")
             return res.status(401).json({ success: false, message: "会话已失效，请重新登录", gologin: true })
+        }
+        // 停用员工立即失去访问权（不依赖 token 过期）
+        const statusDoc = await Employee.findById(decoded.EMid).select('employmentstatus').lean()
+        if (statusDoc && statusDoc.employmentstatus === "Inactive") {
+            res.clearCookie("EMtoken")
+            return res.status(403).json({ success: false, message: "账号已停用，请联系 HR / Account deactivated, contact HR", gologin: true })
         }
         req.EMid = decoded.EMid
         req.EMrole = decoded.EMrole

@@ -165,6 +165,11 @@ export const HandleEmplyoeeLogin = async (req, res) => {
             return res.status(403).json({ success: false, message: "请先验证邮箱", requireVerify: true, gologin: true })
         }
 
+        // 停用/离职员工禁止登录
+        if (employee.employmentstatus === "Inactive") {
+            return res.status(403).json({ success: false, message: "账号已停用，请联系 HR / Account deactivated, contact HR", gologin: true })
+        }
+
         const currentVersion = employee.tokenVersion ?? 0
         setCachedTokenVersion('employee', employee._id, currentVersion)
         GenerateJwtTokenAndSetCookiesEmployee(res, employee._id, employee.role, employee.organizationID, currentVersion)
