@@ -1,6 +1,7 @@
 import { Department } from "../models/Department.model.js"
 import { Employee } from "../models/Employee.model.js"
 import { GenerateRequest } from "../models/GenerateRequest.model.js"
+import { pushNotification } from "./Notification.controller.js"
 
 export const HandleCreateGenerateRequest = async (req, res) => {
     try {
@@ -93,6 +94,8 @@ export const HandleUpdateRequestByHR = async (req, res) => {
     try {
         const { requestID, status } = req.body
 
+        const prevRequest = await GenerateRequest.findOne({ _id: requestID, organizationID: req.ORGID }).select("status").lean()
+
         // 审批人取当前登录 HR（req.HRid），不信任请求体传入的 approvedby
         const request = await GenerateRequest.findOneAndUpdate(
             { _id: requestID, organizationID: req.ORGID },
@@ -102,6 +105,18 @@ export const HandleUpdateRequestByHR = async (req, res) => {
 
         if (!request) {
             return res.status(404).json({ success: false, message: "Request not found" })
+        }
+
+        // 状态变化时通知员工审批结果（与请假审批通知行为一致）
+        if (prevRequest && prevRequest.status !== request.status && (request.status === "Approved" || request.status === "Rejected")) {
+            await pushNotification({
+                employee: request.employee,
+                organizationID: req.ORGID,
+                type: "request",
+                title: request.status === "Approved" ? "事项申请已批准 / Request approved" : "事项申请被拒绝 / Request rejected",
+                body: request.requesttitle ?? "",
+                link: "/auth/employee/self-service"
+            })
         }
 
         return res.status(200).json({ success: true, message: "Request updated successfully", data: request })

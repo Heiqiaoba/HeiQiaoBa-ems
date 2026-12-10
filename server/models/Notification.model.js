@@ -15,7 +15,7 @@ const NotificationSchema = new Schema({
     type: {
         type: String,
         required: true,
-        enum: ["leave", "notice", "salary", "attendance", "system"],
+        enum: ["leave", "notice", "salary", "attendance", "system", "request"],
         default: "system"
     },
     title: {
