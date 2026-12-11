@@ -1,7 +1,7 @@
 /**
- * 门户入口胶囊：博客与 EMS 统一样式，悬浮在页面左上角，用于跳转项目门户。
- * 由 RootLayout 全局挂载，覆盖登录页、入口页与各工作台；
- * target=_blank 新标签页打开，不影响当前系统。
+ * 门户入口胶囊：博客与 EMS 统一样式，放在页面左上角，用于跳转项目门户。
+ * 样式：实心渐变背景 + 白色文字/图标，新标签页打开，不影响当前系统。
+ * 由 RootLayout 挂载在文档流顶栏（非 fixed），不覆盖页面原有内容。
  */
 import { useI18n } from "../../i18n/index.jsx"
 import { PORTAL_URL } from "../../lib/portal.js"
@@ -14,13 +14,11 @@ export function PortalBadge() {
             target="_blank"
             rel="noopener noreferrer"
             title={t('portal.badge')}
-            className="hqb-portal-badge fixed left-3 top-3 z-50 inline-flex items-center rounded-full p-[1px] bg-gradient-to-r from-amber-500 to-pink-500 shadow-md transition hover:shadow-lg sm:left-4 sm:top-4"
+            className="hqb-portal-badge inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-pink-500 px-2.5 py-1 text-xs font-medium text-white shadow-sm transition hover:shadow-lg hover:brightness-110"
         >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-pink-500 dark:!bg-[#1f1f1f]">
-                <span aria-hidden>🚀</span>
-                {t('portal.badge')}
-                <span aria-hidden className="text-[10px]">↗</span>
-            </span>
+            <span aria-hidden>🚀</span>
+            <span>{t('portal.badge')}</span>
+            <span aria-hidden className="text-[10px] opacity-80">↗</span>
         </a>
     )
 }

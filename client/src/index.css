@@ -88,7 +88,8 @@
   /* 页面画布：所有页面的统一背景 */
   .hqb-app-canvas { @apply min-h-screen bg-slate-50 text-slate-800 antialiased; }
 
-  /* 门户入口胶囊：左上角固定悬浮，博客/EMS 统一样式 */
+  /* 门户入口工具条：文档流内左上角，不覆盖页面原有内容 */
+  .hqb-portal-topbar { @apply flex items-center bg-slate-50; }
   .hqb-portal-badge:focus-visible { @apply outline-none ring-2 ring-amber-400 ring-offset-2; }
 
   /* 页面容器：统一最大宽度与内边距 */
