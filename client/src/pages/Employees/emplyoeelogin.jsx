@@ -26,24 +26,24 @@ export const EmployeeLogin = () => {
 
     const handlesigninsubmit = async (e) => {
         e.preventDefault();
-        loadingbar.current.continuousStart();
+        loadingbar.current?.continuousStart();
         dispatch(HandlePostEmployees({ apiroute: "LOGIN", data: signinform }))
     }
 
 
     const RedirectToDashbaord = () => {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
         navigate("/auth/employee/employee-dashboard")
     }
 
     if (EmployeeState.error.status) {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
         // 未验证邮箱：后端返回 requireVerify，跳转到员工验证页
         if (EmployeeState.error?.content?.requireVerify) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/employee/verify-email", { state: { email: signinform.email } })
             return
         }

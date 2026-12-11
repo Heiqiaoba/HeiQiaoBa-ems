@@ -17,7 +17,7 @@ export const ResetHRVerifyEmailPage = () => {
     })
 
     const handleverifybutton = () => {
-        loadingbar.current.continuousStart();
+        loadingbar.current?.continuousStart();
         dispatch(HandlePostHumanResources({ apiroute: "RESEND_VERIFY_EMAIL", data: emailvalue })) 
     }
 
@@ -26,17 +26,17 @@ export const ResetHRVerifyEmailPage = () => {
     }
 
     if (HRState.error.status) {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
         if (HRState.isVerified) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/HR/dashboard/dashboard-data")
         }
 
         if (HRState.isVerifiedEmailAvailable) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/HR/verify-email")
         }
     }, [HRState.isVerified, HRState.isVerifiedEmailAvailable])

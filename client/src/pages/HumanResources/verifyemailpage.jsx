@@ -23,7 +23,7 @@ export const VerifyEmailPage = () => {
     }
 
     const handleOTPsubmit = () => {
-        loadingbar.current.continuousStart();
+        loadingbar.current?.continuousStart();
         dispatch(HandlePostHumanResources({ apiroute: "VERIFY_EMAIL", data: { verificationcode: verificationcode } }))
     }
 
@@ -37,7 +37,7 @@ export const VerifyEmailPage = () => {
         }
 
         if (HRState.isVerified) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/HR/dashboard/dashboard-data") 
         }
     }, [HRState.isVerified, HRState.isVerifiedEmailAvailable, HRState.error.content])

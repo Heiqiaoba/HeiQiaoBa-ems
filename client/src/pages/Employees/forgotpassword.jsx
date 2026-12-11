@@ -18,22 +18,22 @@ export const ForgotPassword = () => {
 
     const handleforgotpasswordsubmit = (e) => {
         e.preventDefault();
-        loadingbar.current.continuousStart();
+        loadingbar.current?.continuousStart();
         dispatch(HandlePostEmployees({ apiroute: "FORGOT_PASSWORD", data: forgotpassowrdform }))
     }
 
     if ((!EmplyoeeState.isLoading) && (EmplyoeeState.error.status)) { 
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
         // 仅在邮件真正发出时才跳转确认页；失败时留在当前页由 ForgotPassowrd 显示错误
         if (EmplyoeeState.data?.emailSent === true) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/employee/reset-email-confirmation")
         }
         if (EmplyoeeState.data?.emailSent === false) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
         }
     }, [EmplyoeeState.data])
 

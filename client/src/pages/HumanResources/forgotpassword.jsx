@@ -20,22 +20,22 @@ export const HRForgotPasswordPage = () => {
 
     const handleforgotpasswordsubmit = (e) => {
         e.preventDefault();
-        loadingbar.current.continuousStart();
+        loadingbar.current?.continuousStart();
         dispatch(HandlePostHumanResources({ apiroute: "FORGOT_PASSWORD", data: forgotpassowrdform }))
     }
 
     if (HRstate.error.status) {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
         // 仅在邮件真正发出时才跳转确认页
         if (HRstate.data?.emailSent === true) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/HR/reset-email-confirmation")
         }
         if (HRstate.data?.emailSent === false) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
         }
     }, [HRstate.data])
 

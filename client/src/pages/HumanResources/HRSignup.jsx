@@ -37,7 +37,7 @@ export const HRSignupPage = () => {
         if (signupform.textpassword === signupform.password) {
             event.preventDefault();
             seterrorpopup(false)
-            loadingbar.current.continuousStart();
+            loadingbar.current?.continuousStart();
             dispatch(HandlePostHumanResources({ apiroute: "SIGNUP", data: signupform }))
         }
         else {
@@ -48,7 +48,7 @@ export const HRSignupPage = () => {
 
 
     if (HRState.error.status) {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
@@ -58,12 +58,12 @@ export const HRSignupPage = () => {
         }
 
         if (HRState.isAuthenticated && HRState.isVerified) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/HR/dashboard/dashboard-data")
         }
 
         if (HRState.isAuthenticated && !HRState.isVerified) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/HR/verify-email")
         }
     }, [HRState.isAuthenticated, HRState.isVerified])

@@ -27,19 +27,19 @@ export const HRLogin = () => {
 
     const handlesigninsubmit = (e) => {
         e.preventDefault();
-        loadingbar.current.continuousStart();
+        loadingbar.current?.continuousStart();
         dispatch(HandlePostHumanResources({ apiroute: "LOGIN", data: signinform }))
 
     }
 
     if (HRState.error.status) {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
         // 未验证邮箱：后端返回 requireVerify，跳转到验证页
         if (HRState.error?.content?.requireVerify) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/HR/verify-email")
             return
         }
@@ -49,7 +49,7 @@ export const HRLogin = () => {
         }
 
         if (HRState.isAuthenticated) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/HR/dashboard/dashboard-data")
         }
     }, [HRState.isAuthenticated, HRState.error?.content, navigate])

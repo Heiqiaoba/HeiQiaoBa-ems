@@ -25,7 +25,7 @@ export const ResetHRPasswordPage = () => {
     const handlepasswordsubmit = (e) => {
         if (passwordform.password === passwordform.repeatpassword) { 
             e.preventDefault();
-            loadingbar.current.continuousStart();
+            loadingbar.current?.continuousStart();
             setpassworderror(false)
             dispatch(HandlePostHumanResources({ apiroute: token, data: { password: passwordform.password }, type: "resetpassword" }))
         }
@@ -40,12 +40,12 @@ export const ResetHRPasswordPage = () => {
     }
 
     if (HRState.error.status) {
-        loadingbar.current.complete()
+        loadingbar.current?.complete()
     }
 
     useEffect(() => {
         if (HRState.isResetPassword) {
-            loadingbar.current.complete()
+            loadingbar.current?.complete()
             navigate("/auth/HR/login")
         }
     }, [HRState.isResetPassword])
