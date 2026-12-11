@@ -3,10 +3,10 @@
 仓库：https://github.com/Heiqiaoba/HeiQiaoBa-ems
 
 **🌐 在线访问：https://heiqiaoba-ems.a634086776.workers.dev/**
-**🚪 项目门户：https://heiqiaoba-portal.a634086776.workers.dev/**
+**🚪 作品集：https://heiqiaoba-portal.a634086776.workers.dev/**
 **📓 个人博客：https://heiqiaoba-personal-site.a634086776.workers.dev/**
 
-> 本项目已收录到独立的[项目门户](https://heiqiaoba-portal.a634086776.workers.dev/)（纯前端站点），登录页与入口页也保留了前往门户的入口，访客可在门户与项目间往返。
+> 本项目已收录到独立的[作品集](https://heiqiaoba-portal.a634086776.workers.dev/)（纯前端站点），登录页与入口页也保留了前往门户的入口，访客可在门户与项目间往返。
 
 HeiQiaoBa 自主研发的员工管理系统（基于 MERN 技术栈）。覆盖 HR 与员工双端完整业务：员工/部门管理、薪资、考勤、请假审批、公告、招聘面试、审批请求、企业日历，以及员工自助办理（签到、请假、提交请求）。界面为现代 SaaS 风格，支持中英双语与只读游客体验账号。
 
