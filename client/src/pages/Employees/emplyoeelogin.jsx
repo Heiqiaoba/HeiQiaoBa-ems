@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import { SignIn } from "../../components/common/sign-in.jsx"
 import { useDispatch, useSelector } from "react-redux"
 import { HandlePostEmployees, HandleGetEmployees } from "../../redux/Thunks/EmployeeThunk.js"
+import { PortalBadge } from "../../components/common/PortalBadge.jsx"
 import LoadingBar from 'react-top-loading-bar'
 import { useNavigate } from 'react-router-dom'
 import { CommonStateHandler } from "../../utils/commonhandler.js"
@@ -60,6 +61,7 @@ export const EmployeeLogin = () => {
     return (
         <div className="hqb-employee-login-container">
             <LoadingBar ref={loadingbar} />
+            <div className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6"><PortalBadge /></div>
             <div className="hqb-employee-login-content flex min-h-screen items-center justify-center">
                 <SignIn image={"/assets/Employee-Welcome.jpg"} handlesigninform={handlesigninform} handlesigninsubmit={handlesigninsubmit} targetedstate={EmployeeState} statevalue={signinform} redirectpath={"/auth/employee/forgot-password"} demoType="employee" />
             </div>

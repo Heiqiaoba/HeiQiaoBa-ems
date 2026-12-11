@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"
 import LoadingBar from 'react-top-loading-bar'
 import { CommonStateHandler } from "../../utils/commonhandler.js"
 import { HandleGetHumanResources, HandlePostHumanResources } from "../../redux/Thunks/HRThunk.js"
+import { PortalBadge } from "../../components/common/PortalBadge.jsx"
 import { useI18n } from "../../i18n/index.jsx"
 
 export const HRLogin = () => {
@@ -56,7 +57,8 @@ export const HRLogin = () => {
 
 
     return (
-        <div>
+        <div className="relative">
+            <div className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6"><PortalBadge /></div>
             <div className="hqb-employee-login-content flex min-h-screen items-center justify-center">
                 <LoadingBar ref={loadingbar} />
                 <SignIn image={"/assets/Employee-Welcome.jpg"} handlesigninform={handlesigninform} handlesigninsubmit={handlesigninsubmit} targetedstate={HRState} statevalue={signinform} redirectpath={"/auth/HR/forgot-password"} errorFallback={t('msg.invalidCredentials')} demoType="HR" />
