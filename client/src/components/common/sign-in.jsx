@@ -5,6 +5,7 @@ import { ShieldCheck, UserRound, ArrowRight, Sparkles, Globe2, LockKeyhole, Mail
 import { useI18n } from "../../i18n/index.jsx"
 import { apiService } from "../../redux/apis/APIService"
 import { DemoAccountCard } from "./DemoAccountCard.jsx"
+import { PORTAL_URL } from "../../lib/portal.js"
 
 export const SignIn = ({ handlesigninform, handlesigninsubmit, targetedstate, statevalue, redirectpath, demoType }) => {
     const { t } = useI18n()
@@ -66,6 +67,10 @@ export const SignIn = ({ handlesigninform, handlesigninsubmit, targetedstate, st
                     <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-indigo-600">
                         ← {t('common.back') ?? t('auth.backToLogin')}
                     </Link>
+                    <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer"
+                        className="mb-6 -mt-2 block text-xs font-medium text-slate-400 transition hover:text-indigo-600">
+                        {t('common.backToPortal')}
+                    </a>
 
                     <div className="mb-6 flex items-center gap-3">
                         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">

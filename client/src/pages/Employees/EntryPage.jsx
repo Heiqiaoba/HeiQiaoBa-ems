@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { UserRound, ShieldCheck, ArrowRight, Sparkles, Globe2 } from "lucide-react"
 import { useI18n } from "../../i18n/index.jsx"
 import { LangSwitch } from "../../components/common/LangSwitch.jsx"
+import { PORTAL_URL } from "../../lib/portal.js"
 
 export const EntryPage = () => {
     const { t } = useI18n()
@@ -21,7 +22,13 @@ export const EntryPage = () => {
                             <p className="text-[11px] text-slate-500">{t('app.name')}</p>
                         </div>
                     </div>
-                    <LangSwitch />
+                    <div className="flex items-center gap-4">
+                        <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer"
+                            className="text-sm font-medium text-slate-500 transition hover:text-indigo-600">
+                            {t('common.backToPortal')}
+                        </a>
+                        <LangSwitch />
+                    </div>
                 </header>
 
                 {/* 主体 */}
