@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { UserRound, ShieldCheck, ArrowRight, Sparkles, Globe2 } from "lucide-react"
 import { useI18n } from "../../i18n/index.jsx"
 import { LangSwitch } from "../../components/common/LangSwitch.jsx"
+import { PortalBadge } from "../../components/common/PortalBadge.jsx"
 
 export const EntryPage = () => {
     const { t } = useI18n()
@@ -15,6 +16,7 @@ export const EntryPage = () => {
                 {/* 顶栏 */}
                 <header className="flex items-center justify-between px-6 py-5 sm:px-10">
                     <div className="flex items-center gap-3">
+                        <PortalBadge />
                         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 text-lg font-bold text-white shadow-md">H</span>
                         <div className="leading-tight">
                             <p className="text-sm font-bold text-slate-900">HeiQiaoBa EMS</p>
