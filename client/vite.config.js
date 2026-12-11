@@ -15,5 +15,19 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // 与个人博客项目保持一致：拆分大依赖，降低首屏主包体积
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          charts: ["recharts"],
+          excel: ["xlsx"],
+          state: ["@reduxjs/toolkit", "react-redux"],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 600,
+  },
 })
 

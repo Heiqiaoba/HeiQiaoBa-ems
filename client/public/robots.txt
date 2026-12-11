@@ -1,0 +1,4 @@
+# 员工管理系统为私有系统，不希望被搜索引擎收录
+# Internal employee system — do not index
+User-agent: *
+Disallow: /
