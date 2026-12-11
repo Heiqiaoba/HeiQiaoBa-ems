@@ -56,7 +56,7 @@ export const NoticePage = () => {
     return (
         <div className="hqb-app-canvas">
             <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
-                <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
                     <button onClick={() => navigate("/auth/employee/employee-dashboard")} className="hqb-btn-ghost gap-1.5"><ArrowLeft size={16} /> {t('employee.portal')}</button>
                     <div className="flex items-center gap-2"><LangSwitch /><ChangePassword role="employee" /><LogoutButton role="employee" /></div>
                 </div>
